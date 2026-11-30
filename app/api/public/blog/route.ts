@@ -13,15 +13,15 @@ export async function GET(req: NextRequest) {
   const tag = searchParams.get('tag') || ''
 
   try {
-    let query = getAdminDb()
+    const snap = await getAdminDb()
       .collection(CollectionNames.blogPosts)
-      .where('isActive', '==', true)
-      .where('status', '==', 'published')
-      .orderBy('publishedAt', 'desc')
-      .limit(limit)
+      .get()
 
-    const snap = await query.get()
-    let items: BlogPost[] = snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<BlogPost, 'id'>) }))
+    let items: BlogPost[] = snap.docs
+      .map((d) => ({ id: d.id, ...(d.data() as Omit<BlogPost, 'id'>) }))
+      .filter((p) => p.isActive !== false && (!p.status || String(p.status).toUpperCase() === 'PUBLISHED'))
+      .sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime())
+      .slice(0, limit)
 
     if (slug) {
       const match = items.find((p) => p.slug === slug)
