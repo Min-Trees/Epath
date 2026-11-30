@@ -1,8 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Trophy, ArrowRight } from 'lucide-react'
-import Link from 'next/link'
+import { Trophy } from 'lucide-react'
 import { duration, easeOut, inViewViewport } from '@/lib/motion-presets'
 import { useCmsContext } from '@/lib/cms-context'
 import { useLocale } from 'next-intl'
@@ -46,32 +45,7 @@ export function AchievementsOverviewSection({ id = 'achievements', className = '
   const desc = data.desc?.[locale] || data.desc?.vi || ''
 
   const metrics = Array.isArray(data.metrics) ? data.metrics : DEFAULT_ACHIEVEMENTS_CONTENT.metrics
-  const olympiad = data.olympiad || DEFAULT_ACHIEVEMENTS_CONTENT.olympiad
   const achievementCards = (cms.achievements || []).filter((item) => item.isActive !== false)
-
-  const olympiadTag =
-    olympiad.tag?.[locale] ||
-    olympiad.tag?.vi ||
-    (isVi ? 'Dấu Ấn Xuất Sắc' : 'Outstanding Milestone')
-  const olympiadTitle =
-    olympiad.title?.[locale] ||
-    olympiad.title?.vi ||
-    (isVi ? 'Đấu trường Học thuật & Trải nghiệm Công nghệ' : 'Academic Olympiads & Applied Innovation')
-  const olympiadDesc =
-    olympiad.desc?.[locale] ||
-    olympiad.desc?.vi ||
-    (isVi
-      ? 'Học sinh EPath thường xuyên thử thách và đạt giải cao tại các kỳ thi Olympic quốc tế như IMEC, STEMCO, GMEC, TIMO; đồng thời trực tiếp sáng tạo các dự án Robotics, thiết kế in 3D thực nghiệm tại Makerspace FabLab EIU.'
-      : 'EPath learners regularly earn honors in global competitions (IMEC, STEMCO, GMEC, TIMO) and build applied robotics and 3D printing engineering projects at FabLab EIU.')
-  const ctaText =
-    olympiad.ctaText?.[locale] ||
-    olympiad.ctaText?.vi ||
-    (isVi ? 'Xem Lộ Trình Học Thuật' : 'Explore Academic Pathways')
-
-  const targetUrl = olympiad.ctaLink || '/programs'
-  const finalCtaLink = targetUrl.startsWith('/')
-    ? `/${locale}${targetUrl.startsWith(`/${locale}`) ? targetUrl.replace(`/${locale}`, '') : targetUrl}`
-    : targetUrl
 
   return (
     <section id={id} className={cn('py-12 sm:py-16 bg-white scroll-mt-24 sm:scroll-mt-28', className)}>
@@ -174,54 +148,6 @@ export function AchievementsOverviewSection({ id = 'achievements', className = '
               })}
             </div>
           )}
-
-          {/* Olympiad & STEAM Maker Highlight Banner with Image */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={inViewViewport}
-            transition={{ duration: duration.slow, delay: 0.25, ease: easeOut }}
-            className="rounded-3xl border border-[#2E4A9E]/20 bg-gradient-to-br from-[#1E3570]/5 via-white to-[#8DC63F]/5 shadow-md overflow-hidden grid md:grid-cols-12 gap-0 items-stretch"
-          >
-            <div className="md:col-span-5 relative min-h-[220px] md:min-h-full">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={olympiad.imageUrl || '/images/about/about-achievements.jpg'}
-                alt={olympiadTitle}
-                className="w-full h-full object-cover absolute inset-0"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
-              {olympiad.badge && (
-                <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#20242B] text-xs font-bold shadow-md">
-                  <Trophy className="w-4 h-4 text-[#F26522]" />
-                  <span>{olympiad.badge}</span>
-                </div>
-              )}
-            </div>
-
-            <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#2E4A9E]/10 text-[#2E4A9E] text-xs font-bold mb-3 w-fit">
-                <Trophy className="w-3.5 h-3.5 text-[#2E4A9E]" />
-                <span>{olympiadTag}</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#20242B] mb-2.5 leading-snug">
-                {olympiadTitle}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#5C6069] leading-relaxed mb-6">
-                {olympiadDesc}
-              </p>
-              <div className="flex items-center gap-4">
-                <Link
-                  href={finalCtaLink}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2E4A9E] text-white font-bold text-xs shadow-md hover:bg-[#1E3570] transition-colors"
-                >
-                  <span>{ctaText}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>
