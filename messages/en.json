@@ -191,9 +191,7 @@
     "achievements": {
       "title": "Achievements",
       "subtitle": "Demonstrating our standardized academic rigor and students' global readiness",
-      "desc": "Throughout their studies at EPath, students have achieved outstanding results in international examinations and qualifications, affirming both their academic ability and their capacity to adapt to a global educational environment. These results stand as clear evidence of their holistic growth in thinking, learning skills, and readiness for international education.",
-      "olympiadTitle": "Academic Olympiads & Applied Innovation",
-      "olympiadDesc": "EPath learners regularly earn honors in global competitions (IMEC, STEMCO, GMEC, TIMO) and build applied robotics and 3D printing engineering projects at FabLab EIU."
+      "desc": "Throughout their studies at EPath, students have achieved outstanding results in international examinations and qualifications, affirming both their academic ability and their capacity to adapt to a global educational environment. These results stand as clear evidence of their holistic growth in thinking, learning skills, and readiness for international education."
     },
     "stats": {
       "years": "Years Experience",

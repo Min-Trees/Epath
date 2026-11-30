@@ -19,24 +19,12 @@ export const DEFAULT_ACHIEVEMENTS_CONTENT: AchievementsContentInput = {
   },
   metrics: [],
   olympiad: {
-    imageUrl: '/images/about/about-achievements.jpg',
-    badge: 'IMEC • STEMCO • GMEC • TIMO',
-    tag: {
-      vi: 'Dấu Ấn Xuất Sắc',
-      en: 'Outstanding Milestone',
-    },
-    title: {
-      vi: 'Đấu trường Học thuật & Trải nghiệm Công nghệ',
-      en: 'Academic Olympiads & Applied Innovation',
-    },
-    desc: {
-      vi: 'Học sinh EPath thường xuyên thử thách và đạt giải cao tại các kỳ thi Olympic quốc tế như IMEC, STEMCO, GMEC, TIMO; đồng thời trực tiếp sáng tạo các dự án Robotics, thiết kế in 3D thực nghiệm tại Makerspace FabLab EIU.',
-      en: 'EPath learners regularly earn honors in global competitions (IMEC, STEMCO, GMEC, TIMO) and build applied robotics and 3D printing engineering projects at FabLab EIU.',
-    },
-    ctaText: {
-      vi: 'Xem Lộ Trình Học Thuật',
-      en: 'Explore Academic Pathways',
-    },
-    ctaLink: '/programs',
+    imageUrl: '',
+    badge: '',
+    tag: { vi: '', en: '' },
+    title: { vi: '', en: '' },
+    desc: { vi: '', en: '' },
+    ctaText: { vi: '', en: '' },
+    ctaLink: '',
   },
 }
