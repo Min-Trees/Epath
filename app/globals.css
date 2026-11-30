@@ -2080,4 +2080,96 @@ body.epath-overlay-open [data-preny-bot-id] {
   flex-wrap: balance;
 }
 
+/* Admissions Promotion Rich Content Styling */
+.promotion-breakthrough-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media (min-width: 640px) {
+  .promotion-breakthrough-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.promotion-breakthrough-card {
+  background-color: #F6F5F1;
+  border: 1px solid #DEDDD6;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  transition: all 0.25s ease;
+}
+.promotion-breakthrough-card:hover {
+  border-color: #2E4A9E;
+  box-shadow: 0 4px 12px rgba(30, 53, 112, 0.08);
+}
+.promotion-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2E4A9E;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+}
+.promotion-roadmap-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+@media (min-width: 640px) {
+  .promotion-roadmap-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.promotion-roadmap-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DEDDD6;
+  border-radius: 0.875rem;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.promotion-roadmap-card.full-width {
+  grid-column: 1 / -1;
+}
+.promotion-table-container {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid #DEDDD6;
+  border-radius: 0.875rem;
+}
+.promotion-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.promotion-table th {
+  background-color: #F6F5F1;
+  color: #1E3570;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #DEDDD6;
+}
+.promotion-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #EFEFEA;
+  color: #20242B;
+}
+.promotion-table tr:hover {
+  background-color: #FBFBFA;
+}
+.promotion-tuition-banner {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #1E3570 0%, #2E4A9E 100%);
+  color: #FFFFFF;
+}
+
 
