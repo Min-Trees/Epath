@@ -211,6 +211,7 @@ export const PartnerSchema = z.object({
   name: z.string().min(1),
   logoUrl: z.string().default(''),
   imageUrl: z.string().default(''),
+  videoUrl: z.string().optional().default(''),
   website: z.string().default(''),
   category: PartnerCategoryEnum,
   badgeLabel: LocalizedStringSchema.optional().default({ vi: '', en: '' }),

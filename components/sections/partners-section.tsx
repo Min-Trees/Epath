@@ -10,7 +10,7 @@
  */
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
-import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Sparkles, ShieldCheck, PlayCircle } from 'lucide-react'
 import { useSectionActive } from '@/lib/motion-presets'
 import { useCmsContext } from '@/lib/cms-context'
 import { RichTextRenderer } from '@/components/admin/rich-text-renderer'
@@ -180,8 +180,17 @@ export function PartnersSection() {
                       href={`/${locale}/partners`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2E4A9E] group-hover:text-[#1E3570] transition-colors"
                     >
-                      <span>{isVi ? 'Tìm hiểu chi tiết' : 'Explore Partner'}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      {pKey === 'edmentum' ? (
+                        <>
+                          <PlayCircle className="w-3.5 h-3.5 text-[#F26522]" />
+                          <span>{isVi ? 'Xem video & Chi tiết' : 'Watch Video & Details'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{isVi ? 'Tìm hiểu chi tiết' : 'Explore Partner'}</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                        </>
+                      )}
                     </Link>
                   </div>
                 </div>

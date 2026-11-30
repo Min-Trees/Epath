@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
 import { motion } from 'framer-motion'
-import { ExternalLink, Award, ArrowRight, Check, Globe2, Sparkles, ChevronDown } from 'lucide-react'
+import { ExternalLink, Award, ArrowRight, Check, Globe2, Sparkles, ChevronDown, PlayCircle } from 'lucide-react'
 import { useRegistrationModal } from '@/components/registration-modal-context'
 import { duration, easeOut, inViewViewport } from '@/lib/motion-presets'
 import { accentCycle } from '@/lib/design-tokens'
@@ -54,6 +54,22 @@ function getPartnerKey(partner: Partner): 'edmentum' | 'cambridge' | 'fablab' | 
   if (raw.includes('cambridge') || raw.includes('esol')) return 'cambridge'
   if (raw.includes('fablab') || raw.includes('eiu')) return 'fablab'
   return 'network'
+}
+
+function getYouTubeEmbedUrl(url?: string): string | null {
+  if (!url) return null
+  const trimmed = url.trim()
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+    return `https://www.youtube-nocookie.com/embed/${trimmed}`
+  }
+  const match = trimmed.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/)
+  if (match && match[1]) {
+    return `https://www.youtube-nocookie.com/embed/${match[1]}`
+  }
+  if (trimmed.includes('youtube.com/embed/')) {
+    return trimmed
+  }
+  return null
 }
 
 export default function PartnersPage() {
@@ -152,6 +168,10 @@ export default function PartnersPage() {
               // Prefer partner.imageUrl set by admin, fallback to preset images
               const partnerImg = partner.imageUrl || partnerImages[pKey] || '/images/partners/partner-edmentum.jpg'
 
+              // Partners with a videoUrl or Edmentum render official video embed
+              const partnerVideo = partner.videoUrl || (pKey === 'edmentum' ? 'https://www.youtube.com/watch?v=AsTC7l8taus' : '')
+              const embedUrl = getYouTubeEmbedUrl(partnerVideo)
+
               // Prefer partner.badgeLabel set by admin
               const customBadge =
                 typeof partner.badgeLabel === 'object'
@@ -175,54 +195,92 @@ export default function PartnersPage() {
                   transition={{ duration: duration.slow, ease: easeOut }}
                   className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start"
                 >
-                  {/* Visual Image Card with Badge & Branding - Fixed aspect ratio 1389 x 1132 */}
-                  <div className={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-2' : ''} flex flex-col`}>
-                    <div className="relative w-full aspect-[1389/1132] rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 group bg-slate-900 shrink-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={partnerImg}
-                        alt={partnerName}
-                        width={1389}
-                        height={1132}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
-
-                      {/* Top Category Badge */}
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-                        <span
-                          className="px-3 py-1 rounded-full text-xs font-bold text-white shadow-md tracking-wide sm:text-[11px]"
-                          style={{ backgroundColor: badgeBg }}
-                        >
-                          {badgeLabel}
-                        </span>
-                      </div>
-
-                      {/* Bottom Info on Image */}
-                      <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-white/95 backdrop-blur-md p-1.5 flex items-center justify-center shrink-0 shadow-md">
-                            {partner.logoUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={partner.logoUrl} alt={partnerName} className="w-full h-full object-contain" />
-                            ) : (
-                              <span className="font-black text-sm" style={{ color: accent.color }}>
-                                {initials(partnerName)}
+                  {/* Visual Media Card: Video for Edmentum/videoUrl partners, Image for others */}
+                  <div className={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-2' : ''} flex flex-col gap-2.5`}>
+                    {embedUrl ? (
+                      <div className="flex flex-col">
+                        <div className="relative w-full aspect-[16/10] sm:aspect-[1389/1132] rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 bg-slate-950 shrink-0">
+                          <iframe
+                            src={`${embedUrl}?rel=0&modestbranding=1`}
+                            title={`${partnerName} ${isVi ? 'Video Giới Thiệu' : 'Intro Video'}`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                            className="w-full h-full border-0 absolute inset-0 z-10"
+                            loading="lazy"
+                          />
+                        </div>
+                        <div className="mt-2.5 px-3.5 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#DEDDD6] flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center shrink-0 border border-[#DEDDD6] shadow-2xs">
+                              {partner.logoUrl ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={partner.logoUrl} alt={partnerName} className="w-full h-full object-contain" />
+                              ) : (
+                                <PlayCircle className="w-5 h-5 text-[#F26522]" />
+                              )}
+                            </div>
+                            <div className="min-w-0">
+                              <span className="font-bold text-[#1E3570] block truncate">
+                                {isVi ? 'Video Giới Thiệu Đối Tác' : 'Partner Intro Video'}
                               </span>
-                            )}
+                              <span className="text-[11px] text-[#5C6069] block truncate">
+                                {partnerName} • {badgeLabel}
+                              </span>
+                            </div>
                           </div>
-                          <div className="min-w-0 flex-1">
-                            <span className="text-xs sm:text-sm font-bold text-white drop-shadow-sm block truncate">
-                              {badgeLabel}
-                            </span>
-                            <span className="text-xs sm:text-[11px] text-white/80 block uppercase tracking-wider">
-                              {partner.category.toUpperCase()} • EPATH ACCREDITED
-                            </span>
+                          <span className="text-[11px] font-bold text-white bg-[#1E3570] px-2.5 py-1 rounded-full shrink-0">
+                            {isVi ? 'Video chính thức' : 'Official Video'}
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="relative w-full aspect-[1389/1132] rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 group bg-slate-900 shrink-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={partnerImg}
+                          alt={partnerName}
+                          width={1389}
+                          height={1132}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+
+                        {/* Top Category Badge */}
+                        <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
+                          <span
+                            className="px-3 py-1 rounded-full text-xs font-bold text-white shadow-md tracking-wide sm:text-[11px]"
+                            style={{ backgroundColor: badgeBg }}
+                          >
+                            {badgeLabel}
+                          </span>
+                        </div>
+
+                        {/* Bottom Info on Image */}
+                        <div className="absolute bottom-3.5 left-3.5 right-3.5 z-20 text-white">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-xl bg-white/95 backdrop-blur-md p-1.5 flex items-center justify-center shrink-0 shadow-md">
+                              {partner.logoUrl ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={partner.logoUrl} alt={partnerName} className="w-full h-full object-contain" />
+                              ) : (
+                                <span className="font-black text-sm" style={{ color: accent.color }}>
+                                  {initials(partnerName)}
+                                </span>
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <span className="text-xs sm:text-sm font-bold text-white drop-shadow-sm block truncate">
+                                {badgeLabel}
+                              </span>
+                              <span className="text-xs sm:text-[11px] text-white/80 block uppercase tracking-wider">
+                                {partner.category.toUpperCase()} • EPATH ACCREDITED
+                              </span>
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
+                    )}
                   </div>
 
                   {/* Partner Details & Features (Collapsible with 'Xem thêm' button) */}

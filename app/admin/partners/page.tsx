@@ -46,6 +46,12 @@ const fields: CrudFieldDef[] = [
     folder: 'partners',
   },
   {
+    key: 'videoUrl',
+    label: 'Video giới thiệu đối tác (YouTube URL / Embed)',
+    kind: 'text',
+    placeholder: 'https://www.youtube.com/watch?v=... hoặc video ID',
+  },
+  {
     key: 'website',
     label: 'Đường dẫn Website chính thức',
     kind: 'text',
