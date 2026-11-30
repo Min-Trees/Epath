@@ -264,5 +264,19 @@ export function getTeacherHighlights(
   const p2 = pickTeamText(member.point2, locale).trim()
   if (p1) out.push(p1)
   if (p2) out.push(p2)
-  return out
+  if (out.length > 0) return out
+
+  // Fallback to DEFAULT_TEAM_MEMBERS by ID or Name if CMS doc has empty highlights
+  const defaultMatch = DEFAULT_TEAM_MEMBERS.find(
+    (d) =>
+      d.id === member.id ||
+      pickTeamText(d.name, locale) === pickTeamText(member.name, locale)
+  )
+  if (defaultMatch && Array.isArray(defaultMatch.highlights)) {
+    return defaultMatch.highlights
+      .map((item) => pickTeamText(item, locale).replace(/^[-•]\s*/, '').trim())
+      .filter(Boolean)
+  }
+
+  return []
 }

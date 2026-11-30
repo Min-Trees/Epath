@@ -98,9 +98,36 @@ export default function AboutPage() {
   const facultySectionSubtitle = pick(aboutContent?.facultySubtitle, locale) || t('faculty.subtitle')
 
   const facultyModelPillars = [
-    { label: t('faculty.international.title'), icon: Globe2, color: '#2E4A9E' },
-    { label: t('faculty.bilingual.title'), icon: GraduationCap, color: '#5C9024' },
-    { label: t('faculty.advisor.title'), icon: ShieldCheck, color: '#F26522' },
+    {
+      title: t('faculty.international.title'),
+      tag: t('faculty.international.tag'),
+      desc: t('faculty.international.desc'),
+      points: [t('faculty.international.p1'), t('faculty.international.p2')],
+      icon: Globe2,
+      color: '#2E4A9E',
+      badgeBg: 'bg-[#2E4A9E]',
+      borderHover: 'hover:border-[#2E4A9E]/40',
+    },
+    {
+      title: t('faculty.bilingual.title'),
+      tag: t('faculty.bilingual.tag'),
+      desc: t('faculty.bilingual.desc'),
+      points: [t('faculty.bilingual.p1'), t('faculty.bilingual.p2')],
+      icon: GraduationCap,
+      color: '#5C9024',
+      badgeBg: 'bg-[#5C9024]',
+      borderHover: 'hover:border-[#8DC63F]/50',
+    },
+    {
+      title: t('faculty.advisor.title'),
+      tag: t('faculty.advisor.tag'),
+      desc: t('faculty.advisor.desc'),
+      points: [t('faculty.advisor.p1'), t('faculty.advisor.p2')],
+      icon: ShieldCheck,
+      color: '#F26522',
+      badgeBg: 'bg-[#F26522]',
+      borderHover: 'hover:border-[#F26522]/40',
+    },
   ]
   const facultyAccents = [
     { color: '#2E4A9E', borderHover: 'hover:border-[#2E4A9E]/40', badgeBg: 'bg-[#2E4A9E]' },
@@ -236,152 +263,84 @@ export default function AboutPage() {
               <div>
                 {/* Header Badge & Icon */}
                 <div className="flex items-center justify-between gap-3 mb-3.5">
-                    <div className="w-10 h-10 bg-[#2E4A9E]/10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.08] shadow-sm">
-                      <Eye className="w-5 h-5 text-[#2E4A9E]" />
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#2E4A9E]/10 text-[#2E4A9E] border border-[#2E4A9E]/20 sm:text-[11px]">
-                      {isVi ? 'Tầm nhìn chiến lược' : 'Strategic Vision'}
-                    </span>
+                  <div className="w-10 h-10 bg-[#2E4A9E]/10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.08] shadow-sm">
+                    <Eye className="w-5 h-5 text-[#2E4A9E]" />
                   </div>
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#2E4A9E]/10 text-[#2E4A9E] border border-[#2E4A9E]/20 sm:text-[11px]">
+                    {isVi ? 'Tầm nhìn chiến lược' : 'Strategic Vision'}
+                  </span>
+                </div>
 
-                  <h3 className="text-lg sm:text-xl font-black text-[#1E3570] mb-1">
-                    {pick(aboutContent?.visionTitle, locale) || t('vision')}
-                  </h3>
-                  <p className="text-xs font-semibold text-[#2E4A9E] mb-3">
-                    {isVi ? 'Kiến tạo nền tảng giáo dục quốc tế bền vững' : 'Building a Sustainable Global Education Pathway'}
-                  </p>
+                <h3 className="text-lg sm:text-xl font-black text-[#1E3570] mb-3">
+                  {pick(aboutContent?.visionTitle, locale) || t('vision')}
+                </h3>
 
-                  {/* Lead Quote */}
+                {/* Lead Text */}
                 <div className="py-2 pl-3.5 border-l-[3px] border-[#2E4A9E] mb-4">
-                      <FormattedCmsCopy
-                        content={visionBody}
-                        className="text-xs sm:text-sm text-[#20242B] font-medium leading-relaxed [&_p]:my-1"
-                      />
-                    </div>
+                  <FormattedCmsCopy
+                    content={visionBody}
+                    className="text-xs sm:text-sm text-[#20242B] font-medium leading-relaxed [&_p]:my-1.5"
+                  />
+                </div>
+              </div>
 
-                    {/* Key Strategic Pillars */}
-                    <div className="space-y-1.5 mb-4">
-                      <h4 className="text-xs font-bold text-[#1E3570] uppercase tracking-wider mb-2 sm:text-[11px]">
-                        {isVi ? 'Trụ Cột Phát Triển Dài Hạn' : 'Key Strategic Pillars'}
-                      </h4>
-
-                      <div className="flex items-start gap-2.5 py-1.5">
-                        <Globe2 className="w-4 h-4 text-[#2E4A9E] shrink-0 mt-0.5" />
-                        <p className="text-xs text-[#20242B]">
-                          <strong className="font-bold">{isVi ? 'Tiếp cận toàn cầu: ' : 'Global access: '}</strong>
-                          <span className="text-[#5C6069]">{isVi ? 'Xóa bỏ rào cản tài chính & địa lý, mang bằng cấp chuẩn Mỹ đến mọi học sinh.' : 'Accessible US-accredited diplomas for all students.'}</span>
-                        </p>
-                      </div>
-
-                      <div className="flex items-start gap-2.5 py-1.5">
-                        <BookOpen className="w-4 h-4 text-[#2E4A9E] shrink-0 mt-0.5" />
-                        <p className="text-xs text-[#20242B]">
-                          <strong className="font-bold">{isVi ? 'Lộ trình K–12: ' : 'K-12 pathway: '}</strong>
-                          <span className="text-[#5C6069]">{isVi ? 'Hành trình xuyên suốt từ Mầm non đến THPT, đảm bảo liên tục không đứt gãy.' : 'Continuous seamless journey from Kindergarten through High School.'}</span>
-                        </p>
-                      </div>
-
-                      <div className="flex items-start gap-2.5 py-1.5">
-                        <Sparkles className="w-4 h-4 text-[#2E4A9E] shrink-0 mt-0.5" />
-                        <p className="text-xs text-[#20242B]">
-                          <strong className="font-bold">{isVi ? 'Tư duy suốt đời: ' : 'Lifelong mindset: '}</strong>
-                          <span className="text-[#5C6069]">{isVi ? 'Nuôi dưỡng niềm say mê tri thức, tự tin hội nhập và thích ứng toàn cầu.' : 'Fostering intellectual passion and global adaptability.'}</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Highlight Bottom Info */}
-                  {showVisionHighlight && (
-                    <div className="flex items-start gap-2 py-2 mt-2 border-t border-[#DEDDD6]/50">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#2E4A9E] shrink-0 mt-0.5" />
-                      <p className="text-xs text-[#20242B] font-medium leading-relaxed">
-                        {visionHighlightText}
-                      </p>
-                    </div>
-                  )}
-                </motion.div>
-
-                {/* 2. MISSION CARD */}
-                <motion.div
-                  id="mission"
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={inViewViewport}
-                  transition={{ duration: duration.slow, delay: 0.08, ease: easeOut }}
-                  className="bg-white rounded-2xl p-5 sm:p-6 lg:p-7 shadow-sm border border-[#DEDDD6] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group relative overflow-clip flex flex-col justify-between scroll-mt-24 sm:scroll-mt-28"
-                >
-                  <div>
-                    {/* Header Badge & Icon */}
-                    <div className="flex items-center justify-between gap-3 mb-3.5">
-                        <div className="w-10 h-10 bg-[#8DC63F]/15 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.08] shadow-sm">
-                          <Target className="w-5 h-5 text-[#5C9024]" />
-                        </div>
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#8DC63F]/15 text-[#5C9024] border border-[#8DC63F]/30 sm:text-[11px]">
-                          {isVi ? 'Sứ mệnh hành động' : 'Action Mission'}
-                        </span>
-                      </div>
-
-                      <h3 className="text-lg sm:text-xl font-black text-[#1E3570] mb-1">
-                        {pick(aboutContent?.missionTitle, locale) || t('mission')}
-                      </h3>
-                      <p className="text-xs font-semibold text-[#5C9024] mb-3">
-                        {isVi ? 'Đồng hành toàn diện cùng học sinh & gia đình' : 'Comprehensive Partnership with Learners & Families'}
-                      </p>
-
-                      {/* Lead Quote */}
-                <div className="py-2 pl-3.5 border-l-[3px] border-[#8DC63F] mb-4">
-                          <FormattedCmsCopy
-                            content={missionBody}
-                            className="text-xs sm:text-sm text-[#20242B] font-medium leading-relaxed [&_p]:my-1"
-                          />
-                        </div>
-
-                        {/* Key Mission Pillars */}
-                        <div className="space-y-1.5 mb-4">
-                          <h4 className="text-xs font-bold text-[#1E3570] uppercase tracking-wider mb-2 sm:text-[11px]">
-                            {isVi ? 'Trụ Cột Hành Động Cốt Lõi' : 'Core Action Pillars'}
-                          </h4>
-
-                          <div className="flex items-start gap-2.5 py-1.5">
-                            <Users className="w-4 h-4 text-[#5C9024] shrink-0 mt-0.5" />
-                            <p className="text-xs text-[#20242B]">
-                              <strong className="font-bold">{isVi ? 'Đồng hành 3 bên: ' : 'Tripartite partnership: '}</strong>
-                              <span className="text-[#5C6069]">{isVi ? 'Cố vấn học thuật 1:1 đồng hành cùng phụ huynh và học sinh từng giai đoạn.' : '1:1 Academic mentorship guiding student and parent progress.'}</span>
-                            </p>
-                          </div>
-
-                          <div className="flex items-start gap-2.5 py-1.5">
-                            <GraduationCap className="w-4 h-4 text-[#5C9024] shrink-0 mt-0.5" />
-                            <p className="text-xs text-[#20242B]">
-                              <strong className="font-bold">{isVi ? 'Chuẩn hóa quốc tế: ' : 'Standardized excellence: '}</strong>
-                              <span className="text-[#5C6069]">{isVi ? 'Tích hợp Edmentum K-12, khảo thí Cambridge và thực nghiệm FabLab EIU.' : 'Combining Edmentum K-12, Cambridge ESOL, and FabLab EIU.'}</span>
-                            </p>
-                          </div>
-
-                          <div className="flex items-start gap-2.5 py-1.5">
-                            <Award className="w-4 h-4 text-[#5C9024] shrink-0 mt-0.5" />
-                            <p className="text-xs text-[#20242B]">
-                              <strong className="font-bold">{isVi ? 'Năng lực toàn diện: ' : '21st Century skills: '}</strong>
-                              <span className="text-[#5C6069]">{isVi ? 'Rèn luyện tự học, tư duy phản biện và xây dựng Student Portfolio cạnh tranh.' : 'Self-directed learning, critical thinking, and global portfolios.'}</span>
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Highlight Bottom Box */}
-                          {showMissionHighlight && (
-                            <div className="p-2.5 rounded-xl bg-[#8DC63F]/10 border border-[#8DC63F]/30 mt-1">
-                              <div className="flex items-start gap-2">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#5C9024] shrink-0 mt-0.5" />
-                                <p className="text-xs text-[#20242B] font-medium leading-relaxed">
-                                  {missionHighlightText}
-                                </p>
-                              </div>
-                            </div>
+              {/* Highlight Bottom Info */}
+              {showVisionHighlight && (
+                <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#2E4A9E]/[0.06] border border-[#2E4A9E]/20 mt-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#2E4A9E] shrink-0 mt-0.5" />
+                  <p className="text-xs text-[#20242B] font-medium leading-relaxed">
+                    {visionHighlightText}
+                  </p>
+                </div>
               )}
-                      </motion.div>
-                    </div>
+            </motion.div>
+
+            {/* 2. MISSION CARD */}
+            <motion.div
+              id="mission"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={inViewViewport}
+              transition={{ duration: duration.slow, delay: 0.08, ease: easeOut }}
+              className="bg-white rounded-2xl p-5 sm:p-6 lg:p-7 shadow-sm border border-[#DEDDD6] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group relative overflow-clip flex flex-col justify-between scroll-mt-24 sm:scroll-mt-28"
+            >
+              <div>
+                {/* Header Badge & Icon */}
+                <div className="flex items-center justify-between gap-3 mb-3.5">
+                  <div className="w-10 h-10 bg-[#8DC63F]/15 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.08] shadow-sm">
+                    <Target className="w-5 h-5 text-[#5C9024]" />
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#8DC63F]/15 text-[#5C9024] border border-[#8DC63F]/30 sm:text-[11px]">
+                    {isVi ? 'Sứ mệnh hành động' : 'Action Mission'}
+                  </span>
+                </div>
+
+                <h3 className="text-lg sm:text-xl font-black text-[#1E3570] mb-3">
+                  {pick(aboutContent?.missionTitle, locale) || t('mission')}
+                </h3>
+
+                {/* Lead Text */}
+                <div className="py-2 pl-3.5 border-l-[3px] border-[#8DC63F] mb-4">
+                  <FormattedCmsCopy
+                    content={missionBody}
+                    className="text-xs sm:text-sm text-[#20242B] font-medium leading-relaxed [&_p]:my-1.5"
+                  />
+                </div>
+              </div>
+
+              {/* Highlight Bottom Box */}
+              {showMissionHighlight && (
+                <div className="p-3.5 rounded-xl bg-[#8DC63F]/10 border border-[#8DC63F]/30 mt-2">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#5C9024] shrink-0 mt-0.5" />
+                    <p className="text-xs text-[#20242B] font-medium leading-relaxed">
+                      {missionHighlightText}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </div>
                   </div>
                 </section>
 
@@ -682,42 +641,100 @@ export default function AboutPage() {
             </section>
 
             {/* ─────────────────────────────────────────────────────────────
-          FACULTY & ACADEMIC BOARD – Teacher Profiles + 50/50 Model
+          FACULTY & ACADEMIC BOARD – 50/50 Model + Teacher Profiles
       ─────────────────────────────────────────────────────────────── */}
-              <section id="faculty" className="py-12 sm:py-16 bg-white border-t border-[#DEDDD6] scroll-mt-24 sm:scroll-mt-28">
-                <div className="container mx-auto px-4">
+              <section id="faculty" className="py-12 sm:py-16 bg-[#F6F5F1] border-t border-[#DEDDD6] scroll-mt-24 sm:scroll-mt-28">
+                <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+                  {/* Section Header */}
                   <motion.div
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={inViewViewport}
                     transition={{ duration: duration.normal, ease: easeOut }}
-                    className="text-center mb-10 max-w-3xl mx-auto"
+                    className="text-center mb-10 sm:mb-12 max-w-3xl mx-auto"
                   >
-                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2E4A9E]/10 text-[#2E4A9E] text-xs font-semibold mb-3">
+                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2E4A9E]/10 text-[#2E4A9E] text-xs font-semibold mb-3 shadow-sm">
                       <Users className="w-3.5 h-3.5" />
                       {facultySectionTitle}
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-[#20242B] mb-2">
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#20242B] mb-3 leading-tight">
                       {facultySectionTitle}
                     </h2>
-                    <p className="text-sm sm:text-base text-[#5C6069]">
+                    <p className="text-sm sm:text-base text-[#5C6069] leading-relaxed max-w-2xl mx-auto">
                       {facultySectionSubtitle}
                     </p>
-                    <div className="flex flex-wrap-balance items-center justify-center gap-2 mt-4">
-                      {facultyModelPillars.map((pillar) => {
-                        const PillarIcon = pillar.icon
-                        return (
-                          <span
-                            key={pillar.label}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#DEDDD6] text-xs font-semibold text-[#20242B] shadow-sm"
-                          >
-                            <PillarIcon className="w-3.5 h-3.5 shrink-0" style={{ color: pillar.color }} />
-                            <span>{pillar.label}</span>
-                          </span>
-                        )
-                      })}
-                    </div>
                   </motion.div>
+
+                  {/* 1. The 3 Pillar Cards for the 50/50 Model + Academic Advisors */}
+                  <div className="grid md:grid-cols-3 gap-6 mb-12 sm:mb-16">
+                    {facultyModelPillars.map((pillar, idx) => {
+                      const IconComponent = pillar.icon
+                      return (
+                        <motion.div
+                          key={pillar.title}
+                          initial={{ opacity: 0, y: 20 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={inViewViewport}
+                          transition={{ duration: duration.slow, delay: 0.08 * idx, ease: easeOut }}
+                          className={`bg-white rounded-2xl p-6 sm:p-7 border border-[#DEDDD6] ${pillar.borderHover} hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col justify-between`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-3 mb-4">
+                              <div
+                                className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm"
+                                style={{ backgroundColor: `${pillar.color}15` }}
+                              >
+                                <IconComponent className="w-5 h-5" style={{ color: pillar.color }} />
+                              </div>
+                              <span
+                                className={`px-3 py-1 rounded-full text-xs font-bold text-white shadow-sm ${pillar.badgeBg}`}
+                              >
+                                {pillar.tag}
+                              </span>
+                            </div>
+
+                            <h3 className="text-lg sm:text-xl font-bold text-[#1E3570] mb-2.5 leading-snug">
+                              {pillar.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-[#5C6069] leading-relaxed mb-5">
+                              {pillar.desc}
+                            </p>
+                          </div>
+
+                          <div className="pt-4 border-t border-[#DEDDD6]/70 space-y-2.5">
+                            {pillar.points.map((pt, pIdx) => (
+                              <div key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#3B3F47] leading-relaxed">
+                                <CheckCircle2
+                                  className="w-4 h-4 shrink-0 mt-0.5"
+                                  style={{ color: pillar.color }}
+                                />
+                                <span>{pt}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )
+                    })}
+                  </div>
+
+                  {/* 2. Featured Teacher Profiles */}
+                  <div className="pt-4 sm:pt-6 border-t border-[#DEDDD6]/70">
+                    <motion.div
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={inViewViewport}
+                      transition={{ duration: duration.normal, ease: easeOut }}
+                      className="text-center mb-8 sm:mb-10 max-w-2xl mx-auto"
+                    >
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#20242B] mb-2">
+                        {isVi ? 'Đội ngũ Giáo viên Tiêu biểu' : 'Featured Faculty Members'}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#5C6069]">
+                        {isVi
+                          ? 'Đội ngũ giáo viên và cố vấn học thuật giàu kinh nghiệm, đạt chuẩn quốc tế đồng hành cùng học sinh'
+                          : 'Experienced international and bilingual educators dedicated to guiding every student'}
+                      </p>
+                    </motion.div>
 
                   <div
                     className={`grid grid-cols-1 sm:grid-cols-2 ${displayFaculty.length === 3 ? 'xl:grid-cols-3 max-w-6xl' : 'xl:grid-cols-4 max-w-7xl'
@@ -732,7 +749,13 @@ export default function AboutPage() {
                       const cardBio = pick(item.bio as { vi?: string; en?: string } | string, locale)
                       const profileItems = getTeacherHighlights(item, locale)
                       const fallbackImg = DEFAULT_TEAM_MEMBERS[idx % DEFAULT_TEAM_MEMBERS.length]?.avatarUrl || '/images/team/viet-dang.jpg'
-                      const cardImg = item.avatarUrl || fallbackImg
+                      const localImageMap: Record<string, string> = {
+                        'viet-dang': '/images/team/viet-dang.jpg',
+                        'tran-xuan-quoc': '/images/team/tran-xuan-quoc.jpg',
+                        'lois-abigail-malvar': '/images/team/lois-abigail-malvar.png',
+                        'thu-huynh': '/images/team/thu-huynh.jpg',
+                      }
+                      const cardImg = (item.id && localImageMap[item.id]) || item.avatarUrl || fallbackImg
 
                       return (
                         <motion.article
@@ -800,6 +823,7 @@ export default function AboutPage() {
                         </motion.article>
                       )
                     })}
+                  </div>
                   </div>
                 </div>
               </section>

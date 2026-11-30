@@ -406,7 +406,7 @@ export function Header() {
                           transition={{ duration: duration.fast, ease: easeOut }}
                           // z-[60] sits above chat-bubble (z-50) and any
                           // sticky / positioned siblings.
-                          className="absolute top-full left-0 mt-1 w-max min-w-[360px] lg:min-w-[400px] max-w-[calc(100vw-2rem)] epath-dropdown-panel z-[60] rounded-none"
+                          className="absolute top-full left-0 mt-1 w-max min-w-max max-w-[calc(100vw-2rem)] epath-dropdown-panel z-[60] rounded-none shadow-xl"
                           onMouseEnter={() => setActiveDropdown(item.label)}
                           onMouseLeave={() => setActiveDropdown(null)}
                         >
@@ -416,12 +416,12 @@ export function Header() {
                                 key={child.label}
                                 href={child.href}
                                 scroll={false}
-                                className="epath-dropdown-item rounded-none"
+                                className="epath-dropdown-item rounded-none whitespace-nowrap"
                                 onClick={(e) =>
                                   handleNavClick(e, child.href, () => setActiveDropdown(null))
                                 }
                               >
-                                <span className="epath-dropdown-item-text">{child.label}</span>
+                                <span className="epath-dropdown-item-text whitespace-nowrap">{child.label}</span>
                               </Link>
                             ))}
                           </div>

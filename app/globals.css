@@ -927,7 +927,8 @@
    with a frosted-light grey fill (#D0D2D3 @ ~70% alpha) so it reads as
    a distinct card against the navy navbar text/white scrolled header. */
 .epath-dropdown-panel {
-  width: max-content;
+  width: max-content !important;
+  min-width: max-content !important;
   background-color: rgba(208, 210, 211, 0.7); /* #D0D2D3 ~70% */
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -936,8 +937,7 @@
   box-shadow:
     0 10px 30px -8px rgba(30, 53, 112, 0.25),
     0 2px 6px rgba(0, 0, 0, 0.06);
-  padding: 8px;
-  overflow: hidden;
+  padding: 8px 12px;
 }
 
 .epath-dropdown-item {
@@ -949,7 +949,7 @@
   color: #1e3570;
   font-size: 0.9375rem;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: nowrap !important;
   text-decoration: none;
   transition: color 0.2s ease-out, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
@@ -964,6 +964,7 @@
 }
 .epath-dropdown-item-text {
   flex: 1;
+  white-space: nowrap !important;
 }
 .epath-dropdown-item:hover .epath-dropdown-item-text {
   text-decoration: underline;
