@@ -165,7 +165,11 @@ export default function PromotionDetailPage() {
 
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#EAEFFB] text-[#2E4A9E] border border-[#2E4A9E]/20">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#2E4A9E]" />
-                <span>{isVi ? 'Chứng nhận Edmentum & Cognia' : 'Edmentum & Cognia Certified'}</span>
+                <span>
+                  {flyer.id === 'flyer-early-bird'
+                    ? (isVi ? 'Chứng nhận Cambridge English & Khung chuẩn Quốc tế' : 'Cambridge English & International Standards')
+                    : (isVi ? 'Chứng nhận Edmentum & Cognia' : 'Edmentum & Cognia Certified')}
+                </span>
               </span>
             </div>
 
@@ -317,19 +321,27 @@ export default function PromotionDetailPage() {
                       {isVi ? 'Lộ trình đào tạo liên kết' : 'Linked Pathway'}
                     </span>
                     <h3 className="text-base sm:text-lg font-bold text-[#1E3570] mb-1">
-                      {isVi
-                        ? 'Khám phá chi tiết chương trình học thuật chuẩn Hoa Kỳ'
-                        : 'Explore The Full US Academic Curriculum'}
+                      {flyer.id === 'flyer-early-bird'
+                        ? (isVi
+                            ? 'Khám phá chi tiết Chương trình Tiếng Anh Bứt Phá (Tiểu học)'
+                            : 'Explore The Primary Mastery English Program')
+                        : (isVi
+                            ? 'Khám phá chi tiết chương trình học thuật chuẩn Hoa Kỳ'
+                            : 'Explore The Full US Academic Curriculum')}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#5C6069]">
-                      {isVi
-                        ? 'Xem cấu trúc môn học, đầu ra và chuẩn kiểm định Cognia & WASC.'
-                        : 'Review curriculum, learning outcomes, and Cognia accreditation.'}
+                      {flyer.id === 'flyer-early-bird'
+                        ? (isVi
+                            ? 'Lộ trình 7 cấp độ chuẩn Cambridge, phát triển tiếng Anh học thuật vững chắc.'
+                            : '7-level Cambridge-aligned pathway empowering academic fluency.')
+                        : (isVi
+                            ? 'Xem cấu trúc môn học, đầu ra và chuẩn kiểm định Cognia & WASC.'
+                            : 'Review curriculum, learning outcomes, and Cognia accreditation.')}
                     </p>
                   </div>
 
                   <Link
-                    href={`/${locale}/programs`}
+                    href={flyer.targetProgram ? `/${locale}/programs/${flyer.targetProgram}` : `/${locale}/programs`}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#2E4A9E] hover:text-white text-[#1E3570] text-xs sm:text-sm font-bold border border-[#DEDDD6] hover:border-[#2E4A9E] shadow-xs transition-all duration-200 shrink-0"
                   >
                     <span>{isVi ? 'Xem lộ trình' : 'View Pathway'}</span>
@@ -417,9 +429,13 @@ export default function PromotionDetailPage() {
                       {isVi ? 'Hình thức học tập' : 'Learning Mode'}
                     </dt>
                     <dd className="font-semibold text-[#20242B]">
-                      {isVi
-                        ? 'Trực tuyến Edmentum + Cố vấn học thuật tại Campus'
-                        : 'Edmentum Online + Campus Advisory'}
+                      {flyer.id === 'flyer-early-bird'
+                        ? (isVi
+                            ? '50% GV Quốc tế + 50% GV Việt Nam (Trực tiếp & Trực tuyến)'
+                            : '50% International + 50% Vietnamese Faculty (Onsite & Online)')
+                        : (isVi
+                            ? 'Trực tuyến Edmentum + Cố vấn học thuật tại Campus'
+                            : 'Edmentum Online + Campus Advisory')}
                     </dd>
                   </div>
                 </dl>
