@@ -10,7 +10,7 @@
     "kindergarten": "Kindergarten",
     "elementary": "Elementary Programs (Grades 3–5)",
     "middle": "Middle School Programs (Grades 6–8)",
-    "high": "High School Programs (Grades 9–12)",
+    "high": "International High School Programs",
     "partners": "International Partners",
     "admissions": "Admissions",
     "promotions": "Special Offers",
@@ -25,7 +25,9 @@
     "achievements": "Achievements",
     "admissionsProcess": "Admissions Pathway",
     "featuredEvents": "Featured Events",
-    "news": "Latest News & Updates"
+    "news": "Latest News & Updates",
+    "coreSubjects": "Core U.S. Curriculum Subjects",
+    "elemMiddleInternational": "International Elementary & Middle School Programs"
   },
   "hero": {
     "welcome": "",
@@ -307,10 +309,12 @@
       "kindergarten": "Preschool & Kindergarten (Ages 3–6)",
       "elementary": "Elementary Programs (Grades 3–5)",
       "middle": "Middle School Programs (Grades 6–8)",
-      "high": "International High School Programs (Grades 9–12)",
+      "high": "International High School Programs",
       "breakthrough-english": "Mastery English Program",
-      "science-foundation": "Core U.S. Curriculum Subjects (Preschool – Grade 2)",
-      "personal-development": "Personal Development"
+      "science-foundation": "Core U.S. Curriculum Subjects",
+      "personal-development": "Personal Development",
+      "core-subjects": "Core U.S. Curriculum Subjects",
+      "elem-middle-international": "International Elementary & Middle School Programs"
     },
     "cta": {
       "title": "Need more advice on academic programs?",

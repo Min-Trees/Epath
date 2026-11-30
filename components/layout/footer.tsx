@@ -191,31 +191,23 @@ export function Footer(props: FooterProps) {
                   href={`/${locale}/programs#breakthrough-english`}
                   className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
                 >
-                  {isVi ? 'Tiếng Anh Bứt Phá' : 'Mastery English Program'}
+                  {isVi ? '1. Tiếng Anh Bứt Phá' : '1. Mastery English Program'}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/programs#science-foundation`}
+                  href={`/${locale}/programs#core-subjects`}
                   className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
                 >
-                  {isVi ? 'Nền tảng Khoa học Quốc tế (Mầm non - Gr 2)' : 'Core U.S. Curriculum Subjects'}
+                  {isVi ? '2. Các môn học Phổ thông Mỹ cốt lõi' : '2. Core U.S. Curriculum Subjects'}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${locale}/programs#elementary`}
+                  href={`/${locale}/programs#elem-middle-international`}
                   className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
                 >
-                  {isVi ? 'Chương trình Tiểu học (Lớp 3 – 5)' : 'Elementary Programs (Grades 3–5)'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/programs#middle`}
-                  className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
-                >
-                  {isVi ? 'Chương trình THCS (Lớp 6 – 8)' : 'Middle School Programs (Grades 6–8)'}
+                  {isVi ? '3. Tiểu học & THCS Quốc tế' : '3. Intl. Elementary & Middle School'}
                 </Link>
               </li>
               <li>
@@ -223,7 +215,7 @@ export function Footer(props: FooterProps) {
                   href={`/${locale}/programs#high`}
                   className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
                 >
-                  {isVi ? 'Chương trình THPT (Lớp 9 – 12)' : 'High School Programs (Grades 9–12)'}
+                  {isVi ? '4. Trung học Phổ thông Quốc tế' : '4. Intl. High School Programs'}
                 </Link>
               </li>
               <li>
@@ -231,7 +223,7 @@ export function Footer(props: FooterProps) {
                   href={`/${locale}/programs#personal-development`}
                   className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
                 >
-                  {isVi ? 'Phát triển Năng lực Cá nhân' : 'Personal Development'}
+                  {isVi ? '5. Phát triển Năng lực Cá nhân' : '5. Personal Development'}
                 </Link>
               </li>
             </ul>

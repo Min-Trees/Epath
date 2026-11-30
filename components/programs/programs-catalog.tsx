@@ -32,7 +32,9 @@ interface Props {
 
 const DEFAULT_LEVEL_IMAGES: Record<string, string> = {
   'breakthrough-english': '/images/programs/program-kindy.jpg',
+  'core-subjects': '/images/programs/program-elementary.jpg',
   'science-foundation': '/images/programs/program-elementary.jpg',
+  'elem-middle-international': '/images/programs/program-middle.jpg',
   elementary: '/images/programs/program-elementary.jpg',
   middle: '/images/programs/program-middle.jpg',
   high: '/images/programs/program-high.jpg',
@@ -43,16 +45,30 @@ const DEFAULT_LEVEL_IMAGES: Record<string, string> = {
 function matchesLevel(p: Program, levelId: string): boolean {
   if (p.level === levelId) return true
   if (levelId === 'breakthrough-english') {
-    return p.level === 'kindergarten' && (p.slug.includes('english') || p.slug.includes('speedup'))
+    return p.level === 'breakthrough-english' || p.slug.includes('but-pha') || p.slug.includes('english') || p.slug.includes('speedup')
   }
-  if (levelId === 'science-foundation') {
-    return p.level === 'kindergarten' && !(p.slug.includes('english') || p.slug.includes('speedup'))
+  if (levelId === 'core-subjects' || levelId === 'science-foundation') {
+    return (
+      p.level === 'core-subjects' ||
+      p.level === 'science-foundation' ||
+      p.slug === 'khoa-hoc-nen-tang-mam-non' ||
+      p.slug === 'khoa-hoc-nen-tang-grade-1-2' ||
+      p.slug === 'tieu-hoc-foundation-standard' ||
+      p.slug === 'thcs-foundation-ielts'
+    )
   }
-  if (levelId === 'personal-development') {
-    return p.slug.includes('portfolio') || p.slug.includes('counseling') || p.slug.includes('development')
+  if (levelId === 'elem-middle-international' || levelId === 'elementary' || levelId === 'middle') {
+    return (
+      p.level === 'elem-middle-international' ||
+      p.slug === 'tieu-hoc-us-academic' ||
+      p.slug === 'thcs-us-middle-school'
+    )
   }
   if (levelId === 'high') {
-    return p.level === 'high' && !p.slug.includes('portfolio') && !p.slug.includes('counseling') && !p.slug.includes('development')
+    return p.level === 'high' && !p.slug.includes('portfolio') && !p.slug.includes('counseling') && !p.slug.includes('development') && !p.slug.includes('advisor')
+  }
+  if (levelId === 'personal-development') {
+    return p.level === 'personal-development' || p.slug.includes('portfolio') || p.slug.includes('counseling') || p.slug.includes('development') || p.slug.includes('advisor')
   }
   return false
 }

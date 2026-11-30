@@ -301,9 +301,8 @@ export function Header() {
       href: `/${locale}/programs`,
       children: [
         { label: t('breakthroughEnglish'), href: `/${locale}/programs#breakthrough-english` },
-        { label: t('scienceFoundation'), href: `/${locale}/programs#science-foundation` },
-        { label: t('elementary'), href: `/${locale}/programs#elementary` },
-        { label: t('middle'), href: `/${locale}/programs#middle` },
+        { label: t('coreSubjects'), href: `/${locale}/programs#core-subjects` },
+        { label: t('elemMiddleInternational'), href: `/${locale}/programs#elem-middle-international` },
         { label: t('high'), href: `/${locale}/programs#high` },
         { label: t('personalDevelopment'), href: `/${locale}/programs#personal-development` },
       ],

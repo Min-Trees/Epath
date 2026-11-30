@@ -10,7 +10,7 @@
     "kindergarten": "Mầm non",
     "elementary": "Chương trình Tiểu học (Lớp 3 – 5)",
     "middle": "Chương trình THCS (Lớp 6 – 8)",
-    "high": "Chương trình THPT (Lớp 9 – 12)",
+    "high": "Chương trình Trung học Phổ thông Quốc tế",
     "partners": "Đối tác Quốc tế",
     "admissions": "Tuyển sinh",
     "promotions": "Chương trình Ưu Đãi",
@@ -20,12 +20,14 @@
     "events": "Sự kiện",
     "register": "Đăng ký tư vấn",
     "breakthroughEnglish": "Chương trình Tiếng Anh Bứt Phá",
-    "scienceFoundation": "Nền tảng Khoa học Quốc tế (Mầm non - Gr 2)",
+    "scienceFoundation": "Các môn học Phổ thông Mỹ cốt lõi",
     "personalDevelopment": "Phát triển Năng lực Cá nhân",
     "achievements": "Thành tích vượt trội",
     "admissionsProcess": "Lộ trình tuyển sinh",
     "featuredEvents": "Sự kiện nổi bật",
-    "news": "Tin tức & Cập nhật"
+    "news": "Tin tức & Cập nhật",
+    "coreSubjects": "Các môn học Phổ thông Mỹ cốt lõi",
+    "elemMiddleInternational": "Chương trình Tiểu học & THCS Quốc tế"
   },
   "hero": {
     "welcome": "",
@@ -308,10 +310,12 @@
       "kindergarten": "Mầm non (3 – 6 tuổi)",
       "elementary": "Tiểu học (Lớp 3 – 5)",
       "middle": "Trung học Cơ sở (Lớp 6 – 8)",
-      "high": "Trung học Phổ thông (Lớp 9 – 12)",
-      "breakthrough-english": "Tiếng Anh Bứt Phá",
-      "science-foundation": "Nền tảng Khoa học Quốc tế (Mầm non - Gr 2)",
-      "personal-development": "Phát triển Năng lực Cá nhân"
+      "high": "Chương trình Trung học Phổ thông Quốc tế",
+      "breakthrough-english": "Chương trình Tiếng Anh Bứt Phá",
+      "science-foundation": "Các môn học Phổ thông Mỹ cốt lõi",
+      "personal-development": "Phát triển Năng lực Cá nhân",
+      "core-subjects": "Các môn học Phổ thông Mỹ cốt lõi",
+      "elem-middle-international": "Chương trình Tiểu học & THCS Quốc tế"
     },
     "cta": {
       "title": "Cần tư vấn thêm về chương trình học?",

@@ -28,8 +28,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
     slug: 'tieng-anh-but-pha-mam-non',
     level: 'breakthrough-english',
     title: {
-      vi: 'Chương trình Tiếng Anh Bứt Phá – Độ tuổi Mầm non (3 – 6 tuổi)',
-      en: 'Mastery English Program – Preschool Stage (Ages 3–6)',
+      vi: '1.1/ Chương trình Tiếng Anh Bứt Phá – Mầm non (3 – 6 tuổi)',
+      en: '1.1/ Mastery English Program – Preschool (Ages 3–6)',
     },
     shortDescription: {
       vi: 'Ở độ tuổi Mầm non, trẻ bắt đầu hình thành nền tảng tiếng Anh như một ngôn ngữ thứ hai thông qua các chủ đề quen thuộc và hoạt động học tập phù hợp với lứa tuổi.',
@@ -65,8 +65,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
     slug: 'tieng-anh-but-pha-tieu-hoc',
     level: 'breakthrough-english',
     title: {
-      vi: 'Chương trình Tiếng Anh Bứt Phá – Độ tuổi Tiểu học (7 – 12 tuổi)',
-      en: 'Mastery English Program – Elementary Stage (Ages 7–12)',
+      vi: '1.2/ Chương trình Tiếng Anh Bứt Phá – Tiểu học (7 – 12 tuổi)',
+      en: '1.2/ Mastery English Program – Elementary (Ages 7–12)',
     },
     shortDescription: {
       vi: 'Nội dung đào tạo gồm 7 cấp độ dành cho học sinh từ 4 đến 12 tuổi theo khung năng lực Cambridge English Qualifications.',
@@ -102,8 +102,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
     slug: 'tieng-anh-but-pha-thcs',
     level: 'breakthrough-english',
     title: {
-      vi: 'Chương trình Tiếng Anh Bứt Phá – Độ tuổi THCS (13 – 16 tuổi)',
-      en: 'Mastery English Program – Middle School (Ages 13–16)',
+      vi: '1.3/ Chương trình Tiếng Anh Bứt Phá – THCS (13 – 16 tuổi)',
+      en: '1.3/ Mastery English Program – Middle School (Ages 13–16)',
     },
     shortDescription: {
       vi: 'Đối với học sinh 13 – 16 tuổi, chương trình tập trung hoàn thiện năng lực tiếng Anh học thuật theo định hướng IELTS.',
@@ -137,9 +137,9 @@ export const DEFAULT_PROGRAMS: Program[] = [
   {
     id: 'default-program-science-foundation-kindy',
     slug: 'khoa-hoc-nen-tang-mam-non',
-    level: 'science-foundation',
+    level: 'core-subjects',
     title: {
-      vi: '1. Mầm non (3 – 6 tuổi)',
+      vi: '2.1/ Chương trình Mầm non (3 – 6 tuổi)',
       en: '2.1/ Preschool Program (Ages 3–6)',
     },
     shortDescription: {
@@ -174,10 +174,10 @@ export const DEFAULT_PROGRAMS: Program[] = [
   {
     id: 'default-program-science-foundation-grade-1-2',
     slug: 'khoa-hoc-nen-tang-grade-1-2',
-    level: 'science-foundation',
+    level: 'core-subjects',
     title: {
-      vi: '2. Grade 1 & Grade 2 (6 – 8 tuổi)',
-      en: '2. Grade 1 & Grade 2 (Ages 6–8)',
+      vi: '2.2/ Chương trình Tiểu học Tiêu chuẩn – Grade 1 & 2',
+      en: '2.2/ Standard Elementary Program – Grades 1 & 2',
     },
     shortDescription: {
       vi: 'Ở Grade 1 & 2, học sinh bắt đầu chuyển từ việc xây dựng nền tảng ngôn ngữ sang sử dụng tiếng Anh như một công cụ để học tập.',
@@ -211,10 +211,10 @@ export const DEFAULT_PROGRAMS: Program[] = [
   {
     id: 'default-program-elem-standard',
     slug: 'tieu-hoc-foundation-standard',
-    level: 'elementary',
+    level: 'core-subjects',
     title: {
-      vi: 'Chương trình Tiêu chuẩn – Foundation Program (Grade 3 – 5)',
-      en: 'Standard Elementary Program (Grades 3–5)',
+      vi: '2.2/ Chương trình Tiểu học Tiêu chuẩn – Grade 3 – 5',
+      en: '2.2/ Standard Elementary Program – Grades 3–5',
     },
     shortDescription: {
       vi: 'Chương trình Tiêu chuẩn với các kiến thức cốt lõi của Toán học, Ngữ văn Mỹ (ELA) và Khoa học, giúp học sinh phát triển năng lực học thuật bằng tiếng Anh theo lộ trình vừa sức.',
@@ -248,10 +248,10 @@ export const DEFAULT_PROGRAMS: Program[] = [
   {
     id: 'default-program-elem-us-academic',
     slug: 'tieu-hoc-us-academic',
-    level: 'elementary',
+    level: 'elem-middle-international',
     title: {
-      vi: 'Chương trình Tiểu học Quốc tế – U.S Academic Program (Grade 3 – 5)',
-      en: 'International Elementary Program (Grades 3–5)',
+      vi: '3.1/ Chương trình Tiểu học Quốc tế – U.S Academic Program (Grade 3 – 5)',
+      en: '3.1/ International Elementary Program (Grades 3–5)',
     },
     shortDescription: {
       vi: 'Chương trình gồm toàn bộ các môn học chính của Chương trình Tiểu học Mỹ trên nền tảng Courseware Elementary của Edmentum.',
@@ -285,10 +285,10 @@ export const DEFAULT_PROGRAMS: Program[] = [
   {
     id: 'default-program-middle-foundation-ielts',
     slug: 'thcs-foundation-ielts',
-    level: 'middle',
+    level: 'core-subjects',
     title: {
-      vi: 'Foundation Program – Lộ trình IELTS và kiến thức cốt lõi (Grade 6 – 8)',
-      en: 'IELTS Pathway & Core Academic Knowledge (Grades 6–8)',
+      vi: '2.3/ Lộ trình IELTS và Kiến thức cốt lõi (Grade 6 – 8)',
+      en: '2.3/ IELTS Pathway & Core Academic Knowledge (Grades 6–8)',
     },
     shortDescription: {
       vi: 'Chinh phục IELTS Band 5.5 và tích luỹ thêm năng lực học thuật, làm quen với 1 tín chỉ Toán hoặc Khoa học từ hè lớp 8.',
@@ -322,10 +322,10 @@ export const DEFAULT_PROGRAMS: Program[] = [
   {
     id: 'default-program-middle-us-pathway',
     slug: 'thcs-us-middle-school',
-    level: 'middle',
+    level: 'elem-middle-international',
     title: {
-      vi: 'U.S. Middle School Pathway – Lộ trình Trung học Cơ sở Mỹ (Grade 6 – 8)',
-      en: 'U.S. Middle School Program (Grades 6–8)',
+      vi: '3.2/ Chương trình Trung học Cơ Sở Mỹ (Grade 6 – 8)',
+      en: '3.2/ U.S. Middle School Program (Grades 6–8)',
     },
     shortDescription: {
       vi: 'Học sinh chính thức trở thành học sinh của Trường học Trực tuyến EdOptions Academy, học theo tín chỉ và tích lũy vào tổng yêu cầu 21.5 tín chỉ Tú tài Mỹ.',
@@ -361,8 +361,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
     slug: 'thpt-dual-diploma',
     level: 'high',
     title: {
-      vi: 'Dual Diploma Pathway – Lộ trình Song bằng Việt – Mỹ (Grade 9 – 12)',
-      en: 'Vietnam–U.S. Dual Diploma Pathway (Grades 9–12)',
+      vi: '4.1/ Lộ trình Song bằng Trung học Phổ thông Mỹ – Việt Nam (Grade 9 – 12)',
+      en: '4.1/ Vietnam–U.S. Dual Diploma Pathway (Grades 9–12)',
     },
     shortDescription: {
       vi: 'Hoàn thành trọn vẹn chương trình THPT Việt Nam kết hợp tích lũy 5.0 - 6.0 tín chỉ Mỹ và chứng chỉ AP để sở hữu đồng thời bằng THPT Việt Nam và U.S. High School Diploma.',
@@ -398,8 +398,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
     slug: 'thpt-us-diploma-fulltime',
     level: 'high',
     title: {
-      vi: 'U.S. Diploma Pathway – Lộ trình bằng Tú Tài Mỹ toàn phần (Grade 9 – 12)',
-      en: 'Full-Time U.S. High School Diploma Pathway (Grades 9–12)',
+      vi: '4.2/ Lộ trình Trung học phổ thông Mỹ Toàn phần (Grade 9 – 12)',
+      en: '4.2/ Full-Time U.S. High School Diploma Pathway (Grades 9–12)',
     },
     shortDescription: {
       vi: 'Lộ trình Tú tài Mỹ toàn phần: Hoàn thành trọn vẹn 21.5 tín chỉ theo chuẩn Hoa Kỳ với EdOptions Academy, tốt nghiệp với tư cách học sinh bản địa Mỹ.',
@@ -435,8 +435,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
     slug: 'thpt-sat-ap',
     level: 'high',
     title: {
-      vi: 'Các khóa luyện SAT và AP (Advanced Placement) (Grade 10 – 12)',
-      en: 'SAT & Advanced Placement (AP) Courses (Grades 10–12)',
+      vi: '4.3/ Các khóa luyện SAT và AP (Advanced Placement) (Grade 10 – 12)',
+      en: '4.3/ SAT & Advanced Placement (AP) Courses (Grades 10–12)',
     },
     shortDescription: {
       vi: 'Khóa luyện Digital SAT (400–1600) và các môn AP® được College Board phê duyệt, tính tín chỉ trực tiếp vào hồ sơ THPT Mỹ.',
@@ -472,8 +472,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
     slug: 'personal-development-portfolio',
     level: 'personal-development',
     title: {
-      vi: 'Khóa học Kỹ năng, Ngoại khóa, Trải nghiệm – Beyond the Classroom Portfolio',
-      en: 'Skills, Extracurricular & Experiential Courses – Beyond the Classroom Portfolio',
+      vi: '5.1/ Khóa học Kỹ năng, Ngoại khóa, Trải nghiệm – Beyond the Classroom Portfolio',
+      en: '5.1/ Skills, Extracurricular & Experiential Courses – Beyond the Classroom Portfolio',
     },
     shortDescription: {
       vi: 'Bên cạnh chương trình học thuật, EPath Education xây dựng hệ thống khóa học kỹ năng, hoạt động ngoại khóa và trải nghiệm thực tế nhằm tạo điều kiện để học sinh vận dụng kiến thức vào cuộc sống.',
@@ -509,8 +509,8 @@ export const DEFAULT_PROGRAMS: Program[] = [
     slug: 'personal-development-advisor',
     level: 'personal-development',
     title: {
-      vi: 'Cố vấn Lộ trình Học tập Quốc tế – International Pathway',
-      en: 'International Pathway Advising',
+      vi: '5.2/ Cố vấn Lộ trình Học tập Quốc tế – International Pathway',
+      en: '5.2/ International Pathway Advising',
     },
     shortDescription: {
       vi: 'Lộ trình học tập quốc tế không giống nhau đối với mọi học sinh. EPath Education cung cấp dịch vụ cố vấn lộ trình học tập quốc tế, đồng hành cùng học sinh và phụ huynh trong quá trình xác định mục tiêu và xây dựng kế hoạch dài hạn.',
