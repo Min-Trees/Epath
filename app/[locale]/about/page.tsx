@@ -238,15 +238,15 @@ export default function AboutPage() {
           >
               <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#2E4A9E]/10 text-[#2E4A9E] text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
                 <Compass className="w-3.5 h-3.5" />
-                <span>{isVi ? 'Định hướng phát triển' : 'Strategic Foundation'}</span>
+                <span>{isVi ? 'Về EPath Education' : 'About EPath Education'}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#20242B] mb-2 leading-tight">
                 {isVi ? 'Tầm Nhìn & Sứ Mệnh EPath Education' : 'Vision & Mission of EPath Education'}
               </h2>
               <p className="text-xs sm:text-sm text-[#5C6069] leading-relaxed max-w-2xl mx-auto">
                 {isVi
-                  ? 'Kim chỉ nam định hướng mọi giải pháp học thuật và hoạt động đồng hành, xây dựng bệ phóng vững chắc để học sinh Việt Nam tự tin vươn ra thế giới.'
-                  : 'Guiding all academic solutions and partnerships, creating a sustainable launchpad for Vietnamese students to confidently integrate into the world.'}
+                  ? 'EPath hướng đến trở thành một giải pháp giáo dục toàn diện, nơi học sinh và phụ huynh được tiếp cận với định hướng giáo dục Phổ thông quốc tế một cách hiệu quả, rõ ràng và bền vững về chi phí.'
+                  : 'EPath aspires to become a comprehensive educational solution through which students and parents can access international K–12 education in a manner that is effective, transparent, and financially sustainable.'}
               </p>
           </motion.div>
 
@@ -267,7 +267,7 @@ export default function AboutPage() {
                     <Eye className="w-5 h-5 text-[#2E4A9E]" />
                   </div>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#2E4A9E]/10 text-[#2E4A9E] border border-[#2E4A9E]/20 sm:text-[11px]">
-                    {isVi ? 'Tầm nhìn chiến lược' : 'Strategic Vision'}
+                    {isVi ? 'Tầm nhìn (Vision)' : 'Vision'}
                   </span>
                 </div>
 
@@ -311,7 +311,7 @@ export default function AboutPage() {
                     <Target className="w-5 h-5 text-[#5C9024]" />
                   </div>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#8DC63F]/15 text-[#5C9024] border border-[#8DC63F]/30 sm:text-[11px]">
-                    {isVi ? 'Sứ mệnh hành động' : 'Action Mission'}
+                    {isVi ? 'Sứ mệnh' : 'Mission'}
                   </span>
                 </div>
 
@@ -727,12 +727,12 @@ export default function AboutPage() {
                       className="text-center mb-8 sm:mb-10 max-w-2xl mx-auto"
                     >
                       <h3 className="text-xl sm:text-2xl font-bold text-[#20242B] mb-2">
-                        {isVi ? 'Đội ngũ Giáo viên Tiêu biểu' : 'Featured Faculty Members'}
+                        {isVi ? 'Đội ngũ giáo viên' : 'Teaching Team'}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#5C6069]">
                         {isVi
-                          ? 'Đội ngũ giáo viên và cố vấn học thuật giàu kinh nghiệm, đạt chuẩn quốc tế đồng hành cùng học sinh'
-                          : 'Experienced international and bilingual educators dedicated to guiding every student'}
+                          ? 'Giáo viên quốc tế đảm nhiệm việc giảng dạy các nội dung học thuật bằng tiếng Anh, trong khi giáo viên song ngữ hỗ trợ học sinh Việt Nam tiếp cận kiến thức, củng cố nội dung và tháo gỡ những khó khăn trong quá trình học tập.'
+                          : 'International teachers deliver academic content in English, while bilingual teachers support Vietnamese students in accessing knowledge, consolidating content, and overcoming difficulties in the learning process.'}
                       </p>
                     </motion.div>
 

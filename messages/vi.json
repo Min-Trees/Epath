@@ -122,9 +122,9 @@
       "p5": "Với đội ngũ giáo viên và cố vấn học tập chuyên môn cao, EPath tập trung phát triển năng lực học thuật, kỹ năng tự học và tư duy thế kỷ 21, giúp học sinh sẵn sàng chinh phục các chương trình quốc tế, đạt các chứng chỉ học thuật và hướng đến mục tiêu dài hạn là hội nhập vào môi trường giáo dục toàn cầu."
     },
     "who": {
-      "title": "Chúng tôi là ai?",
-      "p1": "EPath Education là hệ thống giáo dục chuyên cung cấp các chương trình học quốc tế chuẩn Mỹ.",
-      "p2": "Với hơn 10 năm kinh nghiệm từ hệ thống Little People và 60+ năm kinh nghiệm từ Edmentum International."
+      "title": "Về chúng tôi",
+      "p1": "EPath Education được hình thành từ một câu hỏi rất thực của phụ huynh tại hệ thống Mầm non Little People sau hơn 10 năm vận hành: “Sau Mầm non, con sẽ tiếp tục học theo lộ trình nào để không bị đứt gãy?”",
+      "p2": "Từ nhu cầu đó, EPath ra đời như một lời giải có hệ thống—không chỉ là một chương trình học, mà là một lộ trình giáo dục xuyên suốt từ Tiểu học đến Trung học, giúp học sinh tiếp cận sớm với nền tảng học thuật quốc tế."
     },
     "vision": "Tầm nhìn (Vision)",
     "visionText": "EPath hướng đến trở thành một giải pháp giáo dục toàn diện, nơi học sinh và phụ huynh được tiếp cận với định hướng giáo dục Phổ thông quốc tế một cách hiệu quả, rõ ràng và bền vững về chi phí.\n\nEPath không chỉ cung cấp chương trình học, mà xây dựng một hành trình giáo dục xuyên suốt, kết nối giữa nhà trường, gia đình và các nguồn lực giáo dục trong và ngoài nước.",
@@ -178,8 +178,8 @@
       "m5Desc": "Hoàn thiện lộ trình học tập liên tục từ Mầm non đến THPT."
     },
     "cta": {
-      "title": "Sẵn sàng bắt đầu hành trình cùng EPath?",
-      "subtitle": "Liên hệ ngay để được tư vấn về lộ trình học tập phù hợp nhất cho con bạn",
+      "title": "Bắt đầu hành trình học tập của con cùng EPath",
+      "subtitle": "Mỗi học sinh có một năng lực, sở thích và định hướng khác nhau. EPath Education đồng hành cùng phụ huynh trong việc tìm hiểu chương trình học, đánh giá nhu cầu và xây dựng lộ trình giáo dục phù hợp cho từng giai đoạn phát triển của học sinh.",
       "button": "Liên hệ tư vấn"
     },
     "objective": {
@@ -187,8 +187,8 @@
       "desc": "Đồng hành cùng học sinh xây dựng lộ trình học tập cá nhân hóa."
     },
     "team": {
-      "title": "Đội ngũ",
-      "desc": "Đội ngũ giáo viên quốc tế và Việt Nam giàu kinh nghiệm."
+      "title": "Đội ngũ giáo viên",
+      "desc": "Giáo viên quốc tế đảm nhiệm việc giảng dạy các nội dung học thuật bằng tiếng Anh, trong khi giáo viên song ngữ hỗ trợ học sinh Việt Nam tiếp cận kiến thức, củng cố nội dung và tháo gỡ những khó khăn trong quá trình học tập."
     },
     "achievements": {
       "title": "Thành tích vượt trội",

@@ -122,14 +122,14 @@
       "p5": "Supported by a team of highly qualified teachers and academic advisors, EPath focuses on developing academic competence, self-directed learning, and 21st-century thinking skills. As a result, students are well prepared to succeed in international programs, earn recognized academic credentials, and pursue the long-term goal of integrating into the global education landscape."
     },
     "who": {
-      "title": "Who We Are",
-      "p1": "EPath Education provides American-standard international programs.",
-      "p2": "With over 10 years from Little People and 60+ years from Edmentum."
+      "title": "About Us",
+      "p1": "EPath Education was born out of a very real question raised by parents at the Little People Kindergarten after more than ten years of operation: \"After preschool, which pathway will allow my child to continue learning without interruption?\"",
+      "p2": "In response to that need, EPath was established as a systematic solution: not merely a program of study, but a coherent educational pathway spanning elementary through high school, one that gives students early access to an international academic foundation."
     },
     "vision": "Vision",
     "visionText": "EPath aspires to become a comprehensive educational solution through which students and parents can access international K–12 education in a manner that is effective, transparent, and financially sustainable.\n\nEPath does not simply provide a curriculum; it builds a continuous educational journey that connects schools, families, and educational resources both in Vietnam and abroad.",
     "visionP2": "EPath does not simply provide a curriculum; it builds a continuous educational journey that connects schools, families, and educational resources both in Vietnam and abroad.",
-    "visionHighlight": "Our guiding commitment is to make high-quality international education accessible to more Vietnamese families. By integrating technology, dedicated educators, and flexible learning models, and by continually expanding opportunities with reputable partners, EPath empowers students to develop holistically, to engage confidently with the wider world, and to pursue lifelong learning in a global environment.\n\n\"Education is the most powerful weapon which you can use to change the world.\" – Nelson Mandela",
+    "visionHighlight": "Our guiding commitment is to make high-quality international education accessible to more Vietnamese families. By integrating technology, dedicated educators, and flexible learning models, and by continually expanding opportunities with reputable partners, EPath empowers students to develop holistically, to engage confidently with the wider world, and to pursue lifelong learning in a global environment.",
     "mission": "Mission",
     "missionText": "To build an educational environment that connects schools, families, and specialists, in which students gain access to an internationally benchmarked curriculum while engaging in academic activities, experiential learning, and skills development.",
     "missionP2": "EPath is committed to partnering with parents in the holistic development of every student, not only in academic achievement but also in self-directed learning, thinking skills, and essential life skills.",
@@ -178,17 +178,17 @@
       "m5Desc": "Completed the continuous learning pathway from Kindergarten to High School."
     },
     "cta": {
-      "title": "Ready to Start Your Journey with EPath?",
-      "subtitle": "Contact us for advice on the most suitable learning pathway",
-      "button": "Contact for Consultation"
+      "title": "Begin your child's learning journey with EPath",
+      "subtitle": "Every student has different abilities, interests, and aspirations. EPath Education works alongside parents to explore programs, assess needs, and build an educational pathway suited to each stage of a student's development.",
+      "button": "Consultation & Enquiry"
     },
     "objective": {
       "title": "Objective",
       "desc": "Accompany students to build personalized learning pathways."
     },
     "team": {
-      "title": "Team",
-      "desc": "International and Vietnamese teachers with extensive experience."
+      "title": "Teaching Team",
+      "desc": "International teachers deliver academic content in English, while bilingual teachers support Vietnamese students in accessing knowledge, consolidating content, and overcoming difficulties in the learning process."
     },
     "achievements": {
       "title": "Achievements",
