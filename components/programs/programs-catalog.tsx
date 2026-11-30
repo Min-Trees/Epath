@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, BookOpen, Clock, Eye, Sparkles, AlertCircle, RotateCcw, CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
 import type { Program, Locale } from '@/lib/cms-types'
+import { formatAgeRange } from '@/lib/default-programs'
 import type { DisplayLayout, LevelDef } from './types'
 import { RichTextRenderer } from '@/components/admin/rich-text-renderer'
 import { duration, easeOut, inViewViewport } from '@/lib/motion-presets'
@@ -54,18 +55,6 @@ function matchesLevel(p: Program, levelId: string): boolean {
     return p.level === 'high' && !p.slug.includes('portfolio') && !p.slug.includes('counseling') && !p.slug.includes('development')
   }
   return false
-}
-
-function formatAgeRange(ageRange: string | undefined, locale: Locale): string {
-  if (!ageRange) return ''
-  if (locale === 'vi') return ageRange
-
-  return ageRange
-    .replace(/tuổi/gi, 'years old')
-    .replace(/Lớp\s+(\d+)\s*–\s*(\d+)/gi, 'Grades $1–$2')
-    .replace(/Lớp\s+(\d+)/gi, 'Grade $1')
-    .replace(/Mầm non\s*–\s*Lớp\s*12/gi, 'K–12 (Kindergarten – Grade 12)')
-    .replace(/Mầm non/gi, 'Kindergarten')
 }
 
 export function ProgramsCatalog({

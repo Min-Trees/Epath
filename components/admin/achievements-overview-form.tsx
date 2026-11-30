@@ -50,7 +50,7 @@ export function AchievementsOverviewForm() {
             title: item.title || DEFAULT_ACHIEVEMENTS_CONTENT.title,
             subtitle: item.subtitle || DEFAULT_ACHIEVEMENTS_CONTENT.subtitle,
             desc: item.desc || DEFAULT_ACHIEVEMENTS_CONTENT.desc,
-            metrics: item.metrics?.length ? item.metrics : DEFAULT_ACHIEVEMENTS_CONTENT.metrics,
+            metrics: Array.isArray(item.metrics) ? item.metrics : DEFAULT_ACHIEVEMENTS_CONTENT.metrics,
             olympiad: item.olympiad || DEFAULT_ACHIEVEMENTS_CONTENT.olympiad,
           })
         }
@@ -139,7 +139,7 @@ export function AchievementsOverviewForm() {
             <span>Thành tích Vượt trội & Kết quả Đào tạo</span>
           </div>
           <h1 className="text-xl font-black text-[#1E3570]">
-            Cấu hình Tiêu đề, 4 Chỉ số Học thuật & Banner Olympic
+            Cấu hình Tiêu đề, Chỉ số Học thuật &amp; Banner Olympic
           </h1>
           <p className="text-xs text-[#5C6069]">
             Cập nhật nội dung hiển thị trong khối kết quả đào tạo xuất sắc trên website (Trang Giới thiệu & Chương trình đào tạo).
@@ -328,13 +328,13 @@ export function AchievementsOverviewForm() {
       </Card>
 
       {/* ─────────────────────────────────────────────────────────────
-          2. 4 MAJOR ACADEMIC METRICS
+          2. ACADEMIC METRICS (OPTIONAL)
       ─────────────────────────────────────────────────────────────── */}
       <Card className="border-[#DEDDD6] rounded-2xl shadow-xs">
         <CardHeader className="pb-3 border-b border-[#DEDDD6]/60 flex flex-row items-center justify-between">
           <CardTitle className="text-base font-bold text-[#1E3570] flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-[#2E4A9E]" />
-            <span>4 Chỉ Số Học Thuật Nổi Bật (Major Academic Metrics)</span>
+            <span>Chỉ Số Học Thuật Nổi Bật (Tùy chọn)</span>
           </CardTitle>
           <Button
             type="button"
@@ -348,94 +348,100 @@ export function AchievementsOverviewForm() {
           </Button>
         </CardHeader>
         <CardContent className="pt-5 space-y-4">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {form.metrics.map((metric, idx) => (
-              <div
-                key={idx}
-                className="p-4 rounded-2xl bg-[#F6F5F1] border border-[#DEDDD6] space-y-3 relative group"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#1E3570]">Chỉ số #{idx + 1}</span>
-                  <button
-                    type="button"
-                    onClick={() => removeMetric(idx)}
-                    className="text-[#5C6069] hover:text-red-600 transition-colors cursor-pointer"
-                    title="Xóa chỉ số"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+          {form.metrics.length === 0 ? (
+            <div className="text-center py-6 text-xs text-[#5C6069] bg-[#F6F5F1] rounded-xl border border-[#DEDDD6]">
+              Hiện không hiển thị thẻ chỉ số nào. Bấm &ldquo;Thêm chỉ số&rdquo; nếu muốn bổ sung sau.
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {form.metrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-2xl bg-[#F6F5F1] border border-[#DEDDD6] space-y-3 relative group"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#1E3570]">Chỉ số #{idx + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeMetric(idx)}
+                      className="text-[#5C6069] hover:text-red-600 transition-colors cursor-pointer"
+                      title="Xóa chỉ số"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
 
-                <div>
-                  <Label className="text-[11px] text-[#5C6069]">Số liệu nổi bật (e.g. 92%, 100%, 21.5, 400+)</Label>
-                  <Input
-                    value={metric.number}
-                    onChange={(e) => updateMetric(idx, { number: e.target.value })}
-                    className="rounded-lg border-[#DEDDD6] bg-white text-base font-black text-[#2E4A9E] mt-1"
-                    placeholder="92%"
-                  />
-                </div>
-
-                <div className="space-y-2">
                   <div>
-                    <Label className="text-[11px] text-[#5C6069]">Nhãn chỉ số (VI)</Label>
+                    <Label className="text-[11px] text-[#5C6069]">Số liệu nổi bật</Label>
                     <Input
-                      value={metric.label.vi}
-                      onChange={(e) =>
-                        updateMetric(idx, {
-                          label: { ...metric.label, vi: e.target.value },
-                        })
-                      }
-                      className="rounded-lg border-[#DEDDD6] bg-white text-xs mt-1"
-                      placeholder="Đỗ Đại học Mỹ Uy Tín"
+                      value={metric.number}
+                      onChange={(e) => updateMetric(idx, { number: e.target.value })}
+                      className="rounded-lg border-[#DEDDD6] bg-white text-base font-black text-[#2E4A9E] mt-1"
+                      placeholder="VD: 100%"
                     />
                   </div>
-                  <div>
-                    <Label className="text-[11px] text-[#5C6069]">Nhãn chỉ số (EN)</Label>
-                    <Input
-                      value={metric.label.en}
-                      onChange={(e) =>
-                        updateMetric(idx, {
-                          label: { ...metric.label, en: e.target.value },
-                        })
-                      }
-                      className="rounded-lg border-[#DEDDD6] bg-white text-xs mt-1"
-                      placeholder="US University Acceptance"
-                    />
-                  </div>
-                </div>
 
-                <div className="space-y-2">
-                  <div>
-                    <Label className="text-[11px] text-[#5C6069]">Mô tả giải thích (VI)</Label>
-                    <Textarea
-                      rows={2}
-                      value={metric.desc.vi}
-                      onChange={(e) =>
-                        updateMetric(idx, {
-                          desc: { ...metric.desc, vi: e.target.value },
-                        })
-                      }
-                      className="rounded-lg border-[#DEDDD6] bg-white text-xs resize-none"
-                    />
+                  <div className="space-y-2">
+                    <div>
+                      <Label className="text-[11px] text-[#5C6069]">Nhãn chỉ số (VI)</Label>
+                      <Input
+                        value={metric.label.vi}
+                        onChange={(e) =>
+                          updateMetric(idx, {
+                            label: { ...metric.label, vi: e.target.value },
+                          })
+                        }
+                        className="rounded-lg border-[#DEDDD6] bg-white text-xs mt-1"
+                        placeholder="Nhập nhãn tiếng Việt"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-[11px] text-[#5C6069]">Nhãn chỉ số (EN)</Label>
+                      <Input
+                        value={metric.label.en}
+                        onChange={(e) =>
+                          updateMetric(idx, {
+                            label: { ...metric.label, en: e.target.value },
+                          })
+                        }
+                        className="rounded-lg border-[#DEDDD6] bg-white text-xs mt-1"
+                        placeholder="Enter English label"
+                      />
+                    </div>
                   </div>
-                  <div>
-                    <Label className="text-[11px] text-[#5C6069]">Mô tả giải thích (EN)</Label>
-                    <Textarea
-                      rows={2}
-                      value={metric.desc.en}
-                      onChange={(e) =>
-                        updateMetric(idx, {
-                          desc: { ...metric.desc, en: e.target.value },
-                        })
-                      }
-                      className="rounded-lg border-[#DEDDD6] bg-white text-xs resize-none"
-                    />
+
+                  <div className="space-y-2">
+                    <div>
+                      <Label className="text-[11px] text-[#5C6069]">Mô tả giải thích (VI)</Label>
+                      <Textarea
+                        rows={2}
+                        value={metric.desc.vi}
+                        onChange={(e) =>
+                          updateMetric(idx, {
+                            desc: { ...metric.desc, vi: e.target.value },
+                          })
+                        }
+                        className="rounded-lg border-[#DEDDD6] bg-white text-xs resize-none"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-[11px] text-[#5C6069]">Mô tả giải thích (EN)</Label>
+                      <Textarea
+                        rows={2}
+                        value={metric.desc.en}
+                        onChange={(e) =>
+                          updateMetric(idx, {
+                            desc: { ...metric.desc, en: e.target.value },
+                          })
+                        }
+                        className="rounded-lg border-[#DEDDD6] bg-white text-xs resize-none"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
 

@@ -19,8 +19,8 @@
     "contact": "Consultation & Contact",
     "events": "Events",
     "register": "Register",
-    "breakthroughEnglish": "SpeedUp English Programs",
-    "scienceFoundation": "Science & Academic Foundation (K–Gr 2)",
+    "breakthroughEnglish": "Mastery English Program",
+    "scienceFoundation": "Core U.S. Curriculum Subjects",
     "personalDevelopment": "Personal Development",
     "achievements": "Achievements",
     "admissionsProcess": "Admissions Pathway",
@@ -45,18 +45,18 @@
     "eyebrow": "CORE VALUES",
     "title": "Why Parents Choose EPath?",
     "subtitle": "6 core values that make EPath Education different",
-    "continuousPath": "Continuous Pathway",
-    "continuousPathDesc": "From Kindergarten to High School without interruption.",
-    "usStandard": "US Standards Certified",
-    "usStandardDesc": "Edmentum International — Cognia & WASC certified.",
+    "continuousPath": "A continuous learning pathway",
+    "continuousPathDesc": "We design a seamless educational journey from the preschool foundation (Little People) through high school, ensuring continuity and coherence in each student's academic development.",
+    "usStandard": "Accredited international academic standards",
+    "usStandardDesc": "Our programs are delivered in partnership with Edmentum International (USA), accredited by Cognia and WASC, thereby guaranteeing quality and global recognition.",
     "blended": "Blended Learning",
-    "blendedDesc": "Online + Onsite combined.",
-    "parentsRelax": "Parents Relax",
-    "parentsRelaxDesc": "EPath tracks progress for you.",
-    "portfolio": "Personal Portfolio",
-    "portfolioDesc": "Build Student Portfolio.",
-    "ecosystem": "Open Ecosystem",
-    "ecosystemDesc": "Connect school – family – experts – intl partners.",
+    "blendedDesc": "We flexibly integrate online and in-person learning to maximize learning outcomes and personalize each student's experience.",
+    "parentsRelax": "Personalized learning pathways",
+    "parentsRelaxDesc": "Each pathway is tailored to the student's abilities, goals, and aspirations, informed by a rigorous academic assessment system and in-depth advising.",
+    "portfolio": "Holistic development and personal portfolios",
+    "portfolioDesc": "We combine academics with extracurricular activities, skills development, and real-world experiences to build an internationally competitive student profile that strengthens applications in global admissions.",
+    "ecosystem": "A connected educational ecosystem",
+    "ecosystemDesc": "We foster an open learning environment that links schools, families, specialists, and international partners, broadening learning opportunities through workshops, experiential activities, and educational guidance.",
     "learnMore": "Learn more",
     "viewAll": "View all programs"
   },
@@ -109,15 +109,15 @@
   "about": {
     "hero": {
       "title": "About EPath Education",
-      "subtitle": "International academic pathway from Elementary to High School"
+      "subtitle": "A coherent educational pathway spanning elementary through high school"
     },
     "intro": {
-      "title": "Opening Note",
-      "p1": "EPath Education was born from a very real question asked by parents at the Little People kindergarten system after more than 10 years of operation: \"After kindergarten, what learning pathway will keep my child from being interrupted?\"",
-      "p2": "From that need, EPath was born as a systematic solution — not just an academic program, but a continuous educational pathway from Elementary to High School that helps students access the international academic foundation early.",
-      "p3": "EPath is built on the belief that an effective education goes beyond knowledge transfer — it must create a learning ecosystem where school, family and experts walk together.",
-      "p4": "Through the Blended Learning model (combining Online and Onsite), together with Edmentum International (USA) — accredited by Cognia and WASC, EPath implements standardized programs at international standards while building a community of parents with shared educational direction & goals.",
-      "p5": "With a team of highly qualified teachers and academic advisors, EPath focuses on developing academic capability, self-learning skills and 21st-century thinking, preparing students to conquer international programs, earn academic certifications, and pursue the long-term goal of integrating into the global education environment."
+      "title": "Introduction",
+      "p1": "EPath Education was born out of a very real question raised by parents at the Little People Kindergarten after more than ten years of operation: \"After preschool, which pathway will allow my child to continue learning without interruption?\"",
+      "p2": "In response to that need, EPath was established as a systematic solution: not merely a program of study, but a coherent educational pathway spanning elementary through high school, one that gives students early access to an international academic foundation.",
+      "p3": "EPath is founded on a simple conviction: effective education does not end with the transmission of knowledge; rather, it requires a learning ecosystem in which schools, families, and specialists work hand in hand.",
+      "p4": "Through a Blended Learning model that combines online and in-person instruction, and in partnership with Edmentum International (USA), accredited by Cognia and WASC, EPath delivers a standardized curriculum aligned with international benchmarks while cultivating a community of parents who share the same educational vision and goals.",
+      "p5": "Supported by a team of highly qualified teachers and academic advisors, EPath focuses on developing academic competence, self-directed learning, and 21st-century thinking skills. As a result, students are well prepared to succeed in international programs, earn recognized academic credentials, and pursue the long-term goal of integrating into the global education landscape."
     },
     "who": {
       "title": "Who We Are",
@@ -125,39 +125,39 @@
       "p2": "With over 10 years from Little People and 60+ years from Edmentum."
     },
     "vision": "Vision",
-    "visionText": "EPath aspires to become a comprehensive education solution, where students and parents can access international K-12 education in an effective, clear, and financially sustainable way.",
-    "visionP2": "EPath does more than deliver programs — we build a continuous educational journey connecting school, family and educational resources at home and abroad.",
-    "visionHighlight": "EPath's direction is to make high-quality international education more accessible to Vietnamese families. By combining technology, an experienced education team and a flexible learning model, EPath continuously expands learning opportunities with reputable partners, helping students develop comprehensive competencies ready to integrate and pursue lifelong learning in a global environment.",
+    "visionText": "EPath aspires to become a comprehensive educational solution through which students and parents can access international K–12 education in a manner that is effective, transparent, and financially sustainable.",
+    "visionP2": "EPath does not simply provide a curriculum; it builds a continuous educational journey that connects schools, families, and educational resources both in Vietnam and abroad.",
+    "visionHighlight": "\"Education is the most powerful weapon which you can use to change the world.\" – Nelson Mandela",
     "mission": "Mission",
-    "missionText": "Build an educational environment connecting school – family – experts, where students access international-standard curricula while participating in academic activities, experiences and skill orientation.",
-    "missionP2": "EPath is committed to accompanying parents in the comprehensive development of students — not only in learning but also in self-learning capability, thinking and life skills.",
+    "missionText": "To build an educational environment that connects schools, families, and specialists, in which students gain access to an internationally benchmarked curriculum while engaging in academic activities, experiential learning, and skills development.",
+    "missionP2": "EPath is committed to partnering with parents in the holistic development of every student, not only in academic achievement but also in self-directed learning, thinking skills, and essential life skills.",
     "coreValues": {
       "title": "Core Values",
       "subtitle": "6 values that guide all EPath Education activities",
       "items": {
         "v1": {
-          "title": "Continuous Learning Pathway",
-          "desc": "Building a seamless learning journey from Kindergarten (Little People) to High School, ensuring continuity and consistency in academic development."
+          "title": "A continuous learning pathway",
+          "desc": "We design a seamless educational journey from the preschool foundation (Little People) through high school, ensuring continuity and coherence in each student's academic development."
         },
         "v2": {
-          "title": "Internationally Accredited Academic Standards",
-          "desc": "Implementing a program in partnership with Edmentum International (USA), accredited by Cognia and WASC, ensuring quality and globally recognized value."
+          "title": "Accredited international academic standards",
+          "desc": "Our programs are delivered in partnership with Edmentum International (USA), accredited by Cognia and WASC, thereby guaranteeing quality and global recognition."
         },
         "v3": {
-          "title": "Blended Learning Model",
-          "desc": "Flexibly integrating online and onsite learning to optimize acquisition and personalize the learning experience."
+          "title": "Blended Learning",
+          "desc": "We flexibly integrate online and in-person learning to maximize learning outcomes and personalize each student's experience."
         },
         "v4": {
-          "title": "Personalized Learning Pathways",
-          "desc": "Designing pathways based on each student's capability, goals and direction through academic assessment and in-depth advising."
+          "title": "Personalized learning pathways",
+          "desc": "Each pathway is tailored to the student's abilities, goals, and aspirations, informed by a rigorous academic assessment system and in-depth advising."
         },
         "v5": {
-          "title": "Holistic Development & Personal Portfolio",
-          "desc": "Combining academics with extracurriculars, skills and real-world experience to build an international-standard student profile, increasing competitiveness in global admissions."
+          "title": "Holistic development and personal portfolios",
+          "desc": "We combine academics with extracurricular activities, skills development, and real-world experiences to build an internationally competitive student profile that strengthens applications in global admissions."
         },
         "v6": {
-          "title": "Connected Education Ecosystem",
-          "desc": "Developing an open learning environment connecting school – family – experts – international partners, expanding learning opportunities through workshops, experiential activities and educational orientation."
+          "title": "A connected educational ecosystem",
+          "desc": "We foster an open learning environment that links schools, families, specialists, and international partners, broadening learning opportunities through workshops, experiential activities, and educational guidance."
         }
       }
     },
@@ -189,21 +189,9 @@
       "desc": "International and Vietnamese teachers with extensive experience."
     },
     "achievements": {
-      "title": "Outstanding Achievements & Outcomes",
+      "title": "Achievements",
       "subtitle": "Demonstrating our standardized academic rigor and students' global readiness",
-      "desc": "Throughout their journey at EPath, students consistently achieve outstanding results in standardized international examinations and prestigious academic arenas.",
-      "stat1Number": "92%",
-      "stat1Label": "US University Acceptance",
-      "stat1Desc": "Acceptance rate of EdOptions Academy graduates into accredited universities across the United States.",
-      "stat2Number": "100%",
-      "stat2Label": "Language Proficiency",
-      "stat2Desc": "Students reach IELTS 5.5+ by Grade 8 and IELTS 7.0+ in High School, maximizing scholarship competitiveness.",
-      "stat3Number": "21.5",
-      "stat3Label": "US High School Credits",
-      "stat3Desc": "Earned under Cognia & WASC accreditation to graduate with the status of a native US high school student.",
-      "stat4Number": "400+",
-      "stat4Label": "Accredited US Courses",
-      "stat4Desc": "Edmentum course catalog including College Board approved Advanced Placement (AP®) university-level subjects.",
+      "desc": "Throughout their studies at EPath, students have achieved outstanding results in international examinations and qualifications, affirming both their academic ability and their capacity to adapt to a global educational environment. These results stand as clear evidence of their holistic growth in thinking, learning skills, and readiness for international education.",
       "olympiadTitle": "Academic Olympiads & Applied Innovation",
       "olympiadDesc": "EPath learners regularly earn honors in global competitions (IMEC, STEMCO, GMEC, TIMO) and build applied robotics and 3D printing engineering projects at FabLab EIU."
     },
@@ -213,8 +201,8 @@
       "edmentum": "Years Edmentum"
     },
     "faculty": {
-      "title": "Faculty & Academic Advisory Board",
-      "subtitle": "Balanced model of 50% International Faculty and 50% Specialized Bilingual Teachers",
+      "title": "Faculty & Academic Advisors",
+      "subtitle": "Combining experienced International Teachers, Bilingual Specialists, and Academic Mentors for every learner",
       "desc": "At EPath Education, educational excellence is anchored in a harmonious blend of experienced international educators and dedicated bilingual mentors, ensuring global standards while delivering individualized student support.",
       "international": {
         "title": "50% International Teachers",
@@ -251,80 +239,79 @@
     "subjects": "Subjects:",
     "register": "Register for Consultation",
     "pathwayIntro": {
-      "p1": "At EPath Education, we understand that many families want their children to access high-quality international education, yet still face barriers around cost, geography, flexibility and the ability to sustain long-term study.",
-      "p2": "That's why EPath takes a more sustainable approach: building a continuous international learning pathway from Kindergarten to High School, helping students progressively develop academic foundations, learning skills and global integration capability before stepping into specialized choices such as Dual Diploma, International Baccalaureate, study abroad or international university programs."
+      "p1": "At EPath Education, we understand that many families aspire to give their children access to high-quality international education, yet they continue to face barriers related to cost, geographic distance, flexibility, and long-term sustainability.",
+      "p2": "For this reason, EPath has adopted a more sustainable approach: designing a continuous international learning pathway from preschool through high school. This pathway enables students to progressively develop their academic foundation, learning skills, and global competencies before they embark on specialized options such as the Dual Diploma, an international high school diploma, study abroad, or international university programs."
     },
     "foundationStage": {
-      "title": "Foundation Stage: Kindergarten through Grade 8",
-      "desc": "In the early years and the Elementary – Middle School stage, the most important goal is not a diploma, but building the core competencies that prepare students for international learning environments in the future.",
+      "title": "Foundation Stage: Preschool through Grade 8",
+      "desc": "During the early years and throughout elementary and middle school, the most important objective is not a diploma; it is the development of the core competencies that will prepare students for international learning environments in the future.",
       "goalsTitle": "At EPath, students focus on developing:",
       "goals": [
-        "Academic English foundation",
-        "Mathematical and Scientific thinking",
+        "A strong foundation in academic English",
+        "Mathematical and scientific thinking",
         "Independent learning skills",
-        "Critical thinking and problem solving",
+        "Critical thinking and problem-solving",
         "Adaptability to international environments"
       ],
-      "platformDesc": "To realize this goal, EPath chooses Edmentum International as the core academic platform for the foundation stage. Through Edmentum's international learning and assessment ecosystem combined with EPath's team of teachers and academic advisors, students are monitored objectively, learn along a suitable pathway, and progressively reach the level of bilingual peers.",
-      "note": "Detailed information on Edmentum International is presented in the section \"Why does EPath Education choose Edmentum International?\""
+      "platformDesc": "To achieve these goals, EPath has selected Edmentum International as the core academic platform for the foundation stage. Through Edmentum's international learning and assessment ecosystem, combined with the support of EPath's teachers and academic advisors, students' progress is monitored objectively, they follow an appropriately tailored pathway, and they gradually attain a level of proficiency equivalent to that of their peers in bilingual schools.",
+      "note": "Parents are invited to read more under \"Why Did EPath Education Choose Edmentum International?\""
     },
     "advancedStage": {
-      "title": "Specialized Orientation Stage: Grade 9 and above",
-      "desc": "From Grade 9, requirements around credits, diplomas, academic profile and university orientation become more specialized. This is also the stage where EPath works with families to assess each student's capability, learning goals and future direction to choose a suitable pathway."
+      "title": "Advanced Specialization Stage: Grade 9 and above",
+      "desc": "The period from the end of Grade 8 to the beginning of Grade 9 marks the transition to an advanced academic stage, supported by accredited U.S. online high schools whose diplomas are recognized by the U.S. government and by other countries. Students study directly with these partners, while EPath Education provides academic and administrative support."
     },
     "edoptions": {
       "badge": "US High School Program",
-      "title": "EdOptions Academy — Accredited US High School Pathways",
-      "subtitle": "US High School programs with two flexible pathway options for Vietnamese families",
+      "title": "EdOptions Academy Online High School (operated by Edmentum International)",
+      "subtitle": "Accredited U.S. High School pathways with two options tailored for families",
       "dual": {
-        "label": "Option 1: Dual Diploma",
-        "title": "Dual Diploma — Vietnamese & US High School Diplomas",
-        "desc": "Dual Diploma is a learning pathway that lets students study the Vietnamese High School program and the US High School program via EdOptions Academy at the same time.",
-        "p2": "Instead of transferring to a full-time international school, students continue studying at their current public or private school while completing the subjects and credits required by the US program on EdOptions Academy's online learning platform.",
-        "diplomasTitle": "After fulfilling the academic requirements of both systems, students have the opportunity to receive:",
+        "label": "1.1 The Dual Diploma Option",
+        "title": "Dual Diploma — Vietnam & U.S. High School Diplomas",
+        "desc": "The Dual Diploma is a pathway that allows students to complete the Vietnamese high school curriculum and the U.S. high school curriculum concurrently through EdOptions Academy.",
+        "p2": "Rather than transferring to a full-time international school, students continue to attend their current public or private school while completing the courses and credits required by the U.S. program on the EdOptions Academy online platform.",
+        "diplomasTitle": "Upon fulfilling the academic requirements of both systems, students have the opportunity to earn:",
         "diplomas": [
-          "Vietnamese High School Diploma",
-          "US High School Diploma"
+          "The Vietnamese High School Diploma",
+          "The U.S. High School Diploma"
         ],
-        "p3": "Along with the value of the diploma, the program helps students get used to international learning methods, developing self-study, time management, research and academic English skills.",
-        "p4": "This pathway is especially suitable for students who wish to access US education, prepare study abroad applications or expand admission opportunities to international universities while maintaining their current studies.",
-        "note": "Students study concurrently at their current school and the US High School program toward dual diplomas."
+        "p3": "Beyond the value of the diplomas themselves, the program helps students become accustomed to international learning methods and develop self-directed learning, time management, research skills, and the use of English in academic contexts.",
+        "p4": "This pathway is particularly well suited to students who wish to access the U.S. education system, prepare for study abroad, or broaden their future admission prospects at international universities without leaving their current school environment.",
+        "note": "Students pursue their current school's curriculum and the U.S. high school curriculum in parallel, working toward two graduation diplomas."
       },
       "fulltime": {
-        "label": "Option 2: US Fulltime Diploma",
-        "title": "US Fulltime Diploma — Full-Time US High School Program",
-        "desc": "This pathway is for students who wish to pursue the US High School program full-time via EdOptions Academy rather than concurrently with the domestic curriculum.",
-        "p2": "In this model, students study, accumulate credits and complete graduation requirements entirely according to EdOptions Academy's curriculum. All learning content, assessment and progress tracking follow US education standards in an online environment.",
-        "fitTitle": "This option is suitable for families who want to:",
+        "label": "1.2 The Full-Time U.S. Diploma Option",
+        "title": "Full-Time U.S. Diploma — Official U.S. High School Pathway",
+        "desc": "This pathway is designed for students who wish to complete the entire U.S. high school curriculum through EdOptions Academy and graduate on the same footing as a U.S. domestic student.",
+        "p2": "Under this model, students learn, accumulate credits, and fulfill all graduation requirements entirely within the EdOptions Academy program. All instruction, assessment, and progress monitoring are conducted in accordance with U.S. education standards within an online learning environment.",
+        "fitTitle": "This option is well suited to families who wish to:",
         "fit": [
-          "Pursue a US educational pathway comprehensively",
-          "Need flexibility in study time and location",
-          "Plan for study abroad or international transfer in the future",
-          "Encourage students to develop high levels of independent learning and self-management"
+          "Pursue a comprehensive U.S. educational pathway and earn a U.S. High School Diploma on the same terms as a domestic student.",
+          "Build a strong application for scholarships abroad or for admission to top universities in the United States, Canada, Australia, and beyond.",
+          "Develop advanced self-directed learning skills and, potentially, complete high school early, thereby shortening the overall path to a university degree relative to their peers."
         ],
-        "p3": "Through the program, students access learning methods, assessment standards and academic environments equivalent to US high schools, while building academic profiles suited for university goals.",
-        "p4": "Due to the full-time online nature, students must meet entry requirements for English proficiency, academic results and independent study capability per EdOptions Academy regulations. EPath Education advises and supports parents in evaluating student fit and accompanies the family throughout their academic journey."
+        "p3": "Graduates are recognized by universities as U.S. domestic high school graduates, earning competitive advantages in top global admissions.",
+        "p4": "Given the nature of full-time online learning, students must meet EdOptions Academy's entry requirements regarding English proficiency, academic performance, and capacity for independent study. EPath Education serves as an advisor, supporting parents as they explore the program, assessing each student's readiness, and accompanying families throughout the learning process and, where necessary, the international transition."
       }
     },
     "personalized": {
-      "title": "Personalized International Pathways & 1:1 Academic Mentorship",
-      "desc": "Beyond the Edmentum and EdOptions Academy ecosystem, EPath is gradually expanding its academic partner network to bring more options to high-school students and those preparing for university.",
-      "goalsTitle": "EPath's development direction includes:",
+      "title": "Other International Partners",
+      "desc": "Beyond the Edmentum and EdOptions Academy ecosystem, EPath is progressively expanding its network of academic partners in order to offer a wider range of options for students at the high school and university-preparation stages.",
+      "goalsTitle": "EPath's development priorities include:",
       "goals": [
-        "Connecting with reputable international schools and educational organizations at home and abroad",
-        "Expanding partnerships with education systems in the US, UK, Australia, Canada, Europe and countries with developed education systems",
-        "Sourcing international High School programs with globally recognized transfer value",
-        "Diversifying international diploma options, university foundation programs and transfer pathways suitable for various learning goals"
+        "Building connections with reputable international schools and educational organizations in Vietnam and abroad.",
+        "Expanding collaboration with education systems in the United States, the United Kingdom, Australia, Canada, Europe, and other countries with advanced education systems.",
+        "Identifying international high school programs that offer globally recognized transfer and articulation value.",
+        "Diversifying the range of international diplomas, university foundation programs, and transfer pathways to accommodate a variety of academic goals."
       ],
-      "p2": "Through capability assessment, learning orientation and personalized advising, EPath supports parents and students in choosing the most suitable path — whether the goal is Dual Diploma, International Baccalaureate, university foundation, study abroad or other international transfer programs."
+      "p2": "Through proficiency assessment, academic guidance, and personalized advising, EPath supports parents and students in selecting the most suitable route, whether the goal is a Dual Diploma, an international high school diploma, a university foundation program, study abroad, or another international transfer pathway."
     },
     "levels": {
-      "kindergarten": "Kindergarten (Ages 3–6)",
-      "elementary": "Elementary (Grades 3–5)",
-      "middle": "Middle School (Grades 6–8)",
-      "high": "High School (Grades 9–12)",
-      "breakthrough-english": "SpeedUp English",
-      "science-foundation": "Science & Academic Foundation (K–Gr 2)",
+      "kindergarten": "Preschool & Kindergarten (Ages 3–6)",
+      "elementary": "Elementary Programs (Grades 3–5)",
+      "middle": "Middle School Programs (Grades 6–8)",
+      "high": "International High School Programs (Grades 9–12)",
+      "breakthrough-english": "Mastery English Program",
+      "science-foundation": "Core U.S. Curriculum Subjects (Preschool – Grade 2)",
       "personal-development": "Personal Development"
     },
     "cta": {
@@ -339,8 +326,8 @@
       "subtitle": "Register for free consultation to start your journey with EPath"
     },
     "form": {
-      "title": "Begin Your Child's Learning Journey with EPath",
-      "desc": "Each student has unique strengths, interests, and aspirations. EPath Education partners with parents to explore curricula, evaluate needs, and tailor educational pathways suited to each developmental stage.",
+      "title": "Begin your child's learning journey with EPath",
+      "desc": "Every student has different abilities, interests, and aspirations. EPath Education works alongside parents to explore programs, assess needs, and design an educational pathway suited to each stage of a student's development.",
       "parentName": "Parent's Full Name *",
       "phone": "Phone Number *",
       "email": "Email *",
@@ -374,30 +361,30 @@
     "faq": {
       "title": "Frequently Asked Questions (FAQ)",
       "subtitle": "Detailed guidance on educational pathways, curricula, and admissions at EPath Education",
-      "q1": "What age group is EPath Education suitable for?",
-      "a1": "EPath Education offers comprehensive learning programs for students from Kindergarten to High School, with personalized pathways designed for each developmental milestone. Learners can start with SpeedUp English and Academic Foundation, advancing to full international curricula across Elementary, Middle, and High School.",
-      "q2": "Can students without an English background study at EPath?",
-      "a2": "Yes. Every student undergoes an initial diagnostic assessment before starting. Assessment outcomes help EPath determine current proficiency levels and customize an appropriate placement rather than applying a rigid, one-size-fits-all pathway.",
-      "q3": "How is SpeedUp English different from conventional English courses?",
-      "a3": "SpeedUp English goes beyond conversational fluency to systematically build academic English across developmental stages. Built on official Cambridge University Press curricula and aligned with the Cambridge English Qualifications framework, it empowers students to master listening, speaking, reading, writing, and use English as a powerful tool for subject learning.",
-      "q4": "Is learning English at EPath designed to prepare students for subject learning in English?",
-      "a4": "Yes. A defining core principle of EPath is shifting learners from 'learning English' to 'learning in English'. Beyond language skills, students develop subject-specific academic vocabulary, critical reading, research writing, and analytical reasoning to excel in Bilingual, International, or US curriculum tracks.",
+      "q1": "What age groups does EPath Education serve?",
+      "a1": "EPath Education offers programs for students from preschool through high school, with pathways designed around each stage of development. Students may begin with the Mastery English Program or the International Academic Foundation Program and then progress along international learning pathways at the elementary, middle, and high school levels.",
+      "q2": "Can students with no prior English background study at EPath Education?",
+      "a2": "Yes. Every student completes a placement assessment before beginning a program. The results enable EPath to identify the student's current level and recommend the most appropriate level and program, rather than applying a one-size-fits-all pathway to every learner.",
+      "q3": "How does the Mastery English Program differ from conventional English courses?",
+      "a3": "The Mastery English Program is not limited to developing communicative ability; instead, it is designed to build academic English proficiency in progressive stages. The program is grounded in Cambridge University Press curriculum materials and closely aligned with the Cambridge English Qualifications framework, enabling students to develop Listening, Speaking, Reading, and Writing step by step and to use English as a tool for learning.",
+      "q4": "Is learning English at EPath intended to prepare students for English-medium programs?",
+      "a4": "Yes. A central aim of the program is to help students make the transition from \"learning English\" to \"learning in English.\" In addition to language proficiency, students develop academic vocabulary, reading comprehension, writing, higher-order thinking, and the ability to engage with subject content in English, which is what linguist Jim Cummins describes as Cognitive Academic Language Proficiency (CALP). This forms the foundation for continuing into bilingual or international programs, or into pathways based on the U.S. education system.",
       "q5": "What is the Foundation Track and who is it designed for?",
       "a5": "The Academic Foundation Track is tailored for students seeking to build core academic knowledge in English prior to entering intensive international programs. Depending on age level, students master core subjects including ELA (English Language Arts), Mathematics, and Science while cultivating analytical study habits.",
       "q6": "Does Semi-Homeschooling mean studying entirely at home?",
       "a6": "No. Semi-Homeschooling is a blended learning model combining digital coursework with interactive in-person campus sessions. Students access rigorous international curricula while enjoying campus community interactions, tutor support, and collaborative project-based learning.",
       "q7": "What is the difference between the Dual Diploma Pathway and the U.S. Diploma Pathway?",
-      "a7": "The Dual Diploma Pathway allows students to continue their Vietnamese national curriculum while completing accredited US coursework (5 standard credits + 1 AP credit) to earn both diplomas. The U.S. Diploma Pathway is an intensive full-time track fulfilling all 21.5 US high school credits to graduate as a native US high school student. Pathway selection depends on long-term university goals and family preference.",
+      "a7": "The Dual Diploma Pathway is designed for students who wish to remain in the Vietnamese education system while simultaneously completing a U.S. program, leading to both the Vietnamese High School Diploma and the U.S. High School Diploma. By contrast, the U.S. Diploma Pathway focuses on fulfilling the curriculum and credit requirements of the U.S. education system, leading to the U.S. High School Diploma. The choice of pathway depends on each student's academic goals, post-secondary plans, and long-term aspirations.",
       "q8": "Which institution awards the U.S. High School Diploma?",
-      "a8": "In pathways utilizing EdOptions Academy, students graduate with an official U.S. High School Diploma upon fulfilling credit requirements. EdOptions Academy is the fully accredited online K–12 school of Edmentum International, accredited by Cognia and WASC, approved by College Board AP®, and NCAA eligible.",
-      "q9": "Can students change their learning pathway during their studies?",
-      "a9": "Yes. Pathways are flexible and customized to student growth. EPath conducts periodic assessments and counseling consultations to help parents and students fine-tune their course load, level, or pathway as goals evolve.",
-      "q10": "Does EPath provide individual international academic counseling?",
-      "a10": "Yes. Our International Academic Counseling service guides students and families in setting milestones, evaluating academic strengths, selecting curricula, accumulating AP/SAT credits, and building university application portfolios.",
-      "q11": "Who are the instructors at EPath Education?",
-      "a11": "Depending on the program, EPath deploys a balanced model of 50% International Teachers and 50% Bilingual Teachers. International Teachers hold education degrees and subject-matter teaching experience. Bilingual Teachers (IELTS 7.0+) provide specialized academic support, bridging concepts and personalizing progress for Vietnamese students.",
+      "a8": "In pathways delivered through EdOptions Academy, students complete the program requirements as prescribed in order to earn the U.S. High School Diploma. EdOptions Academy is Edmentum's online K–12 school and is accredited by Cognia and WASC.",
+      "q9": "Can students change their learning pathway during the program?",
+      "a9": "Yes. A learning pathway should be built upon each student's abilities, goals, and actual progress. EPath Education conducts periodic assessments and consultations so that parents and students have a sound basis for adjusting the program, level, or academic direction whenever necessary.",
+      "q10": "Does EPath Education provide individualized international pathway counseling?",
+      "a10": "Yes. Our International Pathway Advising service helps students and parents define goals, evaluate current proficiency, and select the most suitable programs. A pathway may include developing academic English, selecting international programs, preparing for qualifications, accumulating credits, and planning for post-secondary study.",
+      "q11": "Who are the teachers at EPath Education?",
+      "a11": "Depending on the program, EPath Education combines international teachers with bilingual teachers. International teachers deliver academic content in English, while bilingual teachers help Vietnamese students access new knowledge, consolidate content, and overcome difficulties throughout the learning process.",
       "q12": "Can parents monitor their child's learning progress?",
-      "a12": "Yes. Parents receive transparent, continuous updates on learning progress, diagnostic assessment results, and milestone accomplishments via our portal and regular advising reviews."
+      "a12": "Yes. Parents receive regular updates on their child's learning, assessment results, and progress at each stage. This information enables EPath Education to work in partnership with families to adjust and design the most suitable learning pathway."
     },
     "financial": {
       "title": "Financial Policy & Sustainable Educational Investment",
@@ -419,8 +406,8 @@
       "subtitle": "We are always ready to listen and support you"
     },
     "info": {
-      "title": "Begin Your Child's Learning Journey with EPath",
-      "desc": "Each student has unique strengths, interests, and aspirations. EPath Education partners with parents to explore curricula, evaluate needs, and tailor educational pathways suited to each developmental stage.",
+      "title": "Begin your child's learning journey with EPath",
+      "desc": "Every student has different abilities, interests, and aspirations. EPath Education works alongside parents to explore programs, assess needs, and design an educational pathway suited to each stage of a student's development.",
       "address": "Address",
       "phone": "Contact Information",
       "email": "Email",
@@ -619,7 +606,7 @@
     "workingHoursTitle": "Working Hours",
     "workingHours": "Mon – Sat: 08:00 AM – 06:00 PM",
     "contact": {
-      "address": "38 Tran Phu Street, Thu Dau Mot Ward, Ho Chi Minh City",
+      "address": "38 Tran Phu Street, Thu Dau Mot Ward, Ho Chi Minh City, Vietnam",
       "phone": "0937 514 896",
       "email": "infor@epath.edu.vn"
     },

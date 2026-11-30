@@ -47,7 +47,7 @@ function getPartnerKey(partner: { id?: string; name?: string }): 'edmentum' | 'c
   return 'edmentum'
 }
 
-import { DEFAULT_PARTNERS } from '@/lib/default-partners'
+import { DEFAULT_PARTNERS, getPartnerDisplayName } from '@/lib/default-partners'
 
 const fallbackPartners = DEFAULT_PARTNERS
 
@@ -163,9 +163,7 @@ export function PartnersSection() {
 
                     {/* Partner Name */}
                     <h3 className="font-bold text-sm sm:text-base text-[#20242B] mb-2 leading-snug group-hover:text-[#2E4A9E] transition-colors line-clamp-2 min-h-[44px]">
-                      {!isVi && partner.name.includes('Trường Đại học Quốc tế Miền Đông')
-                        ? partner.name.replace('Trường Đại học Quốc tế Miền Đông', 'Eastern International University')
-                        : partner.name}
+                      {getPartnerDisplayName(partner.name, locale)}
                     </h3>
 
                     {/* Partner Description */}

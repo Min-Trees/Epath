@@ -1177,11 +1177,11 @@ export function ProgramsPageForm() {
                   className="rounded border-[#DEDDD6] text-[#2E4A9E] focus:ring-[#2E4A9E] w-4 h-4"
                 />
                 <span className="text-xs font-bold text-[#20242B]">
-                  Bật hiển thị khối 4 chỉ số kết quả đào tạo & banner Olympic trên trang https://www.epath.edu.vn/vi/programs
+                  Bật hiển thị khối Thành tích Vượt trội &amp; Kết quả Đào tạo trên trang /programs
                 </span>
               </label>
               <p className="text-[11px] text-[#5C6069] mt-2 ml-7 leading-relaxed">
-                Khi bật, học sinh & phụ huynh khi xem trang Chương trình đào tạo sẽ thấy ngay minh chứng chất lượng đào tạo (92% đỗ đại học Mỹ, 100% đạt chuẩn ngôn ngữ, 21.5 tín chỉ, 400+ khóa học) ngay trên trang.
+                Khi bật, phụ huynh và học sinh khi xem trang Chương trình đào tạo sẽ thấy khối Thành tích Vượt trội và banner Olympic ngay trên trang.
               </p>
             </CardContent>
           </Card>

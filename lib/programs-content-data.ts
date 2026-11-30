@@ -172,33 +172,33 @@ export const DEFAULT_PROGRAMS_CONTENT: ProgramsContentInput = {
     },
     title: {
       vi: 'EdOptions Academy — Lộ Trình Tú Tài Mỹ Chuẩn Quốc Tế',
-      en: 'EdOptions Academy — Standardized US Diploma Pathways',
+      en: 'EdOptions Academy Online High School (operated by Edmentum International)',
     },
     subtitle: {
       vi: 'Chương trình THPT Hoa Kỳ với hai lựa chọn lộ trình phù hợp với nhu cầu gia đình Việt Nam',
-      en: 'US High School programs offering two tailored tracks to meet Vietnamese families’ diverse aspirations',
+      en: 'Accredited U.S. high school programs with two pathway options tailored to each family’s goals',
     },
     dual: {
       label: {
         vi: 'Lựa chọn 1: Dual Diploma (Song bằng)',
-        en: 'Track 1: Dual Diploma (Dual VN & US)',
+        en: '1.1 The Dual Diploma Option',
       },
       title: {
         vi: 'Dual Diploma — Song bằng THPT Việt Nam & Hoa Kỳ',
-        en: 'Dual Diploma — Simultaneous VN & US High School Graduation',
+        en: 'Dual Diploma — Vietnam & U.S. High School Diplomas',
       },
       desc: {
         vi: 'Dual Diploma là lộ trình học tập cho phép học sinh theo học đồng thời chương trình Trung học phổ thông tại Việt Nam và chương trình Trung học phổ thông Hoa Kỳ thông qua EdOptions Academy.',
-        en: 'Dual Diploma allows students to simultaneously pursue the Vietnamese High School curriculum and accredited US high school courses via EdOptions Academy.',
+        en: 'The Dual Diploma is a pathway that allows students to complete the Vietnamese high school curriculum and the U.S. high school curriculum concurrently through EdOptions Academy.',
       },
       p2: {
         vi: 'Thay vì phải chuyển sang một trường quốc tế toàn thời gian, học sinh vẫn tiếp tục học tại trường Công lập hoặc Tư thục hiện tại, đồng thời hoàn thành các môn học và tín chỉ theo yêu cầu của chương trình Hoa Kỳ trên nền tảng học trực tuyến của EdOptions Academy.',
-        en: 'Instead of transferring to a costly full-time international school, students remain at their current school while fulfilling required US courses on the EdOptions Academy platform.',
+        en: 'Rather than transferring to a full-time international school, students continue to attend their current public or private school while completing the courses and credits required by the U.S. program on the EdOptions Academy online platform.',
       },
       imageUrl: '/images/programs/program-dual-diploma.jpg',
       diplomasTitle: {
         vi: 'Sau khi hoàn thành đầy đủ các yêu cầu học thuật của cả hai hệ thống, học sinh có cơ hội nhận:',
-        en: 'Upon successfully completing all academic requirements, students earn:',
+        en: 'Upon fulfilling the academic requirements of both systems, students have the opportunity to earn:',
       },
       diplomas: {
         vi: [
@@ -206,36 +206,36 @@ export const DEFAULT_PROGRAMS_CONTENT: ProgramsContentInput = {
           'Bằng tốt nghiệp Trung học phổ thông Hoa Kỳ (Cognia & WASC)',
         ],
         en: [
-          'Official Vietnamese High School Diploma',
-          'Accredited US High School Diploma (Cognia & WASC)',
+          'The Vietnamese High School Diploma',
+          'The U.S. High School Diploma',
         ],
       },
       note: {
         vi: 'Học sinh học song song chương trình tại trường hiện tại và chương trình THPT Hoa Kỳ để hướng tới hai văn bằng tốt nghiệp.',
-        en: 'Students study concurrently alongside their current school to earn dual accredited high school credentials.',
+        en: 'Students pursue their current school’s curriculum and the U.S. high school curriculum in parallel, working toward two graduation diplomas.',
       },
     },
     fulltime: {
       label: {
         vi: 'Lựa chọn 2: US Fulltime Diploma (Tú tài Mỹ toàn phần)',
-        en: 'Track 2: US Fulltime Diploma (Homeschool Track)',
+        en: '1.2 The Full-Time U.S. Diploma Option',
       },
       title: {
         vi: 'US Fulltime Diploma — Học toàn thời gian chương trình THPT Hoa Kỳ',
-        en: 'US Fulltime Diploma — 100% Enrollment as an Official US Student',
+        en: 'Full-Time U.S. High School Diploma Pathway',
       },
       desc: {
         vi: 'Đây là lộ trình dành cho những học sinh mong muốn theo học toàn thời gian chương trình Trung học phổ thông Hoa Kỳ thông qua EdOptions Academy thay vì theo học song song với chương trình trong nước.',
-        en: 'A dedicated track for students wishing to pursue a 100% full-time US High School diploma directly through EdOptions Academy.',
+        en: 'This pathway is designed for students who wish to complete the entire U.S. high school curriculum through EdOptions Academy and graduate on the same footing as a U.S. domestic student.',
       },
       p2: {
         vi: 'Trong mô hình này, học sinh sẽ học tập, tích lũy 21.5 tín chỉ và hoàn thành các yêu cầu tốt nghiệp hoàn toàn theo chương trình của EdOptions Academy, được kiểm định bởi Cognia và WASC.',
-        en: 'Students complete all 21.5 core credits aligned with US graduation standards accredited by Cognia and WASC.',
+        en: 'Under this model, students learn, accumulate credits, and fulfill all graduation requirements entirely within the EdOptions Academy program accredited by Cognia and WASC.',
       },
       imageUrl: '/images/programs/program-high-school.jpg',
       fitTitle: {
         vi: 'Lựa chọn này phù hợp với các gia đình mong muốn:',
-        en: 'This track is ideal for families who:',
+        en: 'This option is well suited to families who wish to:',
       },
       fit: {
         vi: [
@@ -245,10 +245,9 @@ export const DEFAULT_PROGRAMS_CONTENT: ProgramsContentInput = {
           'Mong muốn học sinh phát triển khả năng tự học và tự quản lý ở mức độ cao',
         ],
         en: [
-          'Seek comprehensive immersion in the US education system',
-          'Require flexible scheduling and location independence',
-          'Plan to study abroad or transition to international universities',
-          'Value high self-direction and time-management development',
+          'Pursue a comprehensive U.S. educational pathway and earn a U.S. High School Diploma on the same terms as a domestic student.',
+          'Build a strong application for scholarships abroad or for admission to top universities in the United States, Canada, Australia, and beyond.',
+          'Develop advanced self-directed learning skills and, potentially, complete high school early, thereby shortening the overall path to a university degree relative to their peers.',
         ],
       },
     },
@@ -256,15 +255,15 @@ export const DEFAULT_PROGRAMS_CONTENT: ProgramsContentInput = {
   personalized: {
     title: {
       vi: 'Lộ trình Quốc tế cá nhân hóa & Cố vấn học thuật 1:1',
-      en: 'Personalized International Pathways & 1:1 Academic Advising',
+      en: 'Other International Partners & 1:1 Pathway Advising',
     },
     desc: {
       vi: 'Bên cạnh hệ sinh thái Edmentum và EdOptions Academy, EPath đang từng bước mở rộng mạng lưới đối tác học thuật nhằm mang đến nhiều lựa chọn hơn cho học sinh ở bậc Trung học phổ thông và giai đoạn chuẩn bị đại học.',
-      en: 'Alongside Edmentum and EdOptions Academy, EPath continuously expands its global academic partnerships to offer enriched options for high school and pre-college milestones.',
+      en: 'Beyond the Edmentum and EdOptions Academy ecosystem, EPath is progressively expanding its network of academic partners in order to offer a wider range of options for students at the high school and university-preparation stages.',
     },
     goalsTitle: {
       vi: 'Định hướng phát triển của EPath bao gồm:',
-      en: 'EPath’s Strategic Development Focus:',
+      en: 'EPath’s development priorities include:',
     },
     goals: {
       vi: [
@@ -274,15 +273,15 @@ export const DEFAULT_PROGRAMS_CONTENT: ProgramsContentInput = {
         'Đa dạng hóa các lựa chọn bằng cấp quốc tế, chương trình dự bị đại học và lộ trình chuyển tiếp',
       ],
       en: [
-        'Connecting with premier international schools and global educational institutions',
-        'Expanding partnerships across the US, UK, Australia, Canada, and Europe',
-        'Curating accredited international programs with seamless university transferability',
-        'Diversifying diploma options, foundation tracks, and global matriculation pathways',
+        'Building connections with reputable international schools and educational organizations in Vietnam and abroad.',
+        'Expanding collaboration with education systems in the United States, the United Kingdom, Australia, Canada, Europe, and other countries with advanced education systems.',
+        'Identifying international high school programs that offer globally recognized transfer and articulation value.',
+        'Diversifying the range of international diplomas, university foundation programs, and transfer pathways to accommodate a variety of academic goals.',
       ],
     },
     p2: {
       vi: 'Thông qua quá trình đánh giá năng lực, định hướng học tập và tư vấn cá nhân hóa, EPath sẽ hỗ trợ phụ huynh và học sinh lựa chọn con đường phù hợp nhất, dù mục tiêu là chương trình Song bằng, Tú tài Quốc tế, dự bị đại học, du học hay các chương trình chuyển tiếp quốc tế khác.',
-      en: 'Through diagnostic benchmarking and 1:1 counseling, EPath guides parents and students toward the optimal path—whether dual diploma, full-time study, or international university admissions.',
+      en: 'Through proficiency assessment, academic guidance, and personalized advising, EPath supports parents and students in selecting the most suitable route, whether the goal is a Dual Diploma, an international high school diploma, a university foundation program, study abroad, or another international transfer pathway.',
     },
   },
   cta: {

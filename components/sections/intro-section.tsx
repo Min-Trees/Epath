@@ -124,69 +124,45 @@ export function IntroSection() {
               </div>
             ) : (
               <>
-                {/* Fallback Static Paragraphs */}
-                <div className="space-y-4 text-[#5C6069] leading-relaxed text-sm sm:text-base mb-6">
-                  <p>
-                    {isVi ? (
-                      <>
-                        <strong className="text-[#1E3570] font-semibold">EPath Education</strong> là đơn vị giáo dục cung cấp giải pháp học tập cá nhân hóa từ Tiểu học đến Trung học, giúp học sinh tiếp cận nền tảng học thuật quốc tế thông qua mô hình <strong className="text-[#1E3570] font-semibold">Blended Learning</strong> (kết hợp Trực tiếp và Trực tuyến) và hệ sinh thái giáo dục toàn diện.
-                      </>
-                    ) : (
-                      <>
-                        <strong className="text-[#1E3570] font-semibold">EPath Education</strong> provides personalized learning pathways from Elementary through High School, giving students access to international academic standards via our innovative <strong className="text-[#1E3570] font-semibold">Blended Learning</strong> model (online + on-site) and a comprehensive educational ecosystem.
-                      </>
-                    )}
+                {/* Fallback Static Paragraphs matching The EPath Education Story */}
+                <div className="space-y-4 text-[#5C6069] leading-relaxed text-sm sm:text-base mb-8">
+                  <p className="font-bold text-[#1E3570] text-base sm:text-lg">
+                    {isVi ? 'Câu chuyện EPath Education' : 'The EPath Education Story'}
                   </p>
-
                   <p>
-                    {isVi ? (
-                      <>
-                        Chương trình được xây dựng theo định hướng <strong className="text-[#1E3570] font-semibold">Common Core State Standards (Mỹ)</strong>, kết hợp học liệu từ <strong className="text-[#1E3570] font-semibold">Edmentum International</strong> — tổ chức giáo dục uy tín được kiểm định bởi <strong className="text-[#1E3570] font-semibold">Cognia và WASC</strong> — nhằm phát triển năng lực học thuật, kỹ năng tự học và tư duy thế kỷ 21.
-                      </>
-                    ) : (
-                      <>
-                        Our curriculum is aligned with the <strong className="text-[#1E3570] font-semibold">U.S. Common Core State Standards</strong>, incorporating accredited learning resources from <strong className="text-[#1E3570] font-semibold">Edmentum International</strong> — accredited by <strong className="text-[#1E3570] font-semibold">Cognia & WASC</strong> — to cultivate academic excellence, independent learning skills, and 21st-century critical thinking.
-                      </>
-                    )}
+                    {isVi
+                      ? 'Xu hướng giáo dục phổ thông quốc tế bằng hình thức học trực tuyến đang ngày càng phát triển, mở ra nhiều cơ hội để học sinh tại Việt Nam sở hữu các bằng cấp và chứng chỉ quốc tế với mức học phí dễ tiếp cận hơn. Nếu được định hướng và xây dựng lộ trình ngay từ Tiểu học, học sinh tại các trường công Việt Nam hoàn toàn có khả năng học thuật tương đương với học sinh ở các trường song ngữ Quốc tế.'
+                      : 'International K–12 education delivered through online learning is expanding rapidly worldwide, and it is opening up unprecedented opportunities for students in Vietnam to earn internationally recognized diplomas and qualifications at a far more accessible cost. When guided by a well-designed pathway from the early elementary years, students in Vietnamese public schools are fully capable of attaining academic standards comparable to those of their peers in bilingual and international schools.'}
                   </p>
-
                   <p>
-                    {isVi ? (
-                      <>
-                        EPath kết nối nhà trường, gia đình và các đối tác giáo dục uy tín để xây dựng lộ trình học tập rõ ràng, giúp giáo dục quốc tế chất lượng cao trở nên dễ tiếp cận hơn với các gia đình Việt Nam.
-                      </>
-                    ) : (
-                      <>
-                        EPath connects schools, families, and trusted global educational partners to establish clear pathways, making high-quality international education truly accessible for Vietnamese families.
-                      </>
-                    )}
+                    {isVi
+                      ? 'Hợp tác cùng Edmentum International (đơn vị cung cấp học liệu số K-12 hàng đầu Hoa Kỳ mang đến các lộ trình học thuật được kiểm định bởi những tổ chức giáo dục uy tín như Cognia và WASC), EPath Education xây dựng hai định hướng rõ ràng: lộ trình Song bằng Việt – Mỹ (tốt nghiệp song song với Chương trình Phổ thông Việt Nam) và lộ trình Tú tài Mỹ toàn phần.'
+                      : 'In partnership with Edmentum International, a leading U.S. provider of K–12 digital curriculum whose academic programs are accredited by respected bodies such as Cognia and WASC, EPath Education has developed two clearly defined pathways: the Vietnam–U.S. Dual Diploma Pathway, completed alongside the Vietnamese national curriculum, and the full-time U.S. High School Diploma Pathway.'}
                   </p>
-                </div>
-
-                {/* Paragraph 4: Highlighted Callout / Origin Story */}
-                <div className="py-2.5 pl-4 border-l-4 border-[#8DC63F] my-6 text-[#20242B] relative">
-                  <div className="flex items-start gap-3">
-                    <Quote className="w-5 h-5 text-[#8DC63F] flex-shrink-0 mt-0.5" />
-                    <p className="text-sm sm:text-[0.9375rem] leading-relaxed text-[#20242B]">
-                      {isVi ? (
-                        <>
-                          EPath Education được hình thành từ một câu hỏi rất thực của phụ huynh tại hệ thống Mầm non Little People sau hơn 10 năm vận hành:{' '}
-                          <span className="font-semibold text-[#1E3570] italic">
-                            &ldquo;Sau Mầm non, con sẽ tiếp tục học theo lộ trình nào để không bị đứt gãy?&rdquo;
-                          </span>{' '}
-                          Từ nhu cầu đó, EPath ra đời như một lời giải có hệ thống.
-                        </>
-                      ) : (
-                        <>
-                          EPath Education was born from a genuine question asked by parents at Little People Kindergarten after 10+ years of operation:{' '}
-                          <span className="font-semibold text-[#1E3570] italic">
-                            &ldquo;After Kindergarten, what pathway should our child follow so learning remains unbroken?&rdquo;
-                          </span>{' '}
-                          From that real need, EPath was established as a systematic, long-term solution.
-                        </>
-                      )}
-                    </p>
-                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-[#1E3570] pt-2">
+                    {isVi
+                      ? 'Các bạn nhỏ trưởng thành cùng EPath Education sẽ như thế nào?'
+                      : 'What will students who grow up with EPath Education achieve?'}
+                  </h3>
+                  {(isVi
+                    ? [
+                      'Sở hữu bằng tốt nghiệp THPT Mỹ được công nhận rộng rãi bởi các trường đại học trên toàn thế giới.',
+                      'Bổ sung nền tảng học thuật vững vàng với chứng chỉ AP và hồ sơ ngoại khoá chuẩn chỉnh, giúp nâng cao lợi thế cạnh tranh và xin học bổng trong các kỳ tuyển sinh Đại học toàn cầu.',
+                      'Tham gia các kỳ thi Olympiad và sân chơi học thuật uy tín như IMEC, STEMCO, GMEC, TIMO... giúp học sinh ghi nhận năng lực và tích lũy thành tích học tập.',
+                    ]
+                    : [
+                      'A U.S. high school diploma that is widely recognized by universities worldwide.',
+                      "A robust academic foundation, strengthened by Advanced Placement (AP) credentials and a well-curated extracurricular portfolio, which together enhance students' competitiveness for admission and scholarships in global university admissions.",
+                      'Participation in prestigious Olympiads and academic competitions such as IMEC, STEMCO, GMEC, and TIMO, through which students have their abilities formally recognized and accumulate a record of academic achievement.',
+                    ]
+                  ).map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-3 py-1">
+                      <CheckCircle2 className="w-5 h-5 text-[#8DC63F] shrink-0 mt-0.5" />
+                      <span className="text-sm sm:text-base text-[#20242B] font-medium leading-relaxed">
+                        {item}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </>
             )}

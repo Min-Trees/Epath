@@ -6,7 +6,7 @@
  *  - Reorder by drag (mouse only) or via move up/down buttons
  *  - Toggle isActive
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -32,7 +32,7 @@ import { ReviewFeedbackBanner } from './review/review-feedback-banner'
 export interface CrudFieldDef {
   key: string
   label: string
-  kind: 'text' | 'textarea' | 'number' | 'select' | 'checkbox' | 'image' | 'richtext'
+  kind: 'text' | 'textarea' | 'number' | 'select' | 'checkbox' | 'image' | 'richtext' | 'list'
   options?: { value: string; label: string }[]
   placeholder?: string
   multilang?: boolean
@@ -113,10 +113,25 @@ export function CrudList<T extends CrudItem>({
   const handleSubmit = async (form: Record<string, unknown>) => {
     try {
       setFieldErrors(null)
+      const cleanedForm: Record<string, unknown> = { ...form }
+      fields.forEach((f) => {
+        if (f.kind === 'list' && Array.isArray(cleanedForm[f.key])) {
+          cleanedForm[f.key] = (
+            cleanedForm[f.key] as Array<{ vi?: string; en?: string } | string>
+          )
+            .map((item) => {
+              if (typeof item === 'string') return item.trim()
+              return { vi: (item.vi ?? '').trim(), en: (item.en ?? '').trim() }
+            })
+            .filter((item) =>
+              typeof item === 'string' ? Boolean(item) : Boolean(item.vi || item.en)
+            )
+        }
+      })
       if (editing?.id) {
-        await update(editing.id, form)
+        await update(editing.id, cleanedForm)
       } else {
-        await create({ ...form, order: items.length, isActive: true })
+        await create({ ...cleanedForm, order: items.length, isActive: true })
       }
       setIsDialogOpen(false)
       setEditing(null)
@@ -184,6 +199,19 @@ export function CrudList<T extends CrudItem>({
       if (!val) return false
       if (typeof val === 'string') return val.toLowerCase().includes(q)
       if (typeof val === 'number') return String(val).includes(q)
+      if (Array.isArray(val)) {
+        return val.some((entry) => {
+          if (typeof entry === 'string') return entry.toLowerCase().includes(q)
+          if (entry && typeof entry === 'object') {
+            const loc = entry as { vi?: string; en?: string }
+            return Boolean(
+              (loc.vi && loc.vi.toLowerCase().includes(q)) ||
+              (loc.en && loc.en.toLowerCase().includes(q))
+            )
+          }
+          return false
+        })
+      }
       if (typeof val === 'object') {
         const localized = val as { vi?: string; en?: string }
         return (
@@ -455,7 +483,9 @@ function CrudDialog({
       const next: Record<string, unknown> = {}
       fields.forEach((f) => {
         const v = initial?.[f.key]
-        if (f.multilang) {
+        if (f.kind === 'list') {
+          next[f.key] = Array.isArray(v) ? v : []
+        } else if (f.multilang) {
           next[f.key] = v ?? { vi: '', en: '' }
         } else {
           // For required selects/text, default to '' rather than undefined
@@ -574,6 +604,95 @@ function CrudDialog({
   )
 }
 
+function formatListToLines(
+  list: Array<{ vi?: string; en?: string } | string> | undefined,
+  lang: 'vi' | 'en'
+): string {
+  if (!Array.isArray(list)) return ''
+  return list
+    .map((item) => (typeof item === 'string' ? item : item?.[lang] ?? ''))
+    .join('\n')
+}
+
+function MultilangListField({
+  field,
+  value,
+  onChange,
+}: {
+  field: CrudFieldDef
+  value: unknown
+  onChange: (v: unknown) => void
+}) {
+  const arr = Array.isArray(value)
+    ? (value as Array<{ vi?: string; en?: string } | string>)
+    : []
+  const [viText, setViText] = useState(() => formatListToLines(arr, 'vi'))
+  const [enText, setEnText] = useState(() => formatListToLines(arr, 'en'))
+  const lastEmittedRef = useRef<unknown>(null)
+
+  useEffect(() => {
+    if (value !== lastEmittedRef.current) {
+      const nextArr = Array.isArray(value)
+        ? (value as Array<{ vi?: string; en?: string } | string>)
+        : []
+      setViText(formatListToLines(nextArr, 'vi'))
+      setEnText(formatListToLines(nextArr, 'en'))
+    }
+  }, [value])
+
+  const emit = (nextVi: string, nextEn: string) => {
+    const viLines = nextVi.split(/\r?\n/)
+    const enLines = nextEn.split(/\r?\n/)
+    const len = Math.max(viLines.length, enLines.length)
+    const merged = Array.from({ length: len }, (_, i) => ({
+      vi: viLines[i] ?? '',
+      en: enLines[i] ?? '',
+    }))
+    lastEmittedRef.current = merged
+    onChange(merged)
+  }
+
+  return (
+    <div className="space-y-3 p-4 rounded-lg border bg-gray-50/50" style={{ borderColor: 'rgba(35,31,32,0.1)' }}>
+      <Label className="font-semibold">{field.label}</Label>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium px-2 py-1 rounded bg-[#3A53A3] text-white">VI</span>
+            <span className="text-xs text-gray-500">Tiếng Việt (mỗi dòng 1 ý)</span>
+          </div>
+          <Textarea
+            value={viText}
+            onChange={(e) => {
+              const nextVi = e.target.value
+              setViText(nextVi)
+              emit(nextVi, enText)
+            }}
+            placeholder={field.placeholder}
+            className="min-h-[140px]"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium px-2 py-1 rounded bg-gray-600 text-white">EN</span>
+            <span className="text-xs text-gray-500">English (one bullet per line)</span>
+          </div>
+          <Textarea
+            value={enText}
+            onChange={(e) => {
+              const nextEn = e.target.value
+              setEnText(nextEn)
+              emit(viText, nextEn)
+            }}
+            placeholder={field.placeholder}
+            className="min-h-[140px]"
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function FieldRow({
   field,
   value,
@@ -585,6 +704,10 @@ function FieldRow({
   onChange: (v: unknown) => void
   error?: string
 }) {
+  if (field.kind === 'list') {
+    return <MultilangListField field={field} value={value} onChange={onChange} />
+  }
+
   if (field.multilang) {
     const obj = (value as { vi?: string; en?: string } | undefined) ?? { vi: '', en: '' }
     if (field.kind === 'richtext') {

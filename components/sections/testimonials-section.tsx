@@ -39,9 +39,30 @@ export function TestimonialsSection() {
     return acc
   }, [])
 
+  const localizeName = (name: string) => {
+    if (locale !== 'en') return name
+    return name
+      .replace(/^Chị\s+Nguyễn Thị Lan$/i, 'Ms. Nguyen Thi Lan')
+      .replace(/^Anh\s+Trần Văn Minh$/i, 'Mr. Tran Van Minh')
+      .replace(/^Chị\s+Phạm Thị Hương$/i, 'Ms. Pham Thi Huong')
+      .replace(/^Chị\s+/i, 'Ms. ')
+      .replace(/^Anh\s+/i, 'Mr. ')
+  }
+
+  const localizeRole = (role?: string) => {
+    if (locale !== 'en') return role || 'Phụ huynh học sinh'
+    if (!role) return 'Parent of an EPath learner'
+    return role
+      .replace(/Phụ huynh học sinh/gi, 'Parent')
+      .replace(/Quận 1/gi, 'District 1')
+      .replace(/Thủ Đức/gi, 'Thu Duc')
+      .replace(/Bình Thạnh/gi, 'Binh Thanh')
+      .replace(/TP\.HCM/gi, 'HCMC')
+  }
+
   const testimonials = uniqueTestimonials.map((item) => ({
-    name: item.name,
-    role: item.role || (locale === 'en' ? 'Parent of an EPath learner' : 'Phụ huynh học sinh'),
+    name: localizeName(item.name),
+    role: localizeRole(item.role),
     quote: (locale === 'en' ? item.content?.en : item.content?.vi) || item.content?.vi || item.content?.en || '',
     rating: item.rating || 5,
     avatarUrl: item.avatarUrl,

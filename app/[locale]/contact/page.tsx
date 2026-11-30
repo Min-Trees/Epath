@@ -92,12 +92,10 @@ export default function ContactPage() {
                 className="text-2xl sm:text-3xl font-black text-[#1E3570] mb-3"
                 style={{ fontFamily: "'SVN-Gilroy', var(--font-gilroy), system-ui, sans-serif" }}
               >
-                {locale === 'vi' ? 'Bắt đầu hành trình học tập của con cùng EPath' : "Begin Your Child's Learning Journey with EPath"}
+                {t('info.title')}
               </h2>
               <p className="text-xs sm:text-sm text-[#5C6069] leading-relaxed mb-6">
-                {locale === 'vi'
-                  ? 'Mỗi học sinh có một năng lực, sở thích và định hướng khác nhau. EPath Education đồng hành cùng phụ huynh trong việc tìm hiểu chương trình học, đánh giá nhu cầu và xây dựng lộ trình giáo dục phù hợp cho từng giai đoạn phát triển của học sinh.'
-                  : 'Each student has unique strengths, interests, and aspirations. EPath Education partners with parents to explore curricula, evaluate needs, and tailor educational pathways suited to each developmental stage.'}
+                {t('info.desc')}
               </p>
 
               <div className="space-y-4 mb-8">
@@ -112,7 +110,7 @@ export default function ContactPage() {
                     <p className="text-xs sm:text-sm text-[#5C6069] leading-relaxed">
                       {locale === 'vi'
                         ? '38 Trần Phú, Phường Thủ Dầu Một, Hồ Chí Minh'
-                        : '38 Tran Phu Street, Thu Dau Mot Ward, Ho Chi Minh City'}
+                        : '38 Tran Phu Street, Thu Dau Mot Ward, Ho Chi Minh City, Vietnam'}
                     </p>
                   </div>
                 </div>

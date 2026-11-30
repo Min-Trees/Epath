@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getAdminDb } from '@/lib/firebase-admin'
 import { isFirebaseAdminConfigured } from '@/lib/firebase-admin'
 import { CollectionNames } from '@/lib/cms-types'
+import { DEFAULT_TEAM_MEMBERS } from '@/lib/default-team'
 
 // ============================================================
 // Seed data – built from the canonical `data-content/` documents:
@@ -407,98 +408,7 @@ const seedData = {
   // ----------------------------------------------------------
   // TEAM MEMBERS / FACULTY & ACADEMIC BOARD
   // ----------------------------------------------------------
-  teamMembers: [
-    {
-      name: {
-        vi: '50% Giáo viên Quốc tế',
-        en: '50% International Teachers',
-      },
-      tag: {
-        vi: 'Giảng dạy bằng Tiếng Anh 100%',
-        en: '100% English Instruction',
-      },
-      role: {
-        vi: 'Giáo viên Quốc tế',
-        en: 'International Faculty',
-      },
-      bio: {
-        vi: 'Ưu tiên có bằng Cử nhân Giáo dục Tiểu học hoặc Trung học (Elementary / Secondary Education), dày dặn kinh nghiệm giảng dạy các môn học thuật (Academic Subjects) theo chuẩn giáo dục Hoa Kỳ và Cambridge.',
-        en: 'Prioritised with Bachelor of Elementary or Secondary Education, extensive experience teaching academic subjects under US and Cambridge standards.',
-      },
-      point1: {
-        vi: 'Trực tiếp giảng dạy các tiết học trực tuyến và trực tiếp về Toán, Khoa học, Ngữ văn Anh (ELA).',
-        en: 'Directly teaches online and in-person lessons in Math, Science, and English Language Arts (ELA).',
-      },
-      point2: {
-        vi: 'Hình thành phản xạ ngôn ngữ tự nhiên, ngữ âm chuẩn xác và tư duy phản biện cho học sinh.',
-        en: 'Cultivates natural language reflexes, accurate phonics, and critical thinking skills for students.',
-      },
-      avatarUrl: '/images/about/faculty-international.jpg',
-      order: 0,
-      isActive: true,
-      status: 'PUBLISHED',
-    },
-    {
-      name: {
-        vi: '50% Giáo viên Song ngữ',
-        en: '50% Bilingual Teachers',
-      },
-      tag: {
-        vi: 'IELTS 7.0+ & Chuyên môn Sư phạm',
-        en: 'IELTS 7.0+ & Pedagogical Expertise',
-      },
-      role: {
-        vi: 'Giáo viên Song ngữ',
-        en: 'Bilingual Faculty',
-      },
-      bio: {
-        vi: 'Đội ngũ thầy cô Việt Nam sở hữu chứng chỉ IELTS từ 7.0 trở lên, có năng lực tiếng Anh học thuật xuất sắc và thấu hiểu sâu sắc đặc điểm tâm lý, rào cản ngôn ngữ của học sinh Việt Nam.',
-        en: "Vietnamese faculty holding IELTS 7.0+, possessing excellent academic English proficiency and deep empathy for Vietnamese learners' language barriers.",
-      },
-      point1: {
-        vi: 'Đồng hành hướng dẫn, giải thích các khái niệm học thuật khó và củng cố kiến thức cho từng bạn.',
-        en: 'Accompanies learners, explains complex academic concepts, and reinforces key knowledge.',
-      },
-      point2: {
-        vi: 'Hỗ trợ cá nhân hóa việc học, tổ chức các buổi phụ đạo (tutor) nhằm lấp đầy lỗ hổng kiến thức kịp thời.',
-        en: 'Supports personalised learning, providing tutoring sessions to bridge knowledge gaps promptly.',
-      },
-      avatarUrl: '/images/about/faculty-bilingual.jpg',
-      order: 1,
-      isActive: true,
-      status: 'PUBLISHED',
-    },
-    {
-      name: {
-        vi: 'Cố vấn Học thuật (Academic Advisor)',
-        en: 'Academic Advisors',
-      },
-      tag: {
-        vi: 'Đồng hành Cá nhân hóa 1:1',
-        en: '1:1 Personalised Mentorship',
-      },
-      role: {
-        vi: 'Cố vấn Học thuật',
-        en: 'Academic Advisor',
-      },
-      bio: {
-        vi: 'Mỗi học sinh tại EPath được phân công riêng một Cố vấn Học thuật theo sát toàn bộ quá trình học tập, quản lý tiến độ hoàn thành bài học trên hệ thống Edmentum, và là cầu nối vững chắc với phụ huynh.',
-        en: 'Each EPath student is assigned a dedicated Academic Advisor to oversee their learning pathway, manage Edmentum progress, and maintain close partnership with parents.',
-      },
-      point1: {
-        vi: 'Đánh giá năng lực định kỳ, phát hiện điểm mạnh và tư vấn lựa chọn môn học / môn AP phù hợp.',
-        en: 'Periodic capability assessments, identifying strengths, and advising on course / AP subject selection.',
-      },
-      point2: {
-        vi: 'Đại diện phụ huynh theo dõi tiến trình học thuật và xây dựng hồ sơ ứng tuyển đại học quốc tế.',
-        en: 'Represents parents in tracking academic milestones and crafting competitive global university portfolios.',
-      },
-      avatarUrl: '/images/about/faculty-advisors.jpg',
-      order: 2,
-      isActive: true,
-      status: 'PUBLISHED',
-    },
-  ],
+  teamMembers: DEFAULT_TEAM_MEMBERS.map(({ id: _id, ...rest }) => rest),
 
   // ----------------------------------------------------------
   // STATISTICS
@@ -776,21 +686,21 @@ const seedData = {
   // PROGRAMS  (mirror brochure structure – 4 main programmes)
   // ----------------------------------------------------------
   programs: [
-    // ---- Kindy: SpeedUp English + Academic Foundation ----
+    // ---- Kindy: Mastery English + Academic Foundation ----
     {
       slug: 'kindy-speedup-english',
       level: 'kindergarten',
       title: {
         vi: 'Chương trình Tiếng Anh Bứt phá – Mầm non',
-        en: 'SpeedUp English Programme – Kindergarten',
+        en: 'Mastery English Program – Preschool',
       },
       shortDescription: {
         vi: 'Chương trình tiếng Anh ESL chuẩn Mỹ, theo khung Cambridge English Qualifications, dành cho học sinh 3–6 tuổi tại Little People.',
-        en: 'A US-aligned ESL programme following the Cambridge English Qualifications framework for Little People students aged 3–6.',
+        en: 'Built on official Cambridge University Press curriculum, following the Cambridge English Qualifications framework for preschool learners.',
       },
       content: {
         vi: '<p>Chương trình Tiếng Anh Bứt Phá tại EPath Education được xây dựng theo hệ thống giáo trình chính thức của Cambridge University Press, phát triển tiếng Anh như một ngôn ngữ thứ hai (English as a Second Language – ESL) dành cho học sinh Mầm non và Tiểu học.</p><p><strong>1. Đánh giá theo chuẩn Cambridge quốc tế.</strong> EPath sử dụng kết quả đánh giá và chứng chỉ của Hội đồng Khảo thí Cambridge làm căn cứ xác định năng lực, xếp lớp và đánh giá kết quả.</p><p><strong>2. Học tiếng Anh để sẵn sàng học các chương trình quốc tế.</strong> Lộ trình được tối ưu để học sinh sớm tự tin bước qua rào cản ngôn ngữ và tập trung vào mục tiêu tiếp cận giáo dục quốc tế.</p><p><strong>Nội dung:</strong> Giáo trình ESL chuẩn Mỹ · Học theo chủ đề · CLIL · Early Literacy · Early Mathematics theo chuẩn US Core Standards · Phát triển kỹ năng Nghe – Nói, phát âm và vốn từ vựng.</p>',
-        en: '<p>The SpeedUp English Programme at EPath Education is built on the official Cambridge University Press curriculum, developing English as a Second Language (ESL) for Kindergarten and Elementary learners.</p><p><strong>1. Cambridge-aligned assessment.</strong> EPath uses Cambridge Assessment English results and certifications to determine level, placement and outcomes.</p><p><strong>2. English as a launchpad for international programmes.</strong> The pathway is optimised so students move beyond language barriers to focus on true international learning.</p><p><strong>Curriculum:</strong> US ESL standards · Topic-based Learning · CLIL · Early Literacy · Early Mathematics (US Core Standards) · Listening – Speaking – Pronunciation – Vocabulary.</p>',
+        en: '<p>The Mastery English Program at EPath Education is built upon the official curriculum materials of Cambridge University Press and develops English as a Second Language (ESL) for learners from preschool through middle school.</p><p><strong>1. Aligned with Cambridge English Qualifications.</strong> Students progress through seven structured levels with Mock Tests to benchmark growth against international standards.</p><p><strong>2. Blended Teaching &amp; U.S. K–12 Readiness.</strong> Instruction combines 50% Vietnamese and 50% international teachers, shifting learners smoothly toward studying subjects in English.</p>',
       },
       ageRange: '3 – 6 tuổi',
       objectives: [
@@ -916,7 +826,7 @@ const seedData = {
       level: 'elementary',
       title: {
         vi: 'Chương trình Tiếng Anh Bứt phá – Tiểu học (Cambridge ESOL)',
-        en: 'SpeedUp English Programme – Elementary (Cambridge ESOL)',
+        en: 'Mastery English Program – Elementary (Cambridge ESOL)',
       },
       shortDescription: {
         vi: 'Phát triển toàn diện năng lực tiếng Anh học thuật theo khung Cambridge English Qualifications, dành cho học sinh 7–12 tuổi.',
@@ -982,7 +892,7 @@ const seedData = {
       level: 'middle',
       title: {
         vi: 'Chương trình Tiếng Anh Bứt phá – THCS (IELTS Preparation)',
-        en: 'SpeedUp English Programme – Middle School (IELTS)',
+        en: 'Mastery English Program – Middle School (IELTS)',
       },
       shortDescription: {
         vi: 'Hoàn thiện năng lực tiếng Anh học thuật, chinh phục IELTS và sẵn sàng chương trình Song ngữ / Quốc tế.',
@@ -1153,14 +1063,14 @@ const seedData = {
       website: 'https://www.edmentum.com',
       category: 'curriculum',
       description: {
-        vi: 'Tổ chức giáo dục K-12 hàng đầu Hoa Kỳ với hơn 60 năm kinh nghiệm, phục vụ 5.2 triệu học sinh mỗi năm trên 100 quốc gia. Trường trực tuyến EdOptions Academy được kiểm định toàn diện bởi Cognia và WASC, cấp bằng Tú tài Mỹ (U.S. High School Diploma) và cung cấp hơn 400 khóa học chuẩn quốc tế gồm các môn Tín chỉ nâng cao AP® được College Board phê duyệt.',
-        en: 'Leading US K-12 digital curriculum and accredited online schooling provider with 60+ years of educational excellence, serving 5.2 million students annually across 100+ countries. EdOptions Academy is fully accredited by Cognia and WASC, awarding the official U.S. High School Diploma with 400+ courses including College Board approved AP® courses.',
+        vi: 'Tổ chức giáo dục K-12 hàng đầu Hoa Kỳ với hơn 60 năm kinh nghiệm, phục vụ hơn 5 triệu học sinh tại hơn 100 quốc gia. Trường trực tuyến EdOptions Academy được kiểm định toàn diện bởi Cognia và WASC, cấp bằng Tú tài Mỹ (U.S. High School Diploma) và cung cấp hơn 500 khóa học chuẩn quốc tế gồm các môn Tín chỉ nâng cao AP® được College Board phê duyệt.',
+        en: 'Leading U.S. K–12 digital curriculum and accredited online schooling provider with 60+ years of experience, serving more than 5 million students and over 6,200 public school districts in the U.S. and 100+ countries. EdOptions Academy is fully accredited by Cognia and WASC, offering more than 500 courses including College Board authorized AP® courses.',
       },
       features: [
         { vi: 'Kiểm định chất lượng giáo dục bởi Cognia và WASC', en: 'Accredited by Cognia and WASC' },
-        { vi: 'Chương trình AP® được College Board phê duyệt & NCAA công nhận', en: 'College Board approved AP® courses and NCAA eligible' },
-        { vi: 'Hơn 400 khóa học chuẩn Hoa Kỳ từ lớp 6 đến lớp 12', en: '400+ US curriculum courses from Grade 6 to Grade 12' },
-        { vi: '92% học sinh hoàn tất đỗ vào các trường đại học uy tín tại Hoa Kỳ', en: '92% of graduates accepted into leading universities' },
+        { vi: 'Chương trình AP® được College Board phê duyệt & NCAA công nhận', en: 'College Board authorized AP® courses and NCAA eligible' },
+        { vi: 'Hơn 500 khóa học chuẩn Hoa Kỳ gồm môn cốt lõi, AP® và CTE', en: 'More than 500 U.S. curriculum courses across core subjects, AP®, and CTE' },
+        { vi: '92% tỷ lệ hoàn thành môn học; trúng tuyển các trường đại học hàng đầu thế giới', en: '92% course passing rate; graduates admitted to Harvard, Oxford, and MIT' },
       ],
       isFeatured: true,
       order: 0,
@@ -1474,8 +1384,8 @@ const seedData = {
         vi: 'Nhiều học sinh EPath đã đạt các chứng chỉ Starters, Movers, Flyers theo khung Cambridge English Qualifications, đặt nền tảng vững chắc cho lộ trình học thuật quốc tế.',
         en: 'Many EPath students have earned Starters, Movers and Flyers certifications under the Cambridge English Qualifications framework, building a strong foundation for international learning.',
       },
-      images: [],
-      coverImage: '',
+      images: ['/images/partners/partner-cambridge.jpg'],
+      coverImage: '/images/partners/partner-cambridge.jpg',
       order: 0,
       isActive: true,
     },
@@ -1488,8 +1398,8 @@ const seedData = {
         vi: 'Học sinh EPath được tạo điều kiện tham gia các kỳ thi Olympiad và sân chơi học thuật uy tín như IMEC, STEMCO, GMEC, TIMO – ghi nhận năng lực và tích lũy thành tích học tập.',
         en: 'EPath enables students to join Olympiads and reputable academic competitions like IMEC, STEMCO, GMEC and TIMO — recognising ability and accumulating academic achievements.',
       },
-      images: [],
-      coverImage: '',
+      images: ['/images/about/about-achievements.jpg'],
+      coverImage: '/images/about/about-achievements.jpg',
       order: 1,
       isActive: true,
     },
@@ -1502,8 +1412,8 @@ const seedData = {
         vi: 'Học sinh hoàn thiện các dự án cá nhân và nhóm xây dựng Academic Portfolio: Critical Thinking · Research Skills · Public Speaking · Leadership · Community Service.',
         en: 'Students complete individual and group projects that build an Academic Portfolio: Critical Thinking · Research Skills · Public Speaking · Leadership · Community Service.',
       },
-      images: [],
-      coverImage: '',
+      images: ['/images/partners/partner-fablab.jpg'],
+      coverImage: '/images/partners/partner-fablab.jpg',
       order: 2,
       isActive: true,
     },

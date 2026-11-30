@@ -28,7 +28,7 @@ import {
 
 import { useCmsContext } from '@/lib/cms-context'
 import type { Program, Locale } from '@/lib/cms-types'
-import { DEFAULT_PROGRAMS } from '@/lib/default-programs'
+import { DEFAULT_PROGRAMS, formatAgeRange } from '@/lib/default-programs'
 import { RichTextRenderer } from '@/components/admin/rich-text-renderer'
 import { duration, easeOut, inViewViewport } from '@/lib/motion-presets'
 import { useRegistrationModal } from '@/components/registration-modal-context'
@@ -117,18 +117,6 @@ const DEFAULT_LEVEL_IMAGES: Record<string, string> = {
   high: '/images/programs/program-high.jpg',
   'personal-development': '/images/programs/program-dual-diploma.jpg',
   kindergarten: '/images/programs/program-kindy.jpg',
-}
-
-function formatAgeRange(ageRange: string | undefined, locale: Locale): string {
-  if (!ageRange) return ''
-  if (locale === 'vi') return ageRange
-
-  return ageRange
-    .replace(/tuổi/gi, 'years old')
-    .replace(/Lớp\s+(\d+)\s*–\s*(\d+)/gi, 'Grades $1–$2')
-    .replace(/Lớp\s+(\d+)/gi, 'Grade $1')
-    .replace(/Mầm non\s*–\s*Lớp\s*12/gi, 'K–12 (Kindergarten – Grade 12)')
-    .replace(/Mầm non/gi, 'Kindergarten')
 }
 
 export default function ProgramDetailPage() {

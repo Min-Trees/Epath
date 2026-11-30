@@ -8,6 +8,8 @@ import { useCmsContext } from '@/lib/cms-context'
 import { useLocale } from 'next-intl'
 import type { Locale } from '@/lib/cms-types'
 import { DEFAULT_ACHIEVEMENTS_CONTENT } from '@/lib/achievements-data'
+import { RichTextRenderer } from '@/components/admin/rich-text-renderer'
+import { cn } from '@/lib/utils'
 
 const METRIC_COLORS = ['#2E4A9E', '#5C9024', '#F26522', '#1E3570']
 
@@ -41,9 +43,11 @@ export function AchievementsOverviewSection({ id = 'achievements', className = '
     (isVi
       ? 'Minh chứng cho chất lượng đào tạo chuẩn hóa và năng lực hội nhập toàn cầu của học sinh EPath'
       : "Demonstrating our standardized academic rigor and students' global readiness")
+  const desc = data.desc?.[locale] || data.desc?.vi || ''
 
-  const metrics = data.metrics?.length ? data.metrics : DEFAULT_ACHIEVEMENTS_CONTENT.metrics
+  const metrics = Array.isArray(data.metrics) ? data.metrics : DEFAULT_ACHIEVEMENTS_CONTENT.metrics
   const olympiad = data.olympiad || DEFAULT_ACHIEVEMENTS_CONTENT.olympiad
+  const achievementCards = (cms.achievements || []).filter((item) => item.isActive !== false)
 
   const olympiadTag =
     olympiad.tag?.[locale] ||
@@ -70,7 +74,7 @@ export function AchievementsOverviewSection({ id = 'achievements', className = '
     : targetUrl
 
   return (
-    <section id={id} className={`py-12 sm:py-16 bg-white scroll-mt-20 ${className}`}>
+    <section id={id} className={cn('py-12 sm:py-16 bg-white scroll-mt-24 sm:scroll-mt-28', className)}>
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <motion.div
@@ -86,38 +90,90 @@ export function AchievementsOverviewSection({ id = 'achievements', className = '
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#20242B] mb-2">{title}</h2>
           <p className="text-sm sm:text-base text-[#5C6069] leading-relaxed">{subtitle}</p>
+          {desc && (
+            <p className="mt-3 text-xs sm:text-sm text-[#5C6069] leading-relaxed">{desc}</p>
+          )}
         </motion.div>
 
         <div className="max-w-6xl mx-auto space-y-8">
-          {/* 4 Major Academic Metrics */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {metrics.map((metric, idx) => {
-              const color = METRIC_COLORS[idx % METRIC_COLORS.length]
-              const label = metric.label?.[locale] || metric.label?.vi || ''
-              const desc = metric.desc?.[locale] || metric.desc?.vi || ''
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={inViewViewport}
-                  transition={{ duration: duration.slow, delay: 0.05 * (idx + 1), ease: easeOut }}
-                  className="bg-white rounded-2xl p-5 border border-[#DEDDD6] hover:border-[#2E4A9E]/40 shadow-xs hover:shadow-md transition-all text-center flex flex-col justify-between"
-                >
-                  <div>
-                    <div
-                      className="text-3xl sm:text-4xl font-black mb-1"
-                      style={{ color }}
-                    >
-                      {metric.number}
+          {/* Academic Metrics (only rendered when configured) */}
+          {metrics.length > 0 && (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {metrics.map((metric, idx) => {
+                const color = METRIC_COLORS[idx % METRIC_COLORS.length]
+                const label = metric.label?.[locale] || metric.label?.vi || ''
+                const desc = metric.desc?.[locale] || metric.desc?.vi || ''
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={inViewViewport}
+                    transition={{ duration: duration.slow, delay: 0.05 * (idx + 1), ease: easeOut }}
+                    className="bg-white rounded-2xl p-5 border border-[#DEDDD6] hover:border-[#2E4A9E]/40 shadow-sm hover:shadow-md transition-all text-center flex flex-col justify-between"
+                  >
+                    <div>
+                      <div
+                        className="text-3xl sm:text-4xl font-black mb-1"
+                        style={{ color }}
+                      >
+                        {metric.number}
+                      </div>
+                      <h4 className="font-bold text-[#20242B] text-sm mb-1">{label}</h4>
+                      <p className="text-xs text-[#5C6069] leading-relaxed">{desc}</p>
                     </div>
-                    <h4 className="font-bold text-[#20242B] text-sm mb-1">{label}</h4>
-                    <p className="text-xs text-[#5C6069] leading-relaxed">{desc}</p>
-                  </div>
-                </motion.div>
-              )
-            })}
-          </div>
+                  </motion.div>
+                )
+              })}
+            </div>
+          )}
+
+          {/* Verified Student Achievement Cards (from CMS /achievements) */}
+          {achievementCards.length > 0 && (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              {achievementCards.map((item, idx) => {
+                const itemTitle = item.title?.[locale] || item.title?.vi || item.title?.en || ''
+                const itemDesc = item.description?.[locale] || item.description?.vi || item.description?.en || ''
+                const imageUrl =
+                  item.coverImage && item.coverImage.length > 0
+                    ? item.coverImage
+                    : item.images?.[0] || ''
+
+                return (
+                  <motion.article
+                    key={item.id || idx}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={inViewViewport}
+                    transition={{ duration: duration.normal, delay: 0.06 * idx, ease: easeOut }}
+                    className="bg-white rounded-2xl border border-[#DEDDD6] hover:border-[#2E4A9E]/40 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden min-w-0"
+                  >
+                    {imageUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={imageUrl}
+                        alt={itemTitle}
+                        className="w-full aspect-[16/10] object-cover block"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="p-5 flex-1 flex flex-col gap-2">
+                      <h3 className="text-base font-bold text-[#20242B] leading-snug">
+                        {itemTitle}
+                      </h3>
+                      {itemDesc && (
+                        <RichTextRenderer
+                          html={itemDesc}
+                          compact
+                          className="text-xs sm:text-sm text-[#5C6069] leading-relaxed"
+                        />
+                      )}
+                    </div>
+                  </motion.article>
+                )
+              })}
+            </div>
+          )}
 
           {/* Olympiad & STEAM Maker Highlight Banner with Image */}
           <motion.div

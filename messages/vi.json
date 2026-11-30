@@ -189,21 +189,9 @@
       "desc": "Đội ngũ giáo viên quốc tế và Việt Nam giàu kinh nghiệm."
     },
     "achievements": {
-      "title": "Thành tích Vượt trội & Kết quả Đào tạo",
+      "title": "Thành tích vượt trội",
       "subtitle": "Minh chứng cho chất lượng đào tạo chuẩn hóa và năng lực hội nhập toàn cầu của học sinh EPath",
-      "desc": "Trong suốt quá trình học tập tại EPath, học sinh liên tục ghi dấu ấn với những kết quả học thuật nổi bật tại các kỳ thi chuẩn hóa quốc tế và đấu trường học thuật uy tín.",
-      "stat1Number": "92%",
-      "stat1Label": "Đỗ Đại học Mỹ Uy Tín",
-      "stat1Desc": "Tỷ lệ học sinh tốt nghiệp chương trình EdOptions Academy trúng tuyển vào các trường đại học tại Hoa Kỳ.",
-      "stat2Number": "100%",
-      "stat2Label": "Đạt Chuẩn Ngôn Ngữ",
-      "stat2Desc": "Học sinh hoàn thành lớp 8 đạt IELTS 5.5+ và học sinh THPT đạt IELTS 7.0+ mở rộng cơ hội học bổng.",
-      "stat3Number": "21.5",
-      "stat3Label": "Tín Chỉ Tú Tài Mỹ",
-      "stat3Desc": "Tích lũy trọn vẹn theo khung kiểm định Cognia & WASC để tốt nghiệp với tư cách học sinh bản xứ Hoa Kỳ.",
-      "stat4Number": "400+",
-      "stat4Label": "Khóa Học Chuẩn Quốc Tế",
-      "stat4Desc": "Kho học liệu số hóa của Edmentum bao gồm các môn nâng cao AP® được College Board phê duyệt.",
+      "desc": "Trong suốt quá trình học tập tại EPath, học sinh đã đạt được nhiều thành tích nổi bật trong các kỳ thi và chứng chỉ quốc tế, qua đó khẳng định năng lực học thuật và khả năng thích ứng trong môi trường giáo dục toàn cầu. Những kết quả này là minh chứng cho sự phát triển toàn diện về tư duy, kỹ năng học tập và mức độ sẵn sàng trong môi trường giáo dục quốc tế.",
       "olympiadTitle": "Đấu trường Học thuật & Trải nghiệm Công nghệ",
       "olympiadDesc": "Học sinh EPath thường xuyên thử thách và đạt giải cao tại các kỳ thi Olympic quốc tế như IMEC, STEMCO, GMEC, TIMO; đồng thời trực tiếp sáng tạo các dự án Robotics, thiết kế in 3D thực nghiệm tại Makerspace FabLab EIU."
     },
@@ -213,8 +201,8 @@
       "edmentum": "Năm Edmentum"
     },
     "faculty": {
-      "title": "Đội ngũ Giảng viên & Cố vấn Học thuật",
-      "subtitle": "Mô hình kết hợp 50% Giáo viên Quốc tế và 50% Giáo viên Song ngữ chuyên môn cao",
+      "title": "Đội ngũ Giáo viên & Cố vấn Học thuật",
+      "subtitle": "Kết hợp đội ngũ Giáo viên Quốc tế, Giáo viên Song ngữ và Cố vấn Học thuật chuyên môn cao đồng hành cùng học sinh",
       "desc": "Tại EPath Education, chất lượng đào tạo được đảm bảo bởi sự kết hợp hài hòa giữa giảng viên quốc tế giàu kinh nghiệm sư phạm và giảng viên song ngữ tận tâm, tạo môi trường học tập chuẩn quốc tế nhưng luôn gần gũi và nâng đỡ từng học sinh.",
       "international": {
         "title": "50% Giáo viên Quốc tế",

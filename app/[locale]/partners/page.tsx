@@ -10,7 +10,7 @@ import { duration, easeOut, inViewViewport } from '@/lib/motion-presets'
 import { accentCycle } from '@/lib/design-tokens'
 import { useCmsContext } from '@/lib/cms-context'
 import type { Partner, PartnersContent } from '@/lib/cms-types'
-import { DEFAULT_PARTNERS, DEFAULT_PARTNERS_CONTENT } from '@/lib/default-partners'
+import { DEFAULT_PARTNERS, DEFAULT_PARTNERS_CONTENT, getPartnerDisplayName } from '@/lib/default-partners'
 import { RichTextRenderer } from '@/components/admin/rich-text-renderer'
 
 const partnerImages: Record<string, string> = {
@@ -145,10 +145,7 @@ export default function PartnersPage() {
           <div className="space-y-12 sm:space-y-16 max-w-6xl mx-auto">
             {partners.map((partner, index) => {
               const accent = accentCycle[index % accentCycle.length]
-              const partnerName =
-                locale !== 'vi' && partner.name.includes('Trường Đại học Quốc tế Miền Đông')
-                  ? partner.name.replace('Trường Đại học Quốc tế Miền Đông', 'Eastern International University')
-                  : partner.name
+              const partnerName = getPartnerDisplayName(partner.name, locale)
               const desc = partner.description[locale as 'vi' | 'en'] || partner.description.vi
               const pKey = getPartnerKey(partner)
 

@@ -856,8 +856,11 @@
 
 /* Nav link colors driven by header state – no per-link re-renders. */
 .nav-link {
-  padding: 10px 18px;
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 10px 14px;
+  font-size: 0.9375rem;
   font-weight: 700; /* slightly heavier than medium (500) for stronger navbar presence */
   border-radius: 0;
   position: relative;
@@ -875,8 +878,8 @@
   content: '';
   position: absolute;
   bottom: 4px;
-  left: 18px;
-  right: 18px;
+  left: 14px;
+  right: 14px;
   height: 2px;
   background-color: #2E4A9E;
   transform: scaleX(0);
@@ -886,14 +889,14 @@
 .nav-link:hover::after {
   transform: scaleX(1);
 }
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .nav-link {
-    font-size: 1.0625rem; /* ~17px on lg+ */
-    padding: 11px 20px;
+    font-size: 1.0625rem; /* ~17px on xl+ */
+    padding: 11px 18px;
   }
   .nav-link::after {
-    left: 20px;
-    right: 20px;
+    left: 18px;
+    right: 18px;
   }
 }
 .nav-link:hover {
@@ -924,6 +927,7 @@
    with a frosted-light grey fill (#D0D2D3 @ ~70% alpha) so it reads as
    a distinct card against the navy navbar text/white scrolled header. */
 .epath-dropdown-panel {
+  width: max-content;
   background-color: rgba(208, 210, 211, 0.7); /* #D0D2D3 ~70% */
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -939,12 +943,13 @@
 .epath-dropdown-item {
   display: flex;
   align-items: center;
-  padding: 10px 16px;
+  padding: 10px 24px 10px 16px;
   border-radius: 0;
   background-color: transparent;
   color: #1e3570;
   font-size: 0.9375rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.2s ease-out, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
@@ -2068,4 +2073,10 @@ body.epath-overlay-open [data-preny-bot-id] {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+.flex-wrap-balance {
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
 

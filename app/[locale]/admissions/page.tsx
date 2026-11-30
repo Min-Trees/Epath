@@ -11,22 +11,10 @@ import {
   CheckCircle,
   Sparkles,
   Send,
-  Coins,
   ShieldCheck,
-  CheckCircle2,
   ArrowRight,
-  ArrowDown,
   GraduationCap,
-  Award,
-  BookOpen,
-  UserCheck,
-  FileCheck2,
   HelpCircle,
-  Check,
-  Laptop,
-  PhoneCall,
-  ListOrdered,
-  Calendar,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -43,35 +31,8 @@ import { duration, easeOut, inViewViewport } from '@/lib/motion-presets'
 import { useCmsContext } from '@/lib/cms-context'
 import { getSettingLocalized } from '@/lib/settings-helpers'
 import { DEFAULT_ADMISSIONS_DATA } from '@/lib/admissions-data'
-import { StepModelSection } from '@/components/sections/step-model-section'
 import { useRegistrationModal } from '@/components/registration-modal-context'
 import type { AdmissionsContentInput } from '@/lib/cms-types'
-
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  ShieldCheck,
-  Coins,
-  FileCheck2,
-  UserCheck,
-  GraduationCap,
-  Award,
-  BookOpen,
-  Sparkles,
-  Clock,
-  Laptop,
-  PhoneCall,
-  Phone,
-  Mail,
-  MapPin,
-  CheckCircle2,
-  Check,
-  ListOrdered,
-  Calendar,
-}
-
-function resolveIcon(name?: string, defaultIcon = ShieldCheck) {
-  if (!name) return defaultIcon
-  return ICON_MAP[name] || defaultIcon
-}
 
 function AdmissionsContent() {
   const t = useTranslations('admissions')
@@ -90,14 +51,14 @@ function AdmissionsContent() {
 
   // Resolve dynamic admissions page content with defaults
   const rawAdmissions = cms.admissionsContent
-  const admissionsData: AdmissionsContentInput = {
+  const admissionsData: Pick<
+    AdmissionsContentInput,
+    'hero' | 'promotions' | 'campusSection' | 'formSection'
+  > = {
     hero: {
       ...DEFAULT_ADMISSIONS_DATA.hero,
       ...(rawAdmissions?.hero || {}),
     },
-    trustBadges: rawAdmissions?.trustBadges?.length
-      ? rawAdmissions.trustBadges
-      : DEFAULT_ADMISSIONS_DATA.trustBadges,
     promotions: {
       badge: rawAdmissions?.promotions?.badge || DEFAULT_ADMISSIONS_DATA.promotions?.badge || { vi: '', en: '' },
       title: rawAdmissions?.promotions?.title || DEFAULT_ADMISSIONS_DATA.promotions?.title || { vi: '', en: '' },
@@ -106,24 +67,6 @@ function AdmissionsContent() {
       flyers: rawAdmissions?.promotions?.flyers?.length
         ? rawAdmissions.promotions.flyers
         : DEFAULT_ADMISSIONS_DATA.promotions?.flyers || [],
-    },
-    stepsSection: {
-      ...DEFAULT_ADMISSIONS_DATA.stepsSection,
-      ...(rawAdmissions?.stepsSection || {}),
-    },
-    tuition: {
-      ...DEFAULT_ADMISSIONS_DATA.tuition,
-      ...(rawAdmissions?.tuition || {}),
-      tracks: rawAdmissions?.tuition?.tracks?.length
-        ? rawAdmissions.tuition.tracks
-        : DEFAULT_ADMISSIONS_DATA.tuition.tracks,
-    },
-    financialPolicy: {
-      ...DEFAULT_ADMISSIONS_DATA.financialPolicy,
-      ...(rawAdmissions?.financialPolicy || {}),
-      guarantees: rawAdmissions?.financialPolicy?.guarantees?.length
-        ? rawAdmissions.financialPolicy.guarantees
-        : DEFAULT_ADMISSIONS_DATA.financialPolicy.guarantees,
     },
     campusSection: {
       ...DEFAULT_ADMISSIONS_DATA.campusSection,
@@ -171,11 +114,6 @@ function AdmissionsContent() {
     admissionsData.hero.primaryCtaText?.[locale as 'vi' | 'en'] ||
     admissionsData.hero.primaryCtaText?.vi ||
     (isVi ? 'Đăng ký tư vấn lộ trình ngay' : 'Register for Free Consultation')
-
-  const secondaryCta =
-    admissionsData.hero.secondaryCtaText?.[locale as 'vi' | 'en'] ||
-    admissionsData.hero.secondaryCtaText?.vi ||
-    (isVi ? 'Xem gói học phí' : 'View Tuition Packages')
 
   const floatingBadgeTitle =
     admissionsData.hero.floatingBadgeTitle?.[locale as 'vi' | 'en'] ||
@@ -350,15 +288,6 @@ function AdmissionsContent() {
                   <span>{primaryCta}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollTo('tuition')}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-[#F6F5F1] text-[#1E3570] text-xs sm:text-sm font-bold border border-[#DEDDD6] shadow-xs transition-all duration-300 cursor-pointer"
-                >
-                  <span>{secondaryCta}</span>
-                  <ArrowDown className="w-3.5 h-3.5 text-[#8DC63F]" />
-                </button>
               </motion.div>
             </div>
 
@@ -405,39 +334,6 @@ function AdmissionsContent() {
               </div>
             </motion.div>
           </div>
-
-          {/* Above-The-Fold Trust Bar in Clean White Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: duration.slow, delay: 0.32, ease: easeOut }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-6xl mx-auto mt-10 pt-6 border-t border-[#DEDDD6]"
-          >
-            {admissionsData.trustBadges.map((badge, idx) => {
-              const Icon = resolveIcon(badge.icon, ShieldCheck)
-              const badgeTitle = badge.title?.[locale as 'vi' | 'en'] || badge.title?.vi
-              const badgeDesc = badge.desc?.[locale as 'vi' | 'en'] || badge.desc?.vi
-              return (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-3 sm:p-3.5 border border-[#DEDDD6] flex items-center gap-3 text-left group hover:border-[#8DC63F]/60 hover:shadow-xs transition-all duration-200"
-                >
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform"
-                    style={{ backgroundColor: `${badge.color}15`, color: badge.color }}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-xs sm:text-sm font-bold text-[#1E3570] truncate group-hover:text-[#5C9024] transition-colors">
-                      {badgeTitle}
-                    </h4>
-                    <p className="text-xs sm:text-xs text-[#5C6069] truncate">{badgeDesc}</p>
-                  </div>
-                </div>
-              )
-            })}
-          </motion.div>
         </div>
       </section>
 
@@ -585,247 +481,7 @@ function AdmissionsContent() {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          3. STANDARDIZED 5-STEP ADMISSIONS PROCESS (#steps)
-      ─────────────────────────────────────────────────────────────── */}
-      {admissionsData.stepsSection?.showSteps !== false && (
-        <StepModelSection id="steps" />
-      )}
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. FINANCIAL POLICY & SUSTAINABLE INVESTMENT (#tuition / #hoc-phi)
-      ─────────────────────────────────────────────────────────────── */}
-      <section id="tuition" className="py-12 sm:py-16 bg-[#F6F5F1] border-b border-[#DEDDD6] scroll-mt-24 sm:scroll-mt-28 relative">
-        <div id="hoc-phi" className="absolute -top-24 pointer-events-none" />
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            {/* Section Header */}
-            <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#8DC63F]/20 text-[#5C9024] text-xs font-bold uppercase tracking-wider mb-2.5">
-                <Coins className="w-3.5 h-3.5" />
-                <span>
-                  {admissionsData.tuition.badge?.[locale as 'vi' | 'en'] ||
-                    admissionsData.tuition.badge?.vi}
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#20242B] mb-2.5">
-                {admissionsData.tuition.title?.[locale as 'vi' | 'en'] ||
-                  admissionsData.tuition.title?.vi}
-              </h2>
-              <p className="text-[#5C6069] text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
-                {admissionsData.tuition.subtitle?.[locale as 'vi' | 'en'] ||
-                  admissionsData.tuition.subtitle?.vi}
-              </p>
-            </div>
-
-            {/* 4 Flexible Tuition Tracks / Packages */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10 sm:mb-12 items-stretch">
-              {admissionsData.tuition.tracks.map((track) => {
-                const trackTitle = track.title?.[locale as 'vi' | 'en'] || track.title?.vi
-                const trackBadge = track.badge?.[locale as 'vi' | 'en'] || track.badge?.vi
-                const trackTarget = track.target?.[locale as 'vi' | 'en'] || track.target?.vi
-                const trackHours = track.hours?.[locale as 'vi' | 'en'] || track.hours?.vi
-                const trackDesc = track.desc?.[locale as 'vi' | 'en'] || track.desc?.vi
-                const trackHighlights =
-                  track.highlights?.[locale as 'vi' | 'en'] || track.highlights?.vi || []
-
-                return (
-                  <div
-                    key={track.id}
-                    className={`bg-white rounded-3xl p-5 sm:p-6 border flex flex-col justify-between transition-all duration-300 relative group hover:shadow-md ${
-                      track.popular
-                        ? 'border-[#F26522] ring-2 ring-[#F26522]/20 shadow-sm'
-                        : 'border-[#DEDDD6]'
-                    }`}
-                  >
-                    {track.popular && (
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#F26522] text-white shadow-xs sm:text-[11px]">
-                        {isVi ? 'Phổ biến nhất' : 'Most Popular'}
-                      </div>
-                    )}
-
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span
-                          className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider sm:text-[11px]"
-                          style={{ backgroundColor: track.badgeBg, color: track.badgeColor }}
-                        >
-                          {trackBadge}
-                        </span>
-                        <span className="text-xs font-semibold text-[#5C6069] sm:text-[11px]">
-                          {trackTarget}
-                        </span>
-                      </div>
-
-                      <h3 className="text-base sm:text-lg font-black text-[#20242B] mb-1 group-hover:text-[#2E4A9E] transition-colors">
-                        {trackTitle}
-                      </h3>
-
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E3570] mb-3">
-                        <Clock className="w-3.5 h-3.5 text-[#2E4A9E] shrink-0" />
-                        <span>{trackHours}</span>
-                      </div>
-
-                      <p className="text-xs text-[#5C6069] leading-relaxed mb-4">{trackDesc}</p>
-
-                      <div className="space-y-2 pt-3 border-t border-[#DEDDD6]/60 mb-5">
-                        {trackHighlights.map((h, hIdx) => (
-                          <div key={hIdx} className="flex items-start gap-2 text-xs text-[#20242B]">
-                            <Check className="w-3.5 h-3.5 text-[#5C9024] shrink-0 mt-0.5" />
-                            <span className="leading-snug">{h}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFormData((prev) => ({ ...prev, program: track.programKey }))
-                        scrollTo('form-tu-van')
-                      }}
-                      className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
-                        track.popular
-                          ? 'bg-[#F26522] hover:bg-[#C94F16] text-white shadow-xs'
-                          : 'bg-[#F6F5F1] hover:bg-[#2E4A9E] text-[#20242B] hover:text-white border border-[#DEDDD6]'
-                      }`}
-                    >
-                      <span>{isVi ? 'Đăng ký tư vấn gói này' : 'Enquire This Track'}</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </button>
-                  </div>
-                )
-              })}
-            </div>
-
-            {/* Two-Column Financial Policy & 5 Core Guarantees */}
-            <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-              {/* Left Box: Value Advantage */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={inViewViewport}
-                transition={{ duration: duration.normal, ease: easeOut }}
-                className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-[#DEDDD6] shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  {/* Photo Accent */}
-                  <div className="relative rounded-2xl overflow-hidden mb-5 border border-[#DEDDD6] aspect-[16/10] bg-[#F6F5F1]">
-                    <picture className="w-full h-full block">
-                      {(admissionsData.financialPolicy as { leftBoxMobileImage?: string }).leftBoxMobileImage && (
-                        <source
-                          media="(max-width: 768px)"
-                          srcSet={(admissionsData.financialPolicy as { leftBoxMobileImage?: string }).leftBoxMobileImage}
-                        />
-                      )}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={
-                          admissionsData.financialPolicy.leftBoxImage ||
-                          '/images/admissions/admissions-consultation.jpg'
-                        }
-                        alt="EPath Academic Consultation"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </picture>
-                    <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-xs font-black bg-[#1E3570] text-white shadow-sm sm:text-[11px]">
-                      {admissionsData.financialPolicy.leftBoxBadge?.[locale as 'vi' | 'en'] ||
-                        admissionsData.financialPolicy.leftBoxBadge?.vi}
-                    </div>
-                  </div>
-
-                  <div className="w-11 h-11 rounded-2xl bg-[#8DC63F]/20 text-[#5C9024] flex items-center justify-center mb-3">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#EAEFFB] text-[#2E4A9E] mb-2.5 inline-block sm:text-[11px]">
-                    {admissionsData.financialPolicy.badge?.[locale as 'vi' | 'en'] ||
-                      admissionsData.financialPolicy.badge?.vi}
-                  </span>
-
-                  <h3 className="text-xl sm:text-2xl font-black text-[#20242B] mb-3 leading-tight">
-                    {admissionsData.financialPolicy.leftBoxTitle?.[locale as 'vi' | 'en'] ||
-                      admissionsData.financialPolicy.leftBoxTitle?.vi}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-[#5C6069] leading-relaxed mb-5">
-                    {admissionsData.financialPolicy.leftBoxDesc?.[locale as 'vi' | 'en'] ||
-                      admissionsData.financialPolicy.leftBoxDesc?.vi}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#DEDDD6]">
-                  <button
-                    type="button"
-                    onClick={() => scrollTo('form-tu-van')}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#2E4A9E] hover:bg-[#1E3570] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
-                  >
-                    <span>
-                      {admissionsData.financialPolicy.buttonText?.[locale as 'vi' | 'en'] ||
-                        admissionsData.financialPolicy.buttonText?.vi}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </motion.div>
-
-              {/* Right Box: 5 Financial Commitments */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={inViewViewport}
-                transition={{ duration: duration.normal, delay: 0.1, ease: easeOut }}
-                className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-[#DEDDD6] shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#2E4A9E] uppercase tracking-wider mb-4 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#5C9024]" />
-                    <span>
-                      {admissionsData.financialPolicy.rightBoxTitle?.[locale as 'vi' | 'en'] ||
-                        admissionsData.financialPolicy.rightBoxTitle?.vi}
-                    </span>
-                  </h4>
-
-                  <div className="space-y-3">
-                    {admissionsData.financialPolicy.guarantees.map((item, i) => {
-                      const gTitle = item.title?.[locale as 'vi' | 'en'] || item.title?.vi
-                      const gDesc = item.desc?.[locale as 'vi' | 'en'] || item.desc?.vi
-                      return (
-                        <div
-                          key={i}
-                          className="py-2.5 border-b border-[#DEDDD6]/50 last:border-b-0 flex items-start gap-3 text-left"
-                        >
-                          <div className="w-6 h-6 rounded-full bg-[#8DC63F]/20 text-[#5C9024] flex items-center justify-center shrink-0 mt-0.5">
-                            <Check className="w-3.5 h-3.5" />
-                          </div>
-                          <div>
-                            <h5 className="text-xs sm:text-sm font-bold text-[#20242B] mb-0.5">{gTitle}</h5>
-                            <p className="text-xs text-[#5C6069] leading-relaxed">{gDesc}</p>
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-[#DEDDD6]/60 flex items-center justify-between text-xs text-[#5C6069]">
-                  <span>{isVi ? 'Cần tư vấn biểu phí từng lớp?' : 'Need specific grade tuition?'}</span>
-                  <a
-                    href={`tel:${admissionsData.campusSection.hotline.replace(/\s+/g, '')}`}
-                    className="font-bold text-[#F26522] hover:underline flex items-center gap-1 min-h-[32px]"
-                  >
-                    <Phone className="w-3 h-3" />
-                    <span>{admissionsData.campusSection.hotline}</span>
-                  </a>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          4. REGISTRATION FORM & CAMPUS CONTACT HUB (#contact)
+          3. REGISTRATION FORM & CAMPUS CONTACT HUB (#contact)
       ─────────────────────────────────────────────────────────────── */}
       <section id="form-tu-van" className="py-12 sm:py-16 bg-white border-b border-[#DEDDD6] scroll-mt-24 sm:scroll-mt-28">
         <div id="contact" className="container mx-auto px-4 scroll-mt-24 sm:scroll-mt-28">

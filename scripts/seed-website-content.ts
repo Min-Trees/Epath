@@ -3,6 +3,7 @@ config({ path: '.env.local' })
 
 import { cert, initializeApp, getApps } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
+import { DEFAULT_TEAM_MEMBERS } from '../lib/default-team'
 
 const privateKey = (process.env.FIREBASE_ADMIN_PRIVATE_KEY ?? '').replace(/\\n/g, '\n')
 const app = getApps().length
@@ -208,7 +209,7 @@ const programsData = [
     ageRange: '3 – 16 tuổi (Mầm non đến THCS)',
     title: {
       vi: 'Chương trình Tiếng Anh Bứt Phá',
-      en: 'English Breakthrough Program',
+      en: 'Mastery English Program',
     },
     shortDescription: {
       vi: 'Xây dựng theo giáo trình chính thức của Cambridge University Press, phát triển ESL chuẩn Cambridge và tiếng Anh học thuật làm công cụ tiếp cận tri thức.',
@@ -228,7 +229,7 @@ const programsData = [
   <li><strong>Tiểu học (7 - 12 tuổi):</strong> Phát triển toàn diện 4 kỹ năng Nghe – Nói – Đọc – Viết, mở rộng từ vựng học thuật qua CLIL Toán & Khoa học, Project-based Learning và thuyết trình.</li>
   <li><strong>THCS (13 - 16 tuổi):</strong> Hoàn thiện tiếng Anh học thuật định hướng IELTS, rèn luyện kỹ năng viết luận, thuyết trình, tranh biện và tư duy phản biện.</li>
 </ul>`,
-      en: `<p>The English Breakthrough Program at EPath Education follows the official Cambridge University Press curriculum, developing English as a Second Language (ESL) from Kindergarten to Middle School.</p>`,
+      en: `<p>The Mastery English Program at EPath Education is built upon the official curriculum materials of Cambridge University Press, developing English as a Second Language (ESL) from preschool through middle school.</p>`,
     },
     order: 0,
     isActive: true,
@@ -541,8 +542,8 @@ const partnersData = [
     category: 'curriculum',
     website: 'https://www.edmentum.com',
     description: {
-      vi: 'Đơn vị cung cấp học liệu số K-12 hàng đầu Hoa Kỳ với hơn 60 năm kinh nghiệm, phục vụ 5.2 triệu học sinh tại 100+ quốc gia. Trường trực tuyến EdOptions Academy được kiểm định bởi Cognia và WASC, được College Board phê duyệt chương trình AP và NCAA phê duyệt.',
-      en: 'Leading US K-12 digital curriculum provider with over 60 years of experience, serving 5.2 million students across 100+ countries. EdOptions Academy is accredited by Cognia and WASC, and approved by College Board and NCAA.',
+      vi: 'Đơn vị cung cấp học liệu số K-12 hàng đầu Hoa Kỳ với hơn 60 năm kinh nghiệm, phục vụ hơn 5 triệu học sinh tại hơn 100 quốc gia. Trường trực tuyến EdOptions Academy được kiểm định bởi Cognia và WASC, được College Board phê duyệt chương trình AP và NCAA phê duyệt.',
+      en: 'Leading U.S. K–12 curriculum, assessment, and instructional services provider with more than 60 years of experience, serving more than 5 million students across all 50 U.S. states and 100+ countries. EdOptions Academy offers 500+ courses and is accredited by Cognia and WASC, authorized by College Board AP®, and approved by NCAA.',
     },
     features: [
       { vi: 'Kiểm định chất lượng bởi Cognia và WASC', en: 'Accredited by Cognia and WASC' },
@@ -652,11 +653,11 @@ const faqsData = [
     category: 'program',
     question: {
       vi: '3. Chương trình Tiếng Anh Bứt Phá khác gì so với các khóa học tiếng Anh thông thường?',
-      en: '3. How does the English Breakthrough Program differ from regular English courses?',
+      en: '3. How does the Mastery English Program differ from conventional English courses?',
     },
     answer: {
       vi: 'Tiếng Anh Bứt Phá không chỉ tập trung vào việc phát triển khả năng giao tiếp mà hướng đến xây dựng năng lực tiếng Anh học thuật theo từng giai đoạn. Chương trình được xây dựng dựa trên hệ thống giáo trình của Cambridge University Press và bám sát khung năng lực Cambridge English Qualifications, giúp học sinh từng bước phát triển Nghe – Nói – Đọc – Viết và sử dụng tiếng Anh như một công cụ cho học tập.',
-      en: 'It focuses on academic English using official Cambridge University Press curriculum and qualifications, preparing students to use English as a learning tool.',
+      en: 'The Mastery English Program is not limited to developing communicative ability; instead, it is designed to build academic English proficiency in progressive stages using Cambridge University Press curriculum materials and the Cambridge English Qualifications framework, enabling students to use English as a tool for learning.',
     },
     order: 2,
     isActive: true,
@@ -1123,6 +1124,8 @@ async function seedAll() {
     'aboutContent',
     'hero-content',
     'heroContent',
+    'team-members',
+    'teamMembers',
   ]
   for (const col of collectionsToClean) {
     const snap = await db.collection(col).get()
@@ -1227,6 +1230,16 @@ async function seedAll() {
   await db.collection('heroContent').doc('home').set(heroData, { merge: true })
   await db.collection('hero-content').doc('home').set(heroData, { merge: true })
   console.log('   ✓ heroContent/home seeded.')
+
+  // 10. Team Members
+  console.log('10. Seeding teamMembers...')
+  for (const member of DEFAULT_TEAM_MEMBERS) {
+    await db.collection('teamMembers').doc(member.id).set({
+      ...member,
+      ...commonAudit,
+    })
+  }
+  console.log(`   ✓ ${DEFAULT_TEAM_MEMBERS.length} teamMembers seeded.`)
 
   console.log('=== SEEDING COMPLETED SUCCESSFULLY! ===')
 }

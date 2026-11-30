@@ -14,6 +14,7 @@ import {
 } from '@/lib/cms-repo'
 import { CollectionNames } from '@/lib/cms-types'
 import { DEFAULT_PROGRAMS } from '@/lib/default-programs'
+import { DEFAULT_TEAM_MEMBERS } from '@/lib/default-team'
 import { getAdminDb } from '@/lib/firebase-admin'
 import { toPlainObject } from '@/lib/cms-data'
 
@@ -229,6 +230,7 @@ export async function GET() {
     ])
 
     const programsOut = programs.length > 0 ? programs : DEFAULT_PROGRAMS
+    const teamMembersOut = teamMembers.length > 0 ? teamMembers : DEFAULT_TEAM_MEMBERS
 
     // Strip Firestore-specific classes (Timestamp, DocumentReference, etc.)
     // from every payload so the JSON response can be safely consumed by
@@ -247,7 +249,7 @@ export async function GET() {
       [CollectionNames.events]: sanitize(events),
       [CollectionNames.admissionSteps]: sanitize(admissionSteps),
       [CollectionNames.achievements]: sanitize(achievements),
-      [CollectionNames.teamMembers]: sanitize(teamMembers),
+      [CollectionNames.teamMembers]: sanitize(teamMembersOut),
       [CollectionNames.statistics]: sanitize(statistics),
       [CollectionNames.testimonials]: sanitize(testimonials),
       [CollectionNames.heroContent]: sanitize(heroContent),
@@ -275,6 +277,7 @@ export async function GET() {
     const response = NextResponse.json({
       configured: false,
       [CollectionNames.programs]: DEFAULT_PROGRAMS,
+      [CollectionNames.teamMembers]: DEFAULT_TEAM_MEMBERS,
     })
     response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')
     return response

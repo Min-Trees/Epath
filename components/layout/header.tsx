@@ -314,8 +314,6 @@ export function Header() {
       href: `/${locale}/admissions`,
       children: [
         { label: t('promotions'), href: `/${locale}/admissions#promotions` },
-        { label: t('admissionsProcess'), href: `/${locale}/admissions#steps` },
-        { label: t('tuition'), href: `/${locale}/admissions#tuition` },
         { label: t('faq'), href: `/${locale}/admissions#faq` },
         { label: t('contact'), href: `/${locale}/admissions#contact` },
       ],
@@ -340,8 +338,8 @@ export function Header() {
         data-mobile-open={isMobileMenuOpen ? 'true' : undefined}
       >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-6 lg:gap-8 xl:gap-12">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 lg:gap-5 xl:gap-10 min-w-0">
             <Link href={`/${locale}`} className="flex items-center group py-0.5 flex-shrink-0" aria-label="EPath Education">
               <div className="logo-wrapper">
                 <Image
@@ -408,7 +406,7 @@ export function Header() {
                           transition={{ duration: duration.fast, ease: easeOut }}
                           // z-[60] sits above chat-bubble (z-50) and any
                           // sticky / positioned siblings.
-                          className="absolute top-full left-0 mt-1 min-w-[280px] sm:min-w-[340px] epath-dropdown-panel z-[60] rounded-none"
+                          className="absolute top-full left-0 mt-1 w-max min-w-[360px] lg:min-w-[400px] max-w-[calc(100vw-2rem)] epath-dropdown-panel z-[60] rounded-none"
                           onMouseEnter={() => setActiveDropdown(item.label)}
                           onMouseLeave={() => setActiveDropdown(null)}
                         >

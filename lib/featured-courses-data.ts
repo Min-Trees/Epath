@@ -88,12 +88,12 @@ export const DEFAULT_FEATURED_COURSES_DATA: FeaturedCoursesSectionData = {
       },
       points: {
         vi: [
-          '400+ khóa học chuẩn Mỹ, linh hoạt thời gian & địa điểm',
+          '500+ khóa học chuẩn Mỹ, linh hoạt thời gian & địa điểm',
           '50% giáo viên quốc tế & cố vấn học thuật song ngữ theo sát',
           'Lộ trình cá nhân hóa theo năng lực và tốc độ của từng em',
         ],
         en: [
-          '400+ U.S. courses with flexible schedule & location',
+          '500+ U.S. courses with flexible schedule & location',
           '50% international faculty & bilingual academic mentors',
           'Tailored learning pace adapted to individual capability',
         ],

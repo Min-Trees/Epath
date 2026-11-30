@@ -131,6 +131,12 @@ Hoc sinh dat thanh tich tai cac ky thi & chung chi quoc te. (Khong cong bo so li
 - Neu duoi 65%: sap xep buoi ho tro hoc thuat tap trung.
 - Phu huynh nhan report tong hop moi thang.
 - Tutor: buoi hoc bo tro cung co kien thuc sau moi chu de.
+
+## 13. DOI NGU GIAO VIEN & CO VAN TIEU BIEU
+- Viet Dang (Mr.) — Co van hoc tap & Tutor bac Trung hoc: Sinh vien nam 3 nganh Sinh hoc tai University of Texas at Austin; da co bang Associate of Science (Lone Star College); nen tang STEM bac dai hoc voi kinh nghiem thuc te moi truong lam sang; giai thich kien thuc khoa hoc phuc tap de hieu; giup hoc sinh giao tiep tu tin va viet mach lac.
+- Tran Xuan Quoc (Mr.) — Giao vien IELTS: Thac si TESOL (DH KHXH&NV); tot nghiep loai Gioi DH Su pham TP.HCM; IELTS 8.0 Overall (Speaking 8.0); hon 9 nam kinh nghiem giang day Tieng Anh; chuyen luyen thi IELTS hoc thuat.
+- Lois Abigail Malvar (Ms.) — Giao vien Tieu hoc: Cu nhan Su pham (Batangas State University, Philippines); Giao vien chuyen nghiep duoc cap phep (LPT – PRC Philippines); chung chi TESOL & TESOL Trainer (American TESOL Institute); hon 7 nam giang day chuong trinh pho thong quoc te; dong thoi dang giang day tai Truong Quoc te Tay Uc (WASS); day ELA, Doc hieu, Toan, Khoa hoc bang tieng Anh.
+- Thu Huynh (Ms.) — Giao vien Tieu hoc: Cu nhan Su pham Mam non – Tieu hoc (University of Houston); dang hoc Thac si Tam ly hoc Giao duc (Texas A&M University); giao vien tai International Leadership of Texas (ILTexas), Hoa Ky; Truong nhom chuong trinh hoc sinh Nang khieu (Gifted & Talented) khoi K–2; truyen cam hung giup hoc sinh tu tin va phat huy the manh ban than.
 `
 
 type ChatMessage = {

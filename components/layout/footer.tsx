@@ -191,7 +191,7 @@ export function Footer(props: FooterProps) {
                   href={`/${locale}/programs#breakthrough-english`}
                   className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
                 >
-                  {isVi ? 'Tiếng Anh Bứt Phá' : 'SpeedUp English'}
+                  {isVi ? 'Tiếng Anh Bứt Phá' : 'Mastery English Program'}
                 </Link>
               </li>
               <li>
@@ -199,7 +199,7 @@ export function Footer(props: FooterProps) {
                   href={`/${locale}/programs#science-foundation`}
                   className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
                 >
-                  {isVi ? 'Nền tảng Khoa học Quốc tế (Mầm non - Gr 2)' : 'Science & Academic Foundation'}
+                  {isVi ? 'Nền tảng Khoa học Quốc tế (Mầm non - Gr 2)' : 'Core U.S. Curriculum Subjects'}
                 </Link>
               </li>
               <li>
