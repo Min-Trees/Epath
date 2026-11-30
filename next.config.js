@@ -70,45 +70,18 @@ const nextConfig = {
     ]
   },
   /**
-   * Alias domain chính → domain dùng cho deploy hiện hành.
+   * KHÔNG dùng `redirects()` ở đây.
    *
-   * Lý do: `www.epath.edu.vn` được gán vào project Vercel `epath-v1`
-   * (deployment `epath-v1.vercel.app`), nhưng bản build đang phục vụ trong
-   * project đó lại render `/vi`, `/en`, `/vi/partners` bằng **Pages Router
-   * fallback** (`sortedPages: ["/_app", "/_error"]`) nên trả 500.
+   * Domain `www.epath.edu.vn` / `epath.edu.vn` được gán TRỰC TIẾP vào
+   * project Vercel `epath-v1` (deployment `epath-v1.vercel.app`), nên nó đã
+   * phục vụ đúng bản build hiện tại. Nếu thêm redirect ở đây, domain sẽ
+   * nhảy qua `.vercel.app` (mất SEO/canonical, và 308 bị trình duyệt cache
+   * lâu dài) — hoàn toàn không cần thiết.
    *
-   * Ưu tiên dùng Vercel Dashboard → Project epath-v1 → Settings → Domains
-   * để gán lại domain cho deployment có build đúng (sạch hơn, giữ SSL & SEO).
-   * Redirect bên dưới là lưới an toàn khi domain vẫn trỏ về deployment lỗi.
+   * Nếu domain vẫn trỏ nhầm sang project khác, hãy sửa ở Vercel Dashboard:
+   * Project epath-v1 → Settings → Domains → gán `www.epath.edu.vn` +
+   * `epath.edu.vn`, rồi gỡ domain khỏi project cũ.
    */
-  async redirects() {
-    return [
-      {
-        source: '/:path*',
-        destination: 'https://epath-v1.vercel.app/:path*',
-        permanent: true,
-        has: [
-          {
-            type: 'header',
-            key: 'host',
-            value: 'www.epath.edu.vn',
-          },
-        ],
-      },
-      {
-        source: '/:path*',
-        destination: 'https://epath-v1.vercel.app/:path*',
-        permanent: true,
-        has: [
-          {
-            type: 'header',
-            key: 'host',
-            value: 'epath.edu.vn',
-          },
-        ],
-      },
-    ]
-  },
 }
 
 module.exports = withNextIntl(nextConfig)
