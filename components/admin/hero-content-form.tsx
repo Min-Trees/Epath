@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import type { HeroContent, PageSlug } from '@/lib/cms-types'
+import type { HeroContent, PageSlug, HeroContentInput } from '@/lib/cms-types'
 import { semanticColors } from '@/lib/design-tokens'
 import { ImagePicker } from './image-picker'
 import { VideoPicker } from './video-picker'
@@ -34,6 +34,7 @@ const defaultForm: Partial<HeroContent> = {
   mobileBackgroundImage: '',
   slides: [],
   mobileSlides: [],
+  slideSlogans: [],
   finalSlideIndex: -1,
   slideInterval: 4,
   isActive: true,
@@ -157,6 +158,23 @@ export function HeroContentForm({ load, update, create, remove }: HeroContentFor
 
   const slides = (form.slides as string[] | undefined) || []
   const mobileSlides = (form.mobileSlides as string[] | undefined) || []
+  const slideSlogans = (form.slideSlogans as HeroContentInput['slideSlogans']) || []
+
+  const updateSlideSlogan = (
+    idx: number,
+    patch: Partial<NonNullable<HeroContentInput['slideSlogans']>[number]>
+  ) => {
+    const next = [...slideSlogans]
+    while (next.length < idx) {
+      next.push({ title: { vi: '', en: '' }, subtitle: { vi: '', en: '' } })
+    }
+    const current = next[idx] || { title: { vi: '', en: '' }, subtitle: { vi: '', en: '' } }
+    next[idx] = {
+      title: { ...current.title, ...(patch.title || {}) },
+      subtitle: { ...current.subtitle, ...(patch.subtitle || {}) },
+    }
+    setField('slideSlogans', next)
+  }
 
   const addSlide = () => {
     const nextSlides = [...slides, '']
@@ -164,10 +182,15 @@ export function HeroContentForm({ load, update, create, remove }: HeroContentFor
     while (nextMobile.length < nextSlides.length) {
       nextMobile.push('')
     }
+    const nextSlogans = [...slideSlogans]
+    while (nextSlogans.length < nextSlides.length) {
+      nextSlogans.push({ title: { vi: '', en: '' }, subtitle: { vi: '', en: '' } })
+    }
     setForm((prev) => ({
       ...prev,
       slides: nextSlides,
       mobileSlides: nextMobile,
+      slideSlogans: nextSlogans,
     }))
   }
 
@@ -189,10 +212,12 @@ export function HeroContentForm({ load, update, create, remove }: HeroContentFor
   const removeSlide = (idx: number) => {
     const nextSlides = slides.filter((_, i) => i !== idx)
     const nextMobile = mobileSlides.filter((_, i) => i !== idx)
+    const nextSlogans = slideSlogans.filter((_, i) => i !== idx)
     setForm((prev) => ({
       ...prev,
       slides: nextSlides,
       mobileSlides: nextMobile,
+      slideSlogans: nextSlogans,
       finalSlideIndex:
         prev.finalSlideIndex === idx
           ? -1
@@ -218,6 +243,14 @@ export function HeroContentForm({ load, update, create, remove }: HeroContentFor
     nextMobile[idx] = nextMobile[targetIdx]
     nextMobile[targetIdx] = tempMobile
 
+    const nextSlogans = [...slideSlogans]
+    while (nextSlogans.length < slides.length) {
+      nextSlogans.push({ title: { vi: '', en: '' }, subtitle: { vi: '', en: '' } })
+    }
+    const tempSlogan = nextSlogans[idx]
+    nextSlogans[idx] = nextSlogans[targetIdx]
+    nextSlogans[targetIdx] = tempSlogan
+
     setForm((prev) => {
       let nextFinal = prev.finalSlideIndex
       if (prev.finalSlideIndex === idx) {
@@ -229,6 +262,7 @@ export function HeroContentForm({ load, update, create, remove }: HeroContentFor
         ...prev,
         slides: nextSlides,
         mobileSlides: nextMobile,
+        slideSlogans: nextSlogans,
         finalSlideIndex: nextFinal,
       }
     })
@@ -459,6 +493,12 @@ export function HeroContentForm({ load, update, create, remove }: HeroContentFor
             <div className="space-y-3">
               {slides.map((url, idx) => {
                 const isFinal = form.finalSlideIndex === idx
+                const slogan = slideSlogans[idx]
+                const sloganTitle = slogan?.title
+                const sloganSubtitle = slogan?.subtitle
+                const hasSlogan =
+                  !!(sloganTitle?.vi?.trim() || sloganTitle?.en?.trim()) ||
+                  !!(sloganSubtitle?.vi?.trim() || sloganSubtitle?.en?.trim())
                 return (
                   <div
                     key={idx}
@@ -549,6 +589,86 @@ export function HeroContentForm({ load, update, create, remove }: HeroContentFor
                           helperText="Hiển thị riêng trên điện thoại (tỷ lệ 9:16 hoặc 4:5 dọc). Nếu để trống sẽ dùng ảnh Desktop."
                           folder="hero"
                         />
+                      </div>
+                    </div>
+
+                    {/* 3. Slogan riêng cho slide này */}
+                    <div className="mt-3 pt-3 border-t border-gray-100 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <Label className="text-xs font-bold text-[#1E3570] flex items-center gap-1.5">
+                          <span>3. Slogan hiển thị trên slide #{idx + 1}</span>
+                          <span className="text-[10px] text-[#8A5A00] bg-[#FFF4D6] px-2 py-0.5 rounded-full font-bold">
+                            Ghi đè tiêu đề chung
+                          </span>
+                        </Label>
+                        {hasSlogan && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateSlideSlogan(idx, {
+                                title: { vi: '', en: '' },
+                                subtitle: { vi: '', en: '' },
+                              })
+                            }
+                            className="text-[11px] text-gray-500 hover:text-red-600 underline"
+                          >
+                            Xoá slogan (dùng chung)
+                          </button>
+                        )}
+                      </div>
+
+                      <p className="text-[11px] text-gray-500">
+                        Để trống cả 2 ô thì slide này dùng tiêu đề/phụ đề chung của trang. Nhấn Enter trong ô tiêu đề để xuống dòng.
+                      </p>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                          <Label className="text-[11px] font-semibold text-gray-600">
+                            Tiêu đề ({activeLang.toUpperCase()})
+                          </Label>
+                          <Textarea
+                            value={sloganTitle?.[activeLang] ?? ''}
+                            onChange={(e) =>
+                              updateSlideSlogan(idx, {
+                                title: {
+                                  ...sloganTitle,
+                                  [activeLang]: e.target.value,
+                                },
+                              })
+                            }
+                            placeholder={
+                              activeLang === 'vi'
+                                ? 'VD: DUAL DIPLOMAS.\nENDLESS POSSIBILITIES.'
+                                : 'e.g. DUAL DIPLOMAS.\nENDLESS POSSIBILITIES.'
+                            }
+                            rows={3}
+                            className="rounded-lg border-[#CED4DA] text-sm"
+                          />
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <Label className="text-[11px] font-semibold text-gray-600">
+                            Phụ đề ({activeLang.toUpperCase()})
+                          </Label>
+                          <Textarea
+                            value={sloganSubtitle?.[activeLang] ?? ''}
+                            onChange={(e) =>
+                              updateSlideSlogan(idx, {
+                                subtitle: {
+                                  ...sloganSubtitle,
+                                  [activeLang]: e.target.value,
+                                },
+                              })
+                            }
+                            placeholder={
+                              activeLang === 'vi'
+                                ? 'VD: Song bằng Việt – Mỹ,\ntấm vé đến muôn nơi.'
+                                : 'e.g. Vietnam–U.S. Dual Diploma,\na ticket to anywhere.'
+                            }
+                            rows={3}
+                            className="rounded-lg border-[#CED4DA] text-sm"
+                          />
+                        </div>
                       </div>
                     </div>
 

@@ -169,8 +169,44 @@ export function HeroSection({
     return [descriptionText]
   })()
 
-  // Slideshow active state & timer
+  // ── Slogan riêng theo từng slide ────────────────────────────────────────
+  // `slideSlogans[index]` (index khớp với mảng `slides`) cho phép mỗi slide
+  // có một cặp tiêu đề/phụ đề khác nhau. Nếu slide đó chưa cấu hình slogan
+  // thì fallback về tiêu đề/phụ đề chung của hero.
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
+  const rawSlideSlogans =
+    (hero?.slideSlogans as
+      | { title?: { vi?: string; en?: string }; subtitle?: { vi?: string; en?: string } }[]
+      | undefined) || []
+
+  const activeSlogan = rawSlideSlogans[currentSlideIndex] || null
+
+  const activeSloganTitle = activeSlogan
+    ? pickLocalized(activeSlogan.title, locale)
+    : ''
+  const activeSloganSubtitle = activeSlogan
+    ? pickLocalized(activeSlogan.subtitle, locale)
+    : ''
+
+  // Tiêu đề hiển thị: ưu tiên slogan riêng của slide, không có thì dùng title chung.
+  const displayTitleText = activeSloganTitle || titleText
+  const displayTitleLines = displayTitleText.includes('\n')
+    ? displayTitleText.split(/[\r\n]+/).map((s) => s.trim()).filter(Boolean)
+    : [displayTitleText]
+
+  // Phụ đề hiển thị: ưu tiên slogan riêng của slide, không có thì dùng mô tả chung.
+  const activeSloganSubtitleLines: string[] = (() => {
+    if (!activeSloganSubtitle) return []
+    return activeSloganSubtitle
+      .split(/[\r\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+  })()
+
+  const displayDescriptionLines =
+    activeSloganSubtitleLines.length > 0 ? activeSloganSubtitleLines : descriptionLines
+
+  // Slideshow active state & timer
   const timerRef = useRef<NodeJS.Timeout | null>(null)
 
   // Reset slide index when hero content or slides change
@@ -416,10 +452,10 @@ export function HeroSection({
                   animation: 'heroSlideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both',
                 }}
               >
-                {titleLines.length === 1 ? (
-                  titleText
+                {displayTitleLines.length === 1 ? (
+                  displayTitleText
                 ) : (
-                  titleLines.map((line, lineIdx) => (
+                  displayTitleLines.map((line, lineIdx) => (
                     <span
                       key={`tl-${lineIdx}`}
                       className="block leading-[1.02] sm:leading-[0.98] mt-1 sm:mt-1.5 first:mt-0"
@@ -432,18 +468,18 @@ export function HeroSection({
               </h1>
 
               {/* 2. Mô tả (Description) – trượt lên 28px, trễ 0.15s sau tiêu đề (0.70s) */}
-              {descriptionLines.length > 0 && (
+              {displayDescriptionLines.length > 0 && (
                 <div
                   className="hero-description text-base sm:text-lg md:text-xl text-[#1e3570]/90 font-medium mb-6 sm:mb-8 max-w-2xl"
                   style={{
                     animation: 'heroSlideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.70s both',
                   }}
                 >
-                  {descriptionLines.length === 1 ? (
-                    <p className="leading-snug">{descriptionLines[0]}</p>
+                  {displayDescriptionLines.length === 1 ? (
+                    <p className="leading-snug">{displayDescriptionLines[0]}</p>
                   ) : (
                     <div className="space-y-0.5 sm:space-y-1">
-                      {descriptionLines.map((line, idx) => (
+                      {displayDescriptionLines.map((line, idx) => (
                         <p
                           key={`desc-line-${idx}`}
                           className="leading-snug"

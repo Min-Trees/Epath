@@ -604,6 +604,17 @@ export const HeroContentSchema = z.object({
   mobileBackgroundImage: z.string().optional().default(''),
   slides: z.array(z.string()).optional().default([]),
   mobileSlides: z.array(z.string()).optional().default([]),
+  // Slogan riêng cho từng slide (index tương ứng với mảng `slides`).
+  // Mỗi phần tử: { title: {vi,en}, subtitle: {vi,en} } — thiếu thì dùng title/subtitle chung.
+  slideSlogans: z
+    .array(
+      z.object({
+        title: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+        subtitle: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+      })
+    )
+    .optional()
+    .default([]),
   finalSlideIndex: z.number().optional().default(-1),
   slideInterval: z.number().optional().default(4),
   isActive: z.boolean().default(true),
