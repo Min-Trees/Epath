@@ -24,8 +24,22 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  outputFileTracing: false,
+  /**
+   * KHÔNG đặt `outputFileTracing: false`.
+   *
+   * `src/i18n/request.ts` nạp `messages/${locale}.json` bằng dynamic `import()`,
+   * nên Next.js phải copy các file JSON này vào bundle của serverless function.
+   * Khi `outputFileTracing: false`, các file đó KHÔNG được copy → `getMessages()`
+   * ném lỗi → mọi route `/[locale]` trả HTTP 500 trên Vercel
+   * (API routes không cần tracing nên vẫn chạy bình thường).
+   *
+   * `outputFileTracingIncludes` chỉ có từ Next.js 14.2.16+; bản 14.2.5 dùng
+   * `experimental.outputFileTracingIncludes`.
+   */
   experimental: {
+    outputFileTracingIncludes: {
+      '/**': ['./messages/*.json'],
+    },
     serverActions: {
       bodySizeLimit: '2gb',
     },
@@ -58,20 +72,20 @@ const nextConfig = {
   /**
    * Alias domain chính → domain dùng cho deploy hiện hành.
    *
-   * Lý do: `www.epath.edu.vn` từng được gán vào một deployment Vercel cũ
-   * (Pages Router, trước khi mã nguồn chuyển lên repo root ở commit 52f6c75).
-   * Bản cũ đó đã hỏng và trả về 500 cho mọi route. `epath-school.vercel.app`
-   * là deployment App Router đang hoạt động bình thường.
+   * Lý do: `www.epath.edu.vn` được gán vào project Vercel `epath-v1`
+   * (deployment `epath-v1.vercel.app`), nhưng bản build đang phục vụ trong
+   * project đó lại render `/vi`, `/en`, `/vi/partners` bằng **Pages Router
+   * fallback** (`sortedPages: ["/_app", "/_error"]`) nên trả 500.
    *
-   * Ưu tiên dùng Vercel Dashboard → Settings → Domains để gán lại domain cho
-   * project hiện hành (sạch hơn, giữ được chứng thư SSL & SEO).
-   * Redirect bên dưới là lưới an toàn khi domain vẫn trỏ về deployment cũ.
+   * Ưu tiên dùng Vercel Dashboard → Project epath-v1 → Settings → Domains
+   * để gán lại domain cho deployment có build đúng (sạch hơn, giữ SSL & SEO).
+   * Redirect bên dưới là lưới an toàn khi domain vẫn trỏ về deployment lỗi.
    */
   async redirects() {
     return [
       {
         source: '/:path*',
-        destination: 'https://epath-school.vercel.app/:path*',
+        destination: 'https://epath-v1.vercel.app/:path*',
         permanent: true,
         has: [
           {
@@ -83,7 +97,7 @@ const nextConfig = {
       },
       {
         source: '/:path*',
-        destination: 'https://epath-school.vercel.app/:path*',
+        destination: 'https://epath-v1.vercel.app/:path*',
         permanent: true,
         has: [
           {
