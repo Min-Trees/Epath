@@ -756,11 +756,11 @@ const seedData = {
 
     // ---- Elementary: Foundation (Lớp 2 trở xuống / Lớp 3+) ----
     {
-      slug: 'elementary-foundation-base',
+      slug: 'tieu-hoc-tieu-chuan-lop-1-5',
       level: 'elementary',
       title: {
-        vi: 'Chương trình Tiểu học Tiêu chuẩn – Foundation Track (Base Path)',
-        en: 'Elementary Foundation Track – Base Path',
+        vi: '2.2/ Chương trình Tiểu học Tiêu chuẩn (Lớp 1 - Lớp 5)',
+        en: '2.2/ Standard Elementary Program (Grades 1–5)',
       },
       shortDescription: {
         vi: 'Dành cho học sinh xây dựng nền tảng vững chắc về Ngôn ngữ, tư duy và kỹ năng học tập.',
@@ -789,11 +789,11 @@ const seedData = {
       status: 'published',
     },
     {
-      slug: 'elementary-advanced-prime',
+      slug: 'tieu-hoc-us-academic',
       level: 'elementary',
       title: {
-        vi: 'Chương trình Tiểu học Quốc tế – Advanced Track (Prime Path)',
-        en: 'Elementary Advanced Track – Prime Path',
+        vi: '3.1/ Chương trình Tiểu học Quốc tế (Lớp 3 - Lớp 5)',
+        en: '3.1/ International Elementary Program (Grades 3 – 5)',
       },
       shortDescription: {
         vi: 'Chương trình chỉ áp dụng cho cấp độ KS2A (Year 3) trở lên. Dành cho học sinh có năng lực học thuật tốt hoặc định hướng quốc tế.',

@@ -620,14 +620,14 @@ const partnersData = [
 // --------------------------------------------------------------------------
 const faqsData = [
   {
-    category: 'general',
+    category: 'program',
     question: {
       vi: '1. EPath Education dành cho học sinh ở độ tuổi nào?',
       en: '1. What age groups does EPath Education serve?',
     },
     answer: {
       vi: 'EPath Education cung cấp các chương trình học tập dành cho học sinh từ Mầm non đến Trung học Phổ thông, với lộ trình được thiết kế theo từng giai đoạn phát triển. Học sinh có thể bắt đầu từ chương trình Tiếng Anh Bứt Phá, Nền tảng Học thuật Quốc tế và tiếp tục phát triển theo các lộ trình học tập quốc tế ở bậc Tiểu học, Trung học Cơ sở và Trung học Phổ thông.',
-      en: 'EPath Education provides programs from Kindergarten through High School, with pathways designed for each developmental stage.',
+      en: 'EPath Education offers programs for students from preschool through high school, with pathways designed around each stage of development. Students may begin with the Mastery English Program or the International Academic Foundation Program and then progress along international learning pathways at the elementary, middle, and high school levels.',
     },
     order: 0,
     isActive: true,
@@ -635,14 +635,14 @@ const faqsData = [
     ...commonAudit,
   },
   {
-    category: 'admissions',
+    category: 'program',
     question: {
       vi: '2. Học sinh chưa có nền tảng tiếng Anh có thể học tại EPath Education không?',
-      en: '2. Can students without an English background study at EPath?',
+      en: '2. Can students with no prior English background study at EPath Education?',
     },
     answer: {
       vi: 'Có. Học sinh được đánh giá năng lực đầu vào trước khi bắt đầu chương trình. Kết quả đánh giá giúp EPath xác định trình độ hiện tại và tư vấn cấp độ, chương trình phù hợp thay vì áp dụng một lộ trình giống nhau cho tất cả học sinh.',
-      en: 'Yes. Students undergo a placement assessment before beginning. Results help determine current levels and tailor appropriate pathways.',
+      en: 'Yes. Every student completes a placement assessment before beginning a program. The results enable EPath to identify the student\'s current level and recommend the most appropriate level and program, rather than applying a one-size-fits-all pathway to every learner.',
     },
     order: 1,
     isActive: true,
@@ -657,7 +657,7 @@ const faqsData = [
     },
     answer: {
       vi: 'Tiếng Anh Bứt Phá không chỉ tập trung vào việc phát triển khả năng giao tiếp mà hướng đến xây dựng năng lực tiếng Anh học thuật theo từng giai đoạn. Chương trình được xây dựng dựa trên hệ thống giáo trình của Cambridge University Press và bám sát khung năng lực Cambridge English Qualifications, giúp học sinh từng bước phát triển Nghe – Nói – Đọc – Viết và sử dụng tiếng Anh như một công cụ cho học tập.',
-      en: 'The Mastery English Program is not limited to developing communicative ability; instead, it is designed to build academic English proficiency in progressive stages using Cambridge University Press curriculum materials and the Cambridge English Qualifications framework, enabling students to use English as a tool for learning.',
+      en: 'The Mastery English Program is not limited to developing communicative ability; instead, it is designed to build academic English proficiency in progressive stages. The program is grounded in Cambridge University Press curriculum materials and closely aligned with the Cambridge English Qualifications framework, enabling students to develop Listening, Speaking, Reading, and Writing step by step and to use English as a tool for learning.',
     },
     order: 2,
     isActive: true,
@@ -668,11 +668,11 @@ const faqsData = [
     category: 'program',
     question: {
       vi: '4. Học tiếng Anh tại EPath có phải để chuẩn bị cho chương trình học bằng tiếng Anh không?',
-      en: '4. Is learning English at EPath aimed at studying subjects in English?',
+      en: '4. Is learning English at EPath intended to prepare students for English-medium programs?',
     },
     answer: {
       vi: 'Đúng. Một trong những định hướng của chương trình là giúp học sinh từng bước chuyển từ “học tiếng Anh” sang “học bằng tiếng Anh”. Bên cạnh năng lực ngôn ngữ, học sinh được phát triển vốn từ vựng học thuật, đọc hiểu, viết, tư duy và khả năng tiếp cận các nội dung môn học bằng tiếng Anh. Đây là nền tảng để học sinh có thể tiếp tục các chương trình Song ngữ, Quốc tế hoặc các lộ trình học tập theo hệ thống giáo dục Mỹ.',
-      en: 'Yes. The curriculum shifts students from “learning English” to “learning in English” with academic vocabulary, reading comprehension, and subject content.',
+      en: 'Yes. A central aim of the program is to help students make the transition from "learning English" to "learning in English." In addition to language proficiency, students develop academic vocabulary, reading comprehension, writing, higher-order thinking, and the ability to engage with subject content in English, which is what linguist Jim Cummins describes as Cognitive Academic Language Proficiency (CALP). This forms the foundation for continuing into bilingual or international programs, or into pathways based on the U.S. education system.',
     },
     order: 3,
     isActive: true,
@@ -682,12 +682,12 @@ const faqsData = [
   {
     category: 'program',
     question: {
-      vi: '5. Foundation Track là gì và phù hợp với học sinh nào?',
-      en: '5. What is the Foundation Track and who is it suitable for?',
+      vi: '5. Dual Diploma Pathway và U.S. Diploma Pathway khác nhau như thế nào?',
+      en: '5. What is the difference between the Dual Diploma Pathway and the U.S. Diploma Pathway?',
     },
     answer: {
-      vi: 'Foundation Track – Nền tảng Học thuật Quốc tế được thiết kế cho học sinh muốn xây dựng nền tảng kiến thức học thuật bằng tiếng Anh trước khi tiếp cận các chương trình quốc tế chuyên sâu. Tùy theo độ tuổi, học sinh được phát triển các môn học như ELA (English Language Arts), Mathematics và Science, đồng thời rèn luyện khả năng đọc hiểu, tư duy và sử dụng tiếng Anh trong quá trình học tập.',
-      en: 'Foundation Track builds academic subject foundations (ELA, Math, Science) before intensive international study.',
+      vi: 'Dual Diploma Pathway dành cho học sinh muốn duy trì chương trình giáo dục Việt Nam đồng thời hoàn thành lộ trình chương trình Mỹ để hướng đến bằng tốt nghiệp THPT Việt Nam và U.S. High School Diploma. Trong khi đó, U.S. Diploma Pathway tập trung vào việc hoàn thành chương trình và các yêu cầu tín chỉ theo hệ thống giáo dục Mỹ để hướng đến U.S. High School Diploma. Việc lựa chọn pathway nào phụ thuộc vào mục tiêu học tập, kế hoạch sau THPT và định hướng của từng học sinh.',
+      en: 'The Dual Diploma Pathway is designed for students who wish to remain in the Vietnamese education system while simultaneously completing a U.S. program, leading to both the Vietnamese High School Diploma and the U.S. High School Diploma. By contrast, the U.S. Diploma Pathway focuses on fulfilling the curriculum and credit requirements of the U.S. education system, leading to the U.S. High School Diploma. The choice of pathway depends on each student\'s academic goals, post-secondary plans, and long-term aspirations.',
     },
     order: 4,
     isActive: true,
@@ -697,12 +697,12 @@ const faqsData = [
   {
     category: 'program',
     question: {
-      vi: '6. Semi-Homeschooling có phải là học tại nhà hoàn toàn không?',
-      en: '6. Does Semi-Homeschooling mean studying entirely at home?',
+      vi: '6. U.S. High School Diploma được cấp bởi đơn vị nào?',
+      en: '6. Which institution awards the U.S. High School Diploma?',
     },
     answer: {
-      vi: 'Không. Semi-Homeschooling là mô hình kết hợp giữa học trực tuyến và học trực tiếp (Blended Learning), giúp học sinh tiếp cận chương trình học thuật quốc tế nhưng vẫn duy trì môi trường tương tác, hỗ trợ và trải nghiệm học tập trực tiếp. Mô hình được xây dựng theo từng cấp độ và lộ trình học tập, phù hợp với học sinh có nhu cầu phát triển kiến thức học thuật bằng tiếng Anh nhưng cần một hình thức học linh hoạt.',
-      en: 'No. Semi-Homeschooling combines online and in-person learning (Blended Learning), maintaining social interaction and hands-on guidance.',
+      vi: 'Trong các lộ trình sử dụng chương trình EdOptions Academy, học sinh hoàn thành các yêu cầu của chương trình theo quy định để hướng đến U.S. High School Diploma. EdOptions Academy là chương trình K–12 trực tuyến của Edmentum và được kiểm định bởi Cognia và WASC.',
+      en: 'In pathways delivered through EdOptions Academy, students complete the program requirements as prescribed in order to earn the U.S. High School Diploma. EdOptions Academy is Edmentum\'s online K–12 school and is accredited by Cognia and WASC.',
     },
     order: 5,
     isActive: true,
@@ -712,12 +712,12 @@ const faqsData = [
   {
     category: 'program',
     question: {
-      vi: '7. Dual Diploma Pathway và U.S. Diploma Pathway khác nhau như thế nào?',
-      en: '7. What is the difference between Dual Diploma and U.S. Diploma Pathway?',
+      vi: '7. Học sinh có thể thay đổi lộ trình học tập trong quá trình học không?',
+      en: '7. Can students change their learning pathway during the program?',
     },
     answer: {
-      vi: 'Dual Diploma Pathway dành cho học sinh muốn duy trì chương trình giáo dục Việt Nam đồng thời hoàn thành lộ trình chương trình Mỹ để hướng đến bằng tốt nghiệp THPT Việt Nam và U.S. High School Diploma (5-6 tín chỉ). Trong khi đó, U.S. Diploma Pathway tập trung vào việc hoàn thành chương trình toàn thời gian và toàn bộ 21.5 tín chỉ theo hệ thống giáo dục Mỹ để tốt nghiệp như học sinh bản xứ. Việc lựa chọn pathway nào phụ thuộc vào mục tiêu học tập, kế hoạch sau THPT và định hướng của từng học sinh.',
-      en: 'Dual Diploma awards both Vietnamese and US High School diplomas (concurrent study), while U.S. Diploma Pathway is a full-time American high school track (21.5 credits).',
+      vi: 'Có thể. Lộ trình học tập cần được xây dựng dựa trên năng lực, mục tiêu và sự phát triển thực tế của từng học sinh. EPath Education thực hiện đánh giá và tư vấn định kỳ để phụ huynh và học sinh có cơ sở điều chỉnh chương trình, cấp độ hoặc định hướng học tập khi cần thiết.',
+      en: 'Yes. A learning pathway should be built upon each student\'s abilities, goals, and actual progress. EPath Education conducts periodic assessments and consultations so that parents and students have a sound basis for adjusting the program, level, or academic direction whenever necessary.',
     },
     order: 6,
     isActive: true,
@@ -725,14 +725,14 @@ const faqsData = [
     ...commonAudit,
   },
   {
-    category: 'admissions',
+    category: 'program',
     question: {
-      vi: '8. U.S. High School Diploma được cấp bởi đơn vị nào?',
-      en: '8. Which institution awards the U.S. High School Diploma?',
+      vi: '8. EPath Education có tư vấn lộ trình học tập quốc tế cho từng học sinh không?',
+      en: '8. Does EPath Education provide individualized international pathway counseling?',
     },
     answer: {
-      vi: 'Trong các lộ trình sử dụng chương trình EdOptions Academy, học sinh hoàn thành các yêu cầu của chương trình theo quy định để được cấp U.S. High School Diploma. EdOptions Academy là trường học K–12 trực tuyến của Edmentum và được kiểm định đầy đủ bởi Cognia và WASC, được các trường Đại học trên toàn thế giới công nhận.',
-      en: 'The diploma is awarded by EdOptions Academy, accredited by Cognia and WASC and recognized worldwide.',
+      vi: 'Có. Dịch vụ Cố vấn Lộ trình Học tập Quốc tế hỗ trợ học sinh và phụ huynh xác định mục tiêu, đánh giá năng lực hiện tại và lựa chọn chương trình phù hợp. Lộ trình có thể bao gồm việc phát triển tiếng Anh học thuật, lựa chọn chương trình quốc tế, chuẩn bị chứng chỉ, tích lũy tín chỉ và định hướng học tập sau THPT.',
+      en: 'Yes. Our International Pathway Advising service helps students and parents define goals, evaluate current proficiency, and select the most suitable programs. A pathway may include developing academic English, selecting international programs, preparing for qualifications, accumulating credits, and planning for post-secondary study.',
     },
     order: 7,
     isActive: true,
@@ -740,14 +740,14 @@ const faqsData = [
     ...commonAudit,
   },
   {
-    category: 'admissions',
+    category: 'program',
     question: {
-      vi: '9. Học sinh có thể thay đổi lộ trình học tập trong quá trình học không?',
-      en: '9. Can students change their learning pathway during the program?',
+      vi: '9. Giáo viên tại EPath Education gồm những ai?',
+      en: '9. Who are the teachers at EPath Education?',
     },
     answer: {
-      vi: 'Có thể. Lộ trình học tập cần được xây dựng dựa trên năng lực, mục tiêu và sự phát triển thực tế của từng học sinh. EPath Education thực hiện đánh giá và tư vấn định kỳ để phụ huynh và học sinh có cơ sở điều chỉnh chương trình, cấp độ hoặc định hướng học tập khi cần thiết.',
-      en: 'Yes. EPath provides periodic assessments and counseling to adjust programs based on each student’s actual progress.',
+      vi: 'Tùy từng chương trình, EPath Education kết hợp giáo viên quốc tế và giáo viên song ngữ. Giáo viên quốc tế đảm nhiệm việc giảng dạy các nội dung học thuật bằng tiếng Anh, trong khi giáo viên song ngữ hỗ trợ học sinh Việt Nam tiếp cận kiến thức, củng cố nội dung và tháo gỡ những khó khăn trong quá trình học tập.',
+      en: 'Depending on the program, EPath Education combines international teachers with bilingual teachers. International teachers deliver academic content in English, while bilingual teachers help Vietnamese students access new knowledge, consolidate content, and overcome difficulties throughout the learning process.',
     },
     order: 8,
     isActive: true,
@@ -755,51 +755,21 @@ const faqsData = [
     ...commonAudit,
   },
   {
-    category: 'admissions',
+    category: 'program',
     question: {
-      vi: '10. EPath Education có tư vấn lộ trình học tập quốc tế cho từng học sinh không?',
-      en: '10. Does EPath offer personalized international pathway consultation?',
+      vi: '10. Phụ huynh có được theo dõi quá trình học tập của con không?',
+      en: '10. Can parents monitor their child\'s learning progress?',
     },
     answer: {
-      vi: 'Có. Dịch vụ Cố vấn Lộ trình Học tập Quốc tế hỗ trợ học sinh và phụ huynh xác định mục tiêu, đánh giá năng lực hiện tại và lựa chọn chương trình phù hợp. Lộ trình có thể bao gồm việc phát triển tiếng Anh học thuật, lựa chọn chương trình quốc tế, chuẩn bị chứng chỉ, tích lũy tín chỉ và định hướng học tập sau THPT.',
-      en: 'Yes. Dedicated advisory services assist families in setting goals, selecting curricula, accumulating credits, and preparing college applications.',
+      vi: 'Có. Phụ huynh được cập nhật về quá trình học tập, kết quả đánh giá và sự tiến bộ của học sinh theo từng giai đoạn. Các thông tin này là cơ sở để EPath Education phối hợp cùng gia đình trong việc điều chỉnh và xây dựng lộ trình học tập phù hợp.',
+      en: 'Yes. Parents receive regular updates on their child\'s learning, assessment results, and progress at each stage. This information enables EPath Education to work in partnership with families to adjust and design the most suitable learning pathway.',
     },
     order: 9,
     isActive: true,
     imageUrl: '',
     ...commonAudit,
   },
-  {
-    category: 'admissions',
-    question: {
-      vi: '11. Giáo viên tại EPath Education gồm những ai?',
-      en: '11. Who are the teachers at EPath Education?',
-    },
-    answer: {
-      vi: 'Tùy từng chương trình, EPath Education kết hợp giáo viên quốc tế và giáo viên song ngữ. Giáo viên quốc tế đảm nhiệm việc giảng dạy các nội dung học thuật bằng tiếng Anh, trong khi giáo viên song ngữ (IELTS 7.0+) hỗ trợ học sinh Việt Nam tiếp cận kiến thức, củng cố nội dung và tháo gỡ những khó khăn trong quá trình học tập.',
-      en: 'EPath combines certified international educators for academic instruction with bilingual teachers (IELTS 7.0+) for close tutoring and student support.',
-    },
-    order: 10,
-    isActive: true,
-    imageUrl: '',
-    ...commonAudit,
-  },
-  {
-    category: 'general',
-    question: {
-      vi: '12. Phụ huynh có được theo dõi quá trình học tập của con không?',
-      en: '12. Can parents track their child’s academic progress?',
-    },
-    answer: {
-      vi: 'Có. Phụ huynh được cập nhật thường xuyên về quá trình học tập, kết quả đánh giá và sự tiến bộ của học sinh theo từng giai đoạn. Các thông tin này là cơ sở để EPath Education phối hợp cùng gia đình trong việc điều chỉnh và xây dựng lộ trình học tập phù hợp nhất.',
-      en: 'Yes. Parents receive regular reports, assessment updates, and advisor feedback to ensure close coordination with the family.',
-    },
-    order: 11,
-    isActive: true,
-    imageUrl: '',
-    ...commonAudit,
-  },
-]
+  ]
 
 // --------------------------------------------------------------------------
 // 6. SITE SETTINGS
