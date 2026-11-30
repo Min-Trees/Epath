@@ -28,6 +28,7 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  outputFileTracing: false,
   experimental: {
     serverActions: {
       bodySizeLimit: '10mb',
