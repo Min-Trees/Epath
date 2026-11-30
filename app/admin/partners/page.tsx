@@ -47,9 +47,11 @@ const fields: CrudFieldDef[] = [
   },
   {
     key: 'videoUrl',
-    label: 'Video giới thiệu đối tác (YouTube URL / Embed)',
-    kind: 'text',
-    placeholder: 'https://www.youtube.com/watch?v=... hoặc video ID',
+    label: 'Video giới thiệu đối tác',
+    kind: 'video',
+    placeholder:
+      'Upload file MP4/WebM lên S3 (tối đa 1GB) hoặc dán link YouTube / Vimeo',
+    folder: 'partners/videos',
   },
   {
     key: 'website',

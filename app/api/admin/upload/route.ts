@@ -20,7 +20,8 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 // Tệp ảnh được khuyến nghị dưới 4.5MB để tương thích tốt nhất với cloud server.
-const MAX_SERVER_FILE_SIZE = 10 * 1024 * 1024 // 10MB safety limit
+const MAX_SERVER_FILE_SIZE = 10 * 1024 * 1024 // 10MB safety limit (ảnh)
+const MAX_VIDEO_FILE_SIZE = 1024 * 1024 * 1024 // 1GB cho video
 const ALLOWED = new Set([
   'image/jpeg',
   'image/png',
@@ -29,6 +30,16 @@ const ALLOWED = new Set([
   'image/avif',
   'image/svg+xml',
 ])
+const ALLOWED_VIDEO = new Set([
+  'video/mp4',
+  'video/webm',
+  'video/ogg',
+  'video/quicktime', // .mov — trình duyệt đều phát được
+])
+
+function isVideoMime(type: string): boolean {
+  return ALLOWED_VIDEO.has(type) || type.startsWith('video/')
+}
 
 const QuerySchema = z.object({
   key: z.string().min(1).optional(),
@@ -94,17 +105,29 @@ export async function POST(req: Request) {
   if (!(file instanceof File)) {
     return NextResponse.json({ error: 'Thiếu trường `file`' }, { status: 400 })
   }
-  if (!ALLOWED.has(file.type)) {
-    return NextResponse.json(
-      { error: `Định dạng ${file.type || 'không xác định'} không được phép` },
-      { status: 400 }
-    )
-  }
-  if (file.size > MAX_SERVER_FILE_SIZE) {
-    return NextResponse.json(
-      { error: `Dung lượng tệp (${(file.size / (1024 * 1024)).toFixed(1)}MB) vượt quá giới hạn 10MB.` },
-      { status: 413 }
-    )
+
+  // Video được phép dung lượng lớn hơn nhiều so với ảnh.
+  const isVideo = isVideoMime(file.type)
+  if (isVideo) {
+    if (file.size > MAX_VIDEO_FILE_SIZE) {
+      return NextResponse.json(
+        { error: `Dung lượng video (${(file.size / (1024 * 1024 * 1024)).toFixed(2)}GB) vượt quá giới hạn 1GB.` },
+        { status: 413 }
+      )
+    }
+  } else {
+    if (!ALLOWED.has(file.type)) {
+      return NextResponse.json(
+        { error: `Định dạng ${file.type || 'không xác định'} không được phép` },
+        { status: 400 }
+      )
+    }
+    if (file.size > MAX_SERVER_FILE_SIZE) {
+      return NextResponse.json(
+        { error: `Dung lượng tệp (${(file.size / (1024 * 1024)).toFixed(1)}MB) vượt quá giới hạn 10MB.` },
+        { status: 413 }
+      )
+    }
   }
 
   try {

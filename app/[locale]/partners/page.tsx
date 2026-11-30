@@ -62,11 +62,44 @@ function getYouTubeEmbedUrl(url?: string): string | null {
   if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
     return `https://www.youtube-nocookie.com/embed/${trimmed}`
   }
-  const match = trimmed.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/)
+  const match = trimmed.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/)
   if (match && match[1]) {
     return `https://www.youtube-nocookie.com/embed/${match[1]}`
   }
   if (trimmed.includes('youtube.com/embed/')) {
+    return trimmed
+  }
+  return null
+}
+
+/**
+ * Lấy URL embed Vimeo (hỗ trợ dạng video/ID và player.vimeo.com).
+ */
+function getVimeoEmbedUrl(url?: string): string | null {
+  if (!url) return null
+  const trimmed = url.trim()
+  const match = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/)
+  if (match && match[1]) {
+    return `https://player.vimeo.com/video/${match[1]}`
+  }
+  return null
+}
+
+/**
+ * Kiểm tra `videoUrl` có trỏ tới một file video trực tiếp hay không
+ * (file đã upload lên S3/CDN thay vì embed YouTube/Vimeo).
+ */
+function getDirectVideoUrl(url?: string): string | null {
+  if (!url) return null
+  const trimmed = url.trim()
+  if (!trimmed) return null
+  // Không phải URL tuyệt đối (ví dụ mã video YouTube 11 ký tự) → bỏ qua.
+  if (!/^https?:\/\//i.test(trimmed)) return null
+  // Link embed YouTube/Vimeo không phải file video trực tiếp.
+  if (/(youtube\.com|youtu\.be|vimeo\.com|dailymotion|facebook\.com|tiktok\.com)/i.test(trimmed)) {
+    return null
+  }
+  if (/\.(mp4|webm|ogg|mov|m4v)(\?|#|$)/i.test(trimmed)) {
     return trimmed
   }
   return null
@@ -170,7 +203,10 @@ export default function PartnersPage() {
 
               // Partners with a videoUrl or Edmentum render official video embed
               const partnerVideo = partner.videoUrl || (pKey === 'edmentum' ? 'https://www.youtube.com/watch?v=AsTC7l8taus' : '')
-              const embedUrl = getYouTubeEmbedUrl(partnerVideo)
+              const embedUrl = getYouTubeEmbedUrl(partnerVideo) || getVimeoEmbedUrl(partnerVideo)
+              // Video đã upload trực tiếp lên S3 (mp4/webm) → phát bằng thẻ <video>
+              const directVideoUrl = getDirectVideoUrl(partnerVideo)
+              const hasVideo = Boolean(embedUrl || directVideoUrl)
 
               // Prefer partner.badgeLabel set by admin
               const customBadge =
@@ -197,17 +233,33 @@ export default function PartnersPage() {
                 >
                   {/* Visual Media Card: Video for Edmentum/videoUrl partners, Image for others */}
                   <div className={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-2' : ''} flex flex-col gap-2.5`}>
-                    {embedUrl ? (
+                    {hasVideo ? (
                       <div className="flex flex-col">
                         <div className="relative w-full aspect-[16/10] sm:aspect-[1389/1132] rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 bg-slate-950 shrink-0">
-                          <iframe
-                            src={`${embedUrl}?rel=0&modestbranding=1`}
-                            title={`${partnerName} ${isVi ? 'Video Giới Thiệu' : 'Intro Video'}`}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowFullScreen
-                            className="w-full h-full border-0 absolute inset-0 z-10"
-                            loading="lazy"
-                          />
+                          {directVideoUrl ? (
+                            <video
+                              src={directVideoUrl}
+                              controls
+                              preload="metadata"
+                              playsInline
+                              className="w-full h-full absolute inset-0 z-10"
+                            >
+                              Trình duyệt của bạn không hỗ trợ phát video.
+                            </video>
+                          ) : (
+                            <iframe
+                              src={
+                                embedUrl!.includes('player.vimeo.com')
+                                  ? embedUrl!
+                                  : `${embedUrl}?rel=0&modestbranding=1`
+                              }
+                              title={`${partnerName} ${isVi ? 'Video Giới Thiệu' : 'Intro Video'}`}
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                              allowFullScreen
+                              className="w-full h-full border-0 absolute inset-0 z-10"
+                              loading="lazy"
+                            />
+                          )}
                         </div>
                         <div className="mt-2.5 px-3.5 py-2.5 rounded-xl bg-[#F6F5F1] border border-[#DEDDD6] flex items-center justify-between text-xs">
                           <div className="flex items-center gap-2.5 min-w-0">

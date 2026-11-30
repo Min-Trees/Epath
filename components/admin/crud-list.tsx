@@ -24,6 +24,7 @@ import { semanticColors } from '@/lib/design-tokens'
 import { RichTextEditor, RichTextEditorMultilang } from './rich-text-editor'
 import { stripHtml } from './rich-text-renderer'
 import { ImagePicker } from './image-picker'
+import { VideoPicker } from './video-picker'
 import { ReviewStatusBadge } from './review/review-status-badge'
 import { ReviewActions } from './review/review-actions'
 import { ReviewHistoryTimeline } from './review/review-history-timeline'
@@ -32,11 +33,11 @@ import { ReviewFeedbackBanner } from './review/review-feedback-banner'
 export interface CrudFieldDef {
   key: string
   label: string
-  kind: 'text' | 'textarea' | 'number' | 'select' | 'checkbox' | 'image' | 'richtext' | 'list'
+  kind: 'text' | 'textarea' | 'number' | 'select' | 'checkbox' | 'image' | 'video' | 'richtext' | 'list'
   options?: { value: string; label: string }[]
   placeholder?: string
   multilang?: boolean
-  /** Used when kind === 'image' — the S3 folder name to upload into. */
+  /** Used when kind === 'image' / 'video' — the S3 folder name to upload into. */
   folder?: string
 }
 
@@ -708,6 +709,32 @@ function FieldRow({
     return <MultilangListField field={field} value={value} onChange={onChange} />
   }
 
+  // Media fields (ảnh / video) luôn là 1 giá trị URL đơn lẻ — không phân ngôn ngữ,
+  // nên phải xử lý TRƯỚC nhánh `multilang` để không bị render nhầm thành ô text.
+  if (field.kind === 'image') {
+    return (
+      <ImagePicker
+        value={(value as string) ?? ''}
+        onChange={(url) => onChange(url)}
+        label={field.label}
+        helperText={field.placeholder}
+        folder={field.folder || 'cms'}
+      />
+    )
+  }
+
+  if (field.kind === 'video') {
+    return (
+      <VideoPicker
+        value={(value as string) ?? ''}
+        onChange={(url) => onChange(url)}
+        label={field.label}
+        helperText={field.placeholder}
+        folder={field.folder || 'cms'}
+      />
+    )
+  }
+
   if (field.multilang) {
     const obj = (value as { vi?: string; en?: string } | undefined) ?? { vi: '', en: '' }
     if (field.kind === 'richtext') {
@@ -837,18 +864,6 @@ function FieldRow({
           placeholder={field.placeholder}
         />
       </div>
-    )
-  }
-
-  if (field.kind === 'image') {
-    return (
-      <ImagePicker
-        value={(value as string) ?? ''}
-        onChange={(url) => onChange(url)}
-        label={field.label}
-        helperText={field.placeholder}
-        folder={field.folder || 'cms'}
-      />
     )
   }
 

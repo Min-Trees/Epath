@@ -31,7 +31,7 @@ const nextConfig = {
   outputFileTracing: false,
   experimental: {
     serverActions: {
-      bodySizeLimit: '10mb',
+      bodySizeLimit: '2gb',
     },
   },
   async headers() {

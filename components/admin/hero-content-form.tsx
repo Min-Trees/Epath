@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { HeroContent, PageSlug } from '@/lib/cms-types'
 import { semanticColors } from '@/lib/design-tokens'
 import { ImagePicker } from './image-picker'
+import { VideoPicker } from './video-picker'
 
 interface HeroContentFormProps {
   load: () => Promise<HeroContent[]>
@@ -633,18 +634,13 @@ export function HeroContentForm({ load, update, create, remove }: HeroContentFor
             helperText="Ảnh nền riêng hiển thị trên điện thoại (tỷ lệ 9:16 hoặc 4:5). Nếu để trống, sẽ dùng ảnh Desktop."
             folder="hero"
           />
-          <div>
-            <Label>Video URL (mp4 trực tiếp)</Label>
-            <Input
-              value={form.videoUrl ?? ''}
-              onChange={(e) => setField('videoUrl', e.target.value)}
-              placeholder="https://example.com/hero.mp4"
-            />
-            <p className="text-xs mt-1" style={{ color: semanticColors.textMuted }}>
-              Hỗ trợ URL mp4 trực tiếp (kết thúc bằng .mp4 hoặc content-type video/mp4).
-              Khi có video, ảnh nền sẽ chỉ dùng làm poster khi video lỗi.
-            </p>
-          </div>
+          <VideoPicker
+            value={form.videoUrl ?? ''}
+            onChange={(url) => setField('videoUrl', url)}
+            label="Video nền Hero"
+            helperText="Upload file MP4/WebM lên S3 (tối đa 1GB) hoặc dán URL mp4 trực tiếp. Khi có video, ảnh nền sẽ chỉ dùng làm poster khi video lỗi."
+            folder="hero/videos"
+          />
           <ImagePicker
             value={form.videoThumbnail ?? ''}
             onChange={(url) => setField('videoThumbnail', url)}

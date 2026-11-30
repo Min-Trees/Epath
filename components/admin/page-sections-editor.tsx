@@ -46,6 +46,7 @@ import type { PageSection, SectionType } from '@/lib/pages-repo'
 import { FeaturedCoursesForm } from './featured-courses-form'
 import { RichTextEditorMultilang } from './rich-text-editor'
 import { ImagePicker } from './image-picker'
+import { VideoPicker } from './video-picker'
 import { useDraft } from '@/lib/use-draft'
 import { cms } from '@/lib/cms-client'
 import type { HeroContent } from '@/lib/cms-types'
@@ -717,16 +718,13 @@ function SectionContentDialog({
               </div>
 
               <div>
-                <Label>Video URL (mp4 trực tiếp)</Label>
-                <Input
-                  className="mt-1"
+                <VideoPicker
                   value={videoUrl}
-                  onChange={(e) => setVideoUrl(e.target.value)}
-                  placeholder="https://example.com/hero.mp4"
+                  onChange={setVideoUrl}
+                  label="Video nền"
+                  helperText="Upload file MP4/WebM lên S3 (tối đa 1GB) hoặc dán URL mp4/webm trực tiếp / embed YouTube."
+                  folder="hero/videos"
                 />
-                <p className="text-xs mt-1" style={{ color: semanticColors.textMuted }}>
-                  Hỗ trợ URL mp4/webm trực tiếp hoặc URL embed YouTube/Vimeo.
-                </p>
               </div>
 
               <div>
