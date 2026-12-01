@@ -42,8 +42,8 @@ export const DEFAULT_FEATURED_COURSES_DATA: FeaturedCoursesSectionData = {
     {
       id: 'mastery-english',
       title: {
-        vi: '1/ Chương trình Tiếng Anh bứt phá',
-        en: '1/ Mastery English Program',
+        vi: 'Chương trình Tiếng Anh bứt phá',
+        en: 'Mastery English Program',
       },
       levelBadge: {
         vi: 'Mầm non – THCS (3 – 16 tuổi)',
@@ -74,8 +74,8 @@ export const DEFAULT_FEATURED_COURSES_DATA: FeaturedCoursesSectionData = {
     {
       id: 'core-subjects',
       title: {
-        vi: '2.2/ Các môn học Phổ thông Mỹ cốt lõi',
-        en: '2.2/ Core U.S. Curriculum Subjects',
+        vi: 'Các môn học Phổ thông Mỹ cốt lõi',
+        en: 'Core U.S. Curriculum Subjects',
       },
       levelBadge: {
         vi: 'Tiểu học – THCS (Lớp 1 – Lớp 8)',
@@ -106,8 +106,8 @@ export const DEFAULT_FEATURED_COURSES_DATA: FeaturedCoursesSectionData = {
     {
       id: 'dual-diploma',
       title: {
-        vi: '4.1/ Lộ trình Song bằng Trung học Phổ thông Mỹ - Việt Nam',
-        en: '4.1/ Vietnam – U.S. Dual Diploma Pathway',
+        vi: 'Lộ trình Song bằng Trung học Phổ thông Mỹ - Việt Nam',
+        en: 'Vietnam – U.S. Dual Diploma Pathway',
       },
       levelBadge: {
         vi: 'THPT (Lớp 9 – 12, 14 – 18 tuổi)',
@@ -138,8 +138,8 @@ export const DEFAULT_FEATURED_COURSES_DATA: FeaturedCoursesSectionData = {
     {
       id: 'beyond-classroom',
       title: {
-        vi: '5.1/ Khóa học Kỹ năng, Ngoại khóa, Trải nghiệm - Beyond the Classroom Portfolio',
-        en: '5.1/ Skills, Extracurricular & Experiential Courses – Beyond the Classroom Portfolio',
+        vi: 'Khóa học Kỹ năng, Ngoại khóa, Trải nghiệm - Beyond the Classroom Portfolio',
+        en: 'Skills, Extracurricular & Experiential Courses – Beyond the Classroom Portfolio',
       },
       levelBadge: {
         vi: 'Mầm non – THPT (Tất cả cấp học)',
