@@ -39,25 +39,47 @@ export function TestimonialsSection() {
     return acc
   }, [])
 
+  /**
+   * Bỏ dấu tiếng Việt để tên hiển thị đúng ở bản tiếng Anh.
+   * "Chị Mai Tú Nghiêm" → "Ms. Mai Tu Nghiem"
+   */
+  const stripDiacritics = (text: string) =>
+    text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+
+  /**
+   * Chuẩn hoá prefix "Chị"/"Anh" sang "Ms."/"Mr." — phải làm TRƯỚC khi
+   * bỏ dấu, vì regex cần khớp dấu tiếng Việt gốc.
+   */
   const localizeName = (name: string) => {
     if (locale !== 'en') return name
-    return name
+    const prefixed = name
       .replace(/^Chị\s+Nguyễn Thị Lan$/i, 'Ms. Nguyen Thi Lan')
       .replace(/^Anh\s+Trần Văn Minh$/i, 'Mr. Tran Van Minh')
       .replace(/^Chị\s+Phạm Thị Hương$/i, 'Ms. Pham Thi Huong')
       .replace(/^Chị\s+/i, 'Ms. ')
       .replace(/^Anh\s+/i, 'Mr. ')
+    return stripDiacritics(prefixed)
   }
 
   const localizeRole = (role?: string) => {
     if (locale !== 'en') return role || 'Phụ huynh học sinh'
     if (!role) return 'Parent of an EPath learner'
-    return role
-      .replace(/Phụ huynh học sinh/gi, 'Parent')
+    // "Mẹ của học sinh X" → "Mother of student X"
+    // "Phụ huynh học sinh X" → "Parent of student X"
+    const translated = role
+      .replace(/Mẹ của học sinh/gi, 'Mother of student')
+      .replace(/Phụ huynh học sinh/gi, 'Parent of student')
+      .replace(/Học sinh/gi, 'student')
       .replace(/Quận 1/gi, 'District 1')
       .replace(/Thủ Đức/gi, 'Thu Duc')
       .replace(/Bình Thạnh/gi, 'Binh Thanh')
       .replace(/TP\.HCM/gi, 'HCMC')
+    // Tên học sinh tiếng Việt cũng cần bỏ dấu cho bản EN
+    return stripDiacritics(translated)
   }
 
   const testimonials = uniqueTestimonials.map((item) => ({
