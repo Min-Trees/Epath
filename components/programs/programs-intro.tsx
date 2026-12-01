@@ -243,7 +243,7 @@ export function ProgramsIntro({ p1, p2, compact, isTop = true }: Props) {
                     return (
                       <div
                         key={idx}
-                        className="flex items-start gap-3 p-3 rounded-xl bg-white/70 hover:bg-white border border-[#E5E4DE] transition-colors"
+                        className="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#E5E4DE] transition-colors"
                       >
                         <div className="w-8 h-8 rounded-lg bg-[#FEF0E9] text-[#F26522] flex items-center justify-center shrink-0 mt-0.5">
                           <Icon className="w-4 h-4" />

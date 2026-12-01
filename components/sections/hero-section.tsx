@@ -238,6 +238,14 @@ export function HeroSection({
   // Tiêu đề nhiều dòng cần dòng chữ sát hơn và margin nhỏ hơn.
   const isLongTitle = titleLineCount >= 3
 
+  // ── Cỡ chữ phụ đề ─────────────────────────────────────────────────────
+  // Slide nhiều dòng dùng chữ nhỏ hơn nên phần mô tả bị "chìm". Ta nâng
+  // cỡ chữ phụ đề cho slide dài một bậc để cân với tiêu đề.
+  const descriptionFontSize = (() => {
+    if (!isLongTitle) return 'clamp(1rem, 1.55vw, 1.25rem)'
+    return 'clamp(1.05rem, 1.45vw, 1.35rem)'
+  })()
+
   // Slideshow active state & timer
   const timerRef = useRef<NodeJS.Timeout | null>(null)
 
@@ -523,12 +531,11 @@ export function HeroSection({
               {displayDescriptionLines.length > 0 && (
                 <div
                   className={`hero-description text-[#1e3570]/90 font-medium max-w-2xl ${
-                    isLongTitle
-                      ? 'text-sm sm:text-base md:text-lg mb-4 sm:mb-5'
-                      : 'text-base sm:text-lg md:text-xl mb-6 sm:mb-8'
+                    isLongTitle ? 'mb-4 sm:mb-5' : 'mb-6 sm:mb-8'
                   }`}
                   style={{
                     animation: 'heroSlideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.70s both',
+                    fontSize: descriptionFontSize,
                   }}
                 >
                   {displayDescriptionLines.length === 1 ? (
@@ -657,7 +664,7 @@ export function HeroSection({
                 key={idx}
                 className="inline-flex items-center mx-1.5 sm:mx-2 flex-shrink-0"
               >
-                <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-md bg-white/85 hover:bg-white text-[#1e3570] font-semibold text-xs sm:text-xs tracking-wide shadow-[0_2px_8px_rgba(30,53,112,0.14)] hover:shadow-[0_3px_12px_rgba(30,53,112,0.22)] transition-all duration-300 cursor-default">
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-md bg-white text-[#1e3570] font-semibold text-xs sm:text-xs tracking-wide shadow-[0_2px_8px_rgba(30,53,112,0.14)] hover:shadow-[0_3px_12px_rgba(30,53,112,0.22)] transition-all duration-300 cursor-default">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8DC63F] shadow-[0_0_6px_rgba(141,198,63,0.8)] shrink-0" />
                   {item}
                 </span>
