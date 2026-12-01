@@ -239,12 +239,9 @@ export function HeroSection({
   const isLongTitle = titleLineCount >= 3
 
   // ── Cỡ chữ phụ đề ─────────────────────────────────────────────────────
-  // Slide nhiều dòng dùng chữ nhỏ hơn nên phần mô tả bị "chìm". Ta nâng
-  // cỡ chữ phụ đề cho slide dài một bậc để cân với tiêu đề.
-  const descriptionFontSize = (() => {
-    if (!isLongTitle) return 'clamp(1rem, 1.55vw, 1.25rem)'
-    return 'clamp(1.05rem, 1.45vw, 1.35rem)'
-  })()
+  // Cả 3 slide đều dùng cỡ 18px cho phần mô tả để đồng nhất và dễ đọc
+  // trên mọi kích thước màn hình.
+  const descriptionFontSize = 'clamp(1.125rem, 1.7vw, 1.4rem)'
 
   // Slideshow active state & timer
   const timerRef = useRef<NodeJS.Timeout | null>(null)
@@ -479,7 +476,7 @@ export function HeroSection({
         <div className="flex-shrink-0" style={{ height: '0px' }} />
 
         {/* ── Layer 3: Main content ─────────────────────────────────── */}
-        <div className="relative z-30 flex-1 flex items-center pt-20 sm:pt-24 pb-16 sm:pb-20">
+        <div className="relative z-30 flex-1 flex items-center pt-16 sm:pt-20 pb-12 sm:pb-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
             <div
               key={`hero-text-content-${currentSlideIndex}`}
@@ -541,7 +538,7 @@ export function HeroSection({
                   {displayDescriptionLines.length === 1 ? (
                     <p className="leading-snug">{displayDescriptionLines[0]}</p>
                   ) : (
-                    <div className="space-y-0.5 sm:space-y-1">
+                    <div className={isLongTitle ? 'space-y-0' : 'space-y-0.5 sm:space-y-1'}>
                       {displayDescriptionLines.map((line, idx) => (
                         <p
                           key={`desc-line-${idx}`}

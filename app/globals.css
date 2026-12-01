@@ -277,9 +277,11 @@
      the block must never push the CTA button out of the viewport or
      spill over the hero image. We cap the block height and allow the
      text to scroll inside it if a very long slogan is configured.
+     The extra 60px headroom absorbs the entrance animation offset
+     (translateY 28px) so it never produces a false overflow.
      ----------------------------------------------------------------- */
   .hero-text-block {
-    max-height: calc(100vh - 220px);
+    max-height: calc(100vh - 130px);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
@@ -291,7 +293,7 @@
 
   @media (min-width: 640px) {
     .hero-text-block {
-      max-height: calc(100vh - 240px);
+      max-height: calc(100vh - 150px);
     }
   }
 
