@@ -376,8 +376,8 @@ export function HeroSection({
       ─────────────────────────────────────────────────────────────── */}
       <section
         ref={sectionRef}
-        className="hero-section relative min-h-screen flex flex-col overflow-hidden is-visible"
-        style={{ backgroundColor: '#e8e8e8' }}
+        className="hero-section relative min-h-screen flex flex-col overflow-x-hidden is-visible"
+        style={{ backgroundColor: '#e8e8e8', touchAction: 'pan-y' }}
         aria-label="Hero"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
