@@ -50,12 +50,12 @@ const SLIDE_SLOGANS = [
   // "@@" là marker tách eyebrow (nhãn) khỏi headline.
   {
     title: {
-      vi: 'WITH MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
-      en: 'WITH MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
+      vi: 'MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
+      en: 'MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
     },
     subtitle: {
       vi: 'Không chỉ học tiếng Anh để giao tiếp.\nHọc tiếng Anh để học tốt, thi tốt và “BỨT PHÁ”.',
-      en: 'Not just English to talk the talk.\nLearn English to excel, score high and “break through”.',
+      en: 'Not just English to talk the talk — with EPath Mastery English: Master school. Master exams. Master your future.',
     },
   },
 ]

@@ -192,6 +192,39 @@ export async function getSignedDownloadUrl(
 }
 
 /**
+ * Generate a PRESIGNED PUT URL so the browser can upload the file body
+ * DIRECTLY to S3.
+ *
+ * Why this exists:
+ *   Serverless platforms (Vercel) cap the request body at ~4.5MB and
+ *   answer with `413 Payload Too Large` BEFORE the request ever reaches
+ *   our route handler. Streaming the video through the function can
+ *   therefore never work for a normal MP4.
+ *
+ *   With a presigned PUT the file bytes travel straight from the
+ *   browser to the object storage, so the size limit only depends on
+ *   the storage provider (GB-scale), not on the serverless runtime.
+ */
+export async function getPresignedUploadUrl(
+  key: string,
+  contentType: string,
+  expiresIn = 3600
+): Promise<string> {
+  const client = getClient()
+  const command = new PutObjectCommand({
+    Bucket: S3_CONFIG.bucket,
+    Key: key,
+    ContentType: contentType,
+    CacheControl: 'public, max-age=31536000, immutable',
+    // Bucket này không bật "Object Ownership: Bucket owner enforced", nên
+    // phải ký ACL rõ ràng — nếu không, object upload qua presigned URL sẽ
+    // mặc định private và trả về 403 khi đọc công khai.
+    ACL: 'public-read',
+  })
+  return getSignedUrl(client, command, { expiresIn })
+}
+
+/**
  * Tiny helper: resolve an `s3://...` placeholder to a real public URL.
  * Kept for forward-compat – callers don't need it for normal uploads.
  */

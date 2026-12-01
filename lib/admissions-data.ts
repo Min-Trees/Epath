@@ -65,7 +65,7 @@ export const DEFAULT_ADMISSIONS_DATA: AdmissionsContentInput = {
         },
         desktopImageUrl: '/images/admissions/admissions-hero.jpg',
         mobileImageUrl: '/images/admissions/admissions-consultation.jpg',
-        targetProgram: 'tieng-anh-but-pha-tieu-hoc',
+        targetProgram: 'tieng-anh-but-pha',
         applicableFor: {
           vi: 'Học sinh cấp độ Tiểu học (từ Mầm non/Lớp Lá đến Lớp 5) có mục tiêu chinh phục chứng chỉ Cambridge English và bứt phá tiếng Anh học thuật.',
           en: 'Primary school students (Preschool to Grade 5) aiming to conquer Cambridge English qualifications and excel in academic English.',

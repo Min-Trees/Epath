@@ -119,8 +119,12 @@ export function VideoPicker({
   }, [open, tab, media.length])
 
   /**
-   * Upload bằng XMLHttpRequest thay vì fetch để có tiến trình (progress).
+   * Upload video bằng XMLHttpRequest thay vì fetch để có tiến trình (progress).
    * Video 1GB cần progress bar, fetch không cung cấp upload progress.
+   *
+   * Luồng: xin presigned PUT URL từ server → PUT thẳng file bytes lên S3.
+   * Nhờ vậy dung lượng không bị giới hạn bởi body limit của serverless
+   * (~4.5MB trên Vercel → 413 Payload Too Large).
    */
   const handleFile = async (file: File) => {
     setError(null)
@@ -136,13 +140,38 @@ export function VideoPicker({
     setProgress(0)
 
     try {
-      const fd = new FormData()
-      fd.append('file', file)
-      fd.append('folder', folder)
+      // ── Bước 1: xin presigned URL ──
+      const presignRes = await fetch('/api/admin/upload/presign', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: file.name || 'video.mp4',
+          folder,
+          contentType: file.type || 'video/mp4',
+          size: file.size,
+        }),
+      })
 
-      const url = await new Promise<string>((resolve, reject) => {
+      if (!presignRes.ok) {
+        let msg = `Lỗi máy chủ (${presignRes.status})`
+        try {
+          const data = await presignRes.json()
+          msg = data.error || msg
+        } catch {
+          /* giữ msg mặc định */
+        }
+        throw new Error(msg)
+      }
+
+      const presign = await presignRes.json()
+
+      // ── Bước 2: PUT thẳng lên S3 ──
+      await new Promise<void>((resolve, reject) => {
         const xhr = new XMLHttpRequest()
-        xhr.open('POST', '/api/admin/upload')
+        xhr.open('PUT', presign.uploadUrl)
+        xhr.setRequestHeader('Content-Type', file.type || 'video/mp4')
+        // Bắt buộc để object được public-read (đã ký trong presigned URL).
+        xhr.setRequestHeader('x-amz-acl', 'public-read')
 
         xhr.upload.onprogress = (e) => {
           if (e.lengthComputable) {
@@ -152,31 +181,43 @@ export function VideoPicker({
 
         xhr.onload = () => {
           if (xhr.status >= 200 && xhr.status < 300) {
-            try {
-              const data = JSON.parse(xhr.responseText)
-              resolve(data.media.url as string)
-            } catch {
-              reject(new Error('Phản hồi không hợp lệ từ máy chủ'))
-            }
+            resolve()
           } else {
-            let msg = `Lỗi máy chủ (${xhr.status})`
-            try {
-              const data = JSON.parse(xhr.responseText)
-              msg = data.error || msg
-            } catch {
-              /* giữ msg mặc định */
-            }
-            reject(new Error(msg))
+            reject(new Error(`Không tải lên được lên kho lưu trữ (${xhr.status})`))
           }
         }
 
         xhr.onerror = () => reject(new Error('Lỗi mạng khi upload video'))
         xhr.onabort = () => reject(new Error('Đã hủy upload'))
 
-        xhr.send(fd)
+        xhr.send(file)
       })
 
-      onChange(url)
+      // ── Bước 3: xác nhận để ghi vào thư viện media ──
+      const confirmRes = await fetch('/api/admin/upload/presign/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          key: presign.key,
+          fileName: file.name || 'video.mp4',
+          folder,
+          contentType: file.type || 'video/mp4',
+          size: file.size,
+        }),
+      })
+
+      if (!confirmRes.ok) {
+        let msg = `Lỗi xác nhận upload (${confirmRes.status})`
+        try {
+          const data = await confirmRes.json()
+          msg = data.error || msg
+        } catch {
+          /* giữ msg mặc định */
+        }
+        throw new Error(msg)
+      }
+
+      onChange(presign.publicUrl)
       setOpen(false)
     } catch (err) {
       setError((err as Error).message || 'Upload thất bại')
