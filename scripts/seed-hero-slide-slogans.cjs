@@ -2,8 +2,8 @@
  * Seed slogan riêng cho từng slide của Hero trang chủ.
  *
  * Slide 1: giữ nguyên tiêu đề/phụ đề chung ("Learn Local. Reach Global.")
- * Slide 2: DUAL DIPLOMAS. ENDLESS POSSIBILITIES. / Song bằng Việt – Mỹ, tấm vé đến muôn nơi.
- * Slide 3: MASTER SCHOOL. MASTER EXAMS. MASTER YOUR FUTURE. / Không chỉ học tiếng Anh để giao tiếp…
+ * Slide 2: DUAL DIPLOMAS - ENDLESS POSSIBILITIES / Song bằng Việt – Mỹ, tấm vé đến muôn nơi.
+ * Slide 3: MASTERY ENGLISH / Không chỉ học tiếng Anh để giao tiếp…
  *
  * Script chỉ set field `slideSlogans` nên KHÔNG đụng vào ảnh slide hay
  * các field khác của heroContent.
@@ -38,8 +38,8 @@ const SLIDE_SLOGANS = [
   // ── Slide 2: Song bằng Việt – Mỹ ──
   {
     title: {
-      vi: 'DUAL DIPLOMAS.\nENDLESS POSSIBILITIES.',
-      en: 'DUAL DIPLOMAS.\nENDLESS POSSIBILITIES.',
+      vi: 'DUAL DIPLOMAS -\nENDLESS POSSIBILITIES',
+      en: 'DUAL DIPLOMAS -\nENDLESS POSSIBILITIES',
     },
     subtitle: {
       vi: 'Song bằng Việt – Mỹ, tấm vé đến muôn nơi.',
@@ -50,12 +50,12 @@ const SLIDE_SLOGANS = [
   // "@@" là marker tách eyebrow (nhãn) khỏi headline.
   {
     title: {
-      vi: 'MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
-      en: 'MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
+      vi: 'MASTERY ENGLISH@@Không chỉ học tiếng Anh để giao tiếp',
+      en: 'MASTERY ENGLISH@@Not just English to talk the talk - with EPath mastery English: Master school.',
     },
     subtitle: {
-      vi: 'Không chỉ học tiếng Anh để giao tiếp.\nHọc tiếng Anh để học tốt, thi tốt và “BỨT PHÁ”.',
-      en: 'Not just English to talk the talk — with EPath Mastery English: Master school. Master exams. Master your future.',
+      vi: 'Học tiếng anh để học tốt, thi tốt và “BỨT PHÁ”.',
+      en: 'Master exams. Master your future.',
     },
   },
 ]
