@@ -188,8 +188,24 @@ export function HeroSection({
     ? pickLocalized(activeSlogan.subtitle, locale)
     : ''
 
+  // ── Tách eyebrow (nhãn nhỏ) khỏi headline ──────────────────────────────
+  // Dòng đầu tiên kết thúc bằng dấu ":" được coi là nhãn nhỏ (eyebrow)
+  // đặt trên headline — ví dụ "EPATH MASTERY ENGLISH:" — giúp slide 3 có
+  // bố cục rõ ràng thay vì 4 dòng chữ to như nhau.
+  const splitEyebrow = (text: string): { eyebrow: string; headline: string } => {
+    const lines = text.split(/[\r\n]+/).map((s) => s.trim()).filter(Boolean)
+    if (lines.length >= 2 && /[:：]$/.test(lines[0])) {
+      return { eyebrow: lines[0], headline: lines.slice(1).join('\n') }
+    }
+    return { eyebrow: '', headline: text }
+  }
+
+  const { eyebrow: activeEyebrow, headline: activeHeadline } = splitEyebrow(
+    activeSloganTitle
+  )
+
   // Tiêu đề hiển thị: ưu tiên slogan riêng của slide, không có thì dùng title chung.
-  const displayTitleText = activeSloganTitle || titleText
+  const displayTitleText = activeHeadline || titleText
   const displayTitleLines = displayTitleText.includes('\n')
     ? displayTitleText.split(/[\r\n]+/).map((s) => s.trim()).filter(Boolean)
     : [displayTitleText]
@@ -205,6 +221,22 @@ export function HeroSection({
 
   const displayDescriptionLines =
     activeSloganSubtitleLines.length > 0 ? activeSloganSubtitleLines : descriptionLines
+
+  // ── Tự co giãn cỡ chữ theo số dòng ────────────────────────────────────
+  // Slide 1 có 1 dòng, slide 2 có 2 dòng, slide 3 có 3 dòng (sau khi tách
+  // eyebrow "EPATH MASTERY ENGLISH:"). Nếu dùng chung một cỡ chữ lớn thì
+  // slide 3 sẽ tràn xuống, che ảnh và vỡ layout. Ta tính cỡ chữ theo số
+  // dòng để mọi slide đều vừa khung.
+  const titleLineCount = Math.max(1, displayTitleLines.length)
+  const titleFontSize = (() => {
+    if (titleLineCount <= 1) return 'clamp(2rem, 4.5vw, 3.5rem)'
+    if (titleLineCount === 2) return 'clamp(1.85rem, 3.8vw, 3rem)'
+    if (titleLineCount === 3) return 'clamp(1.15rem, 3.1vw, 2.4rem)'
+    return 'clamp(1.1rem, 2.5vw, 2rem)'
+  })()
+
+  // Tiêu đề nhiều dòng cần dòng chữ sát hơn và margin nhỏ hơn.
+  const isLongTitle = titleLineCount >= 3
 
   // Slideshow active state & timer
   const timerRef = useRef<NodeJS.Timeout | null>(null)
@@ -443,23 +475,43 @@ export function HeroSection({
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
             <div
               key={`hero-text-content-${currentSlideIndex}`}
-              className="max-w-3xl"
+              className="max-w-3xl hero-text-block"
             >
+              {/* 0. Eyebrow / nhãn nhỏ (ví dụ "EPATH MASTERY ENGLISH:") */}
+              {activeEyebrow && (
+                <p
+                  className="hero-eyebrow text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-[#F26522] mb-2 sm:mb-3"
+                  style={{
+                    animation: 'heroSlideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both',
+                  }}
+                >
+                  {activeEyebrow}
+                </p>
+              )}
+
               {/* 1. Tiêu đề (Title) – trượt lên 28px, bắt đầu sau khi ảnh chuyển xong (0.55s) */}
               <h1
-                className="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] font-black leading-[1.08] tracking-[-0.03em] mb-4 sm:mb-6 text-[#1e3570]"
+                className={`hero-title font-black leading-[1.08] tracking-[-0.03em] text-[#1e3570] ${
+                  isLongTitle
+                    ? 'text-xl sm:text-2xl md:text-3xl mb-3 sm:mb-4'
+                    : 'text-3xl sm:text-4xl md:text-5xl mb-4 sm:mb-6'
+                }`}
                 style={{
                   animation: 'heroSlideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both',
                 }}
               >
                 {displayTitleLines.length === 1 ? (
-                  displayTitleText
+                  <span style={{ fontSize: titleFontSize }}>{displayTitleText}</span>
                 ) : (
                   displayTitleLines.map((line, lineIdx) => (
                     <span
                       key={`tl-${lineIdx}`}
-                      className="block leading-[1.02] sm:leading-[0.98] mt-1 sm:mt-1.5 first:mt-0"
-                      style={{ fontSize: 'clamp(2rem, 4.5vw, 3.5rem)' }}
+                      className={`block ${
+                        isLongTitle
+                          ? 'leading-[1.06] mt-0.5 sm:mt-1 first:mt-0'
+                          : 'leading-[1.02] sm:leading-[0.98] mt-1 sm:mt-1.5 first:mt-0'
+                      }`}
+                      style={{ fontSize: titleFontSize }}
                     >
                       {line}
                     </span>
@@ -470,7 +522,11 @@ export function HeroSection({
               {/* 2. Mô tả (Description) – trượt lên 28px, trễ 0.15s sau tiêu đề (0.70s) */}
               {displayDescriptionLines.length > 0 && (
                 <div
-                  className="hero-description text-base sm:text-lg md:text-xl text-[#1e3570]/90 font-medium mb-6 sm:mb-8 max-w-2xl"
+                  className={`hero-description text-[#1e3570]/90 font-medium max-w-2xl ${
+                    isLongTitle
+                      ? 'text-sm sm:text-base md:text-lg mb-4 sm:mb-5'
+                      : 'text-base sm:text-lg md:text-xl mb-6 sm:mb-8'
+                  }`}
                   style={{
                     animation: 'heroSlideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.70s both',
                   }}

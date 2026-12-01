@@ -271,9 +271,43 @@
     }
   }
 
+  /* -----------------------------------------------------------------
+     Hero text block – safety net against layout overflow.
+     Slides can carry a different number of title lines (1 / 2 / 3), so
+     the block must never push the CTA button out of the viewport or
+     spill over the hero image. We cap the block height and allow the
+     text to scroll inside it if a very long slogan is configured.
+     ----------------------------------------------------------------- */
+  .hero-text-block {
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .hero-text-block::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .hero-text-block {
+      max-height: calc(100vh - 240px);
+    }
+  }
+
+  /* Trên mobile nội dung dài hơn được phép cuộn toàn trang thay vì
+     bị cắt trong khối riêng. */
+  @media (max-width: 639px) {
+    .hero-text-block {
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
+
   .hero-title,
   .hero-description,
   .hero-subtitle,
+  .hero-eyebrow,
   .hero-cta,
   .hero-scroll-indicator {
     opacity: 1;
@@ -473,6 +507,7 @@
     .hero-word,
     .hero-title,
     .hero-subtitle,
+    .hero-eyebrow,
     .hero-cta,
     .hero-scroll-indicator,
     .ischool-rotate-infinite {
