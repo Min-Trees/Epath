@@ -7,7 +7,6 @@ import {
   Sparkles,
   ArrowRight,
   CheckCircle2,
-  Clock,
 } from 'lucide-react'
 import { duration, easeOut, inViewViewport, useSectionActive } from '@/lib/motion-presets'
 import {
@@ -135,15 +134,9 @@ export function FeaturedCoursesSection({ initialData }: FeaturedCoursesSectionPr
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 mb-10 sm:mb-12">
           {rawCourses.map((course: FeaturedCourseItemData, idx: number) => {
             const courseTitle = pickText(course.title, locale)
-            const courseLevel = pickText(course.levelBadge, locale)
             const courseDesc = pickText(course.desc, locale)
             const coursePoints = pickPoints(course.points, locale)
             const courseLink = resolveLink(course.link, locale)
-            const badgesList = Array.isArray(course.badges)
-              ? course.badges
-              : typeof course.badges === 'string'
-                ? (course.badges as string).split(',').map((s) => s.trim()).filter(Boolean)
-                : []
 
             return (
               <motion.div
@@ -154,7 +147,7 @@ export function FeaturedCoursesSection({ initialData }: FeaturedCoursesSectionPr
                 transition={{ duration: duration.normal, ease: easeOut, delay: idx * 0.08 }}
                 className="bg-white rounded-lg overflow-hidden border border-[#DEDDD6] hover:border-[#1E3570]/30 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col group h-full"
               >
-                {/* Card Image Header */}
+                {/* Card Image Header — chỉ hiển thị ảnh, không chèn nhãn/overlay */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -163,32 +156,6 @@ export function FeaturedCoursesSection({ initialData }: FeaturedCoursesSectionPr
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
                   />
-                  {/* Soft bottom overlay to ensure text contrast without muting the image */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
-
-                  {/* Level / Age Tag */}
-                  {courseLevel && (
-                    <div className="absolute top-3 left-3">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-xs font-bold text-[#1E3570] shadow-xs border border-white/60 sm:text-[11px]">
-                        <Clock className="w-3 h-3 text-[#8DC63F]" />
-                        {courseLevel}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Badges on Image */}
-                  {badgesList.length > 0 && (
-                    <div className="absolute bottom-2.5 left-3 right-3 flex flex-wrap gap-1">
-                      {badgesList.map((badge, bIdx) => (
-                        <span
-                          key={bIdx}
-                          className="px-2 py-0.5 rounded bg-black/50 backdrop-blur-md text-xs font-medium text-white border border-white/20 truncate sm:text-[10px]"
-                        >
-                          {badge}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
 
                 {/* Card Body */}
