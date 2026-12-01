@@ -243,7 +243,12 @@ export function HeroSection({
   const totalLineCount = titleLineCount + (activeEyebrow ? 1 : 0)
   const titleFontSize = (() => {
     if (totalLineCount <= 1) return 'clamp(2rem, 4.5vw, 3.5rem)'
-    if (totalLineCount === 2) return 'clamp(1.85rem, 3.8vw, 3rem)'
+    // Có eyebrow (slide 3): tiêu đề bị giới hạn bề ngang nên cần nhỏ hơn
+    // một chút để vẫn vừa 2–3 dòng mà không tràn xuống vùng ảnh.
+    if (totalLineCount === 2)
+      return activeEyebrow
+        ? 'clamp(1.5rem, 3.1vw, 2.45rem)'
+        : 'clamp(1.85rem, 3.8vw, 3rem)'
     if (totalLineCount === 3) return 'clamp(1.5rem, 3.4vw, 2.7rem)'
     return 'clamp(1.25rem, 2.6vw, 2.1rem)'
   })()
@@ -254,7 +259,9 @@ export function HeroSection({
   // ── Cỡ chữ phụ đề ─────────────────────────────────────────────────────
   // Cả 3 slide đều dùng cỡ 18px cho phần mô tả để đồng nhất và dễ đọc
   // trên mọi kích thước màn hình.
-  const descriptionFontSize = 'clamp(1.125rem, 1.7vw, 1.4rem)'
+  const descriptionFontSize = activeEyebrow
+    ? 'clamp(1rem, 1.35vw, 1.15rem)'
+    : 'clamp(1.125rem, 1.7vw, 1.4rem)'
 
   // Slideshow active state & timer
   const timerRef = useRef<NodeJS.Timeout | null>(null)
@@ -493,12 +500,18 @@ export function HeroSection({
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
             <div
               key={`hero-text-content-${currentSlideIndex}`}
-              className="max-w-3xl hero-text-block"
+              className={`hero-text-block ${
+                // Slide có eyebrow (slide 3) giới hạn bề ngang ~44% màn hình
+                // (tối đa 560px) để chữ không tràn sang vùng ảnh.
+                activeEyebrow
+                  ? 'max-w-[min(44vw,560px)] lg:max-w-[min(44vw,560px)]'
+                  : 'max-w-3xl'
+              }`}
             >
               {/* 0. Eyebrow / nhãn (ví dụ "WITH MASTERY ENGLISH") – màu xanh, cỡ chữ bằng tiêu đề */}
               {activeEyebrow && (
                 <p
-                  className="hero-eyebrow font-black uppercase tracking-[-0.02em] text-[#1e3570] mb-1 sm:mb-1.5"
+                  className="hero-eyebrow font-black uppercase tracking-[-0.02em] text-[#1e3570] mb-1 sm:mb-1.5 text-balance"
                   style={{
                     animation: 'heroSlideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both',
                     fontSize: titleFontSize,
@@ -510,7 +523,7 @@ export function HeroSection({
 
               {/* 1. Tiêu đề (Title) – trượt lên 28px, bắt đầu sau khi ảnh chuyển xong (0.55s) */}
               <h1
-                className={`hero-title font-black leading-[1.08] tracking-[-0.03em] text-[#1e3570] ${
+                className={`hero-title font-black leading-[1.08] tracking-[-0.03em] text-[#1e3570] text-balance ${
                   isLongTitle
                     ? 'text-xl sm:text-2xl md:text-3xl mb-3 sm:mb-4'
                     : 'text-3xl sm:text-4xl md:text-5xl mb-4 sm:mb-6'
@@ -541,7 +554,7 @@ export function HeroSection({
               {/* 2. Mô tả (Description) – trượt lên 28px, trễ 0.15s sau tiêu đề (0.70s) */}
               {displayDescriptionLines.length > 0 && (
                 <div
-                  className={`hero-description text-[#1e3570]/90 font-medium max-w-2xl ${
+                  className={`hero-description text-[#1e3570]/90 font-medium max-w-2xl text-balance ${
                     isLongTitle ? 'mb-4 sm:mb-5' : 'mb-6 sm:mb-8'
                   }`}
                   style={{
