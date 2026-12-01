@@ -201,12 +201,12 @@ export default function PartnersPage() {
               // Prefer partner.imageUrl set by admin, fallback to preset images
               const partnerImg = partner.imageUrl || partnerImages[pKey] || '/images/partners/partner-edmentum.jpg'
 
-              // Ảnh dọc (ví dụ FabLab 460x600) cần container dọc để không bị crop
-              const partnerImgAspect = /(\d{2,4})x(\d{2,4})/.exec(partnerImg)
-                ? Number(RegExp.$1) < Number(RegExp.$2)
-                  ? 'portrait'
-                  : 'landscape'
-                : 'landscape'
+              // Ảnh dọc (ví dụ FabLab 460x700) cần container dọc để không bị crop.
+              // Đọc kích thước thật từ hậu tố "_<w>x<h>" trong tên file S3.
+              const imgSize = /_(\d{2,4})x(\d{2,4})\.[a-z0-9]+$/i.exec(partnerImg)
+              const partnerImgAspectClass = imgSize
+                ? `aspect-[${imgSize[1]}/${imgSize[2]}]`
+                : 'aspect-[1389/1132]'
 
               // Partners with a videoUrl or Edmentum render official video embed
               const partnerVideo = partner.videoUrl || (pKey === 'edmentum' ? 'https://www.youtube.com/watch?v=AsTC7l8taus' : '')
@@ -294,11 +294,7 @@ export default function PartnersPage() {
                       </div>
                     ) : (
                       <div
-                        className={`relative w-full rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 group bg-slate-900 shrink-0 ${
-                          partnerImgAspect === 'portrait'
-                            ? 'aspect-[460/600]'
-                            : 'aspect-[1389/1132]'
-                        }`}
+                        className={`relative w-full rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 group bg-slate-900 shrink-0 ${partnerImgAspectClass}`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img

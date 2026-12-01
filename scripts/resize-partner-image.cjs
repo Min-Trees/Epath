@@ -54,6 +54,8 @@ const partnerId = args[0]
 const width = parseInt(args[1] || '460', 10)
 const height = parseInt(args[2] || '600', 10)
 const fields = (args[3] || 'imageUrl,logoUrl').split(',').map((s) => s.trim())
+/** URL ảnh gốc để resize (nếu bỏ trống sẽ lấy URL hiện tại trong Firestore). */
+const sourceUrl = args[4] || ''
 
 if (!partnerId) {
   console.error('Usage: node scripts/resize-partner-image.cjs <partnerId> [w] [h] [fields]')
@@ -62,6 +64,14 @@ if (!partnerId) {
 
 /** Tải ảnh từ URL (S3 public) hoặc từ file local trong public/. */
 async function loadSource(doc) {
+  // 0) URL gốc do người dùng truyền vào
+  if (sourceUrl) {
+    const res = await fetch(sourceUrl)
+    if (!res.ok) throw new Error(`Không tải được ảnh nguồn: ${sourceUrl} (${res.status})`)
+    console.log(`   nguồn: ${sourceUrl}`)
+    return { buffer: Buffer.from(await res.arrayBuffer()), ext: 'png' }
+  }
+
   // 1) URL S3 hiện tại
   const current = doc.imageUrl || doc.logoUrl || ''
   if (current.startsWith('http')) {
