@@ -188,11 +188,21 @@ export function HeroSection({
     ? pickLocalized(activeSlogan.subtitle, locale)
     : ''
 
-  // ── Tách eyebrow (nhãn nhỏ) khỏi headline ──────────────────────────────
-  // Dòng đầu tiên kết thúc bằng dấu ":" được coi là nhãn nhỏ (eyebrow)
-  // đặt trên headline — ví dụ "EPATH MASTERY ENGLISH:" — giúp slide 3 có
-  // bố cục rõ ràng thay vì 4 dòng chữ to như nhau.
+  // ── Tách eyebrow (nhãn) khỏi headline ─────────────────────────────────
+  // Có 2 cách nhận diện, theo thứ tự ưu tiên:
+  //  1. Marker "@@"  — dùng khi admin muốn tách nhãn tuỳ ý:
+  //     "WITH MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS."
+  //  2. Dòng đầu kết thúc bằng ":" — quy ước cũ:
+  //     "EPATH MASTERY ENGLISH:\nMASTER SCHOOL.\n..."
+  // Phần còn lại là headline hiển thị bằng cỡ chữ lớn.
   const splitEyebrow = (text: string): { eyebrow: string; headline: string } => {
+    if (text.includes('@@')) {
+      const [eyebrow, ...rest] = text.split('@@')
+      return {
+        eyebrow: eyebrow.trim(),
+        headline: rest.join('@@').trim(),
+      }
+    }
     const lines = text.split(/[\r\n]+/).map((s) => s.trim()).filter(Boolean)
     if (lines.length >= 2 && /[:：]$/.test(lines[0])) {
       return { eyebrow: lines[0], headline: lines.slice(1).join('\n') }
@@ -223,20 +233,23 @@ export function HeroSection({
     activeSloganSubtitleLines.length > 0 ? activeSloganSubtitleLines : descriptionLines
 
   // ── Tự co giãn cỡ chữ theo số dòng ────────────────────────────────────
-  // Slide 1 có 1 dòng, slide 2 có 2 dòng, slide 3 có 3 dòng (sau khi tách
-  // eyebrow "EPATH MASTERY ENGLISH:"). Nếu dùng chung một cỡ chữ lớn thì
-  // slide 3 sẽ tràn xuống, che ảnh và vỡ layout. Ta tính cỡ chữ theo số
-  // dòng để mọi slide đều vừa khung.
+  // Slide 1 có 1 dòng, slide 2 có 2 dòng, slide 3 có eyebrow + 3 dòng
+  // headline. Nếu dùng chung một cỡ chữ lớn thì slide 3 sẽ tràn xuống,
+  // che ảnh và vỡ layout. Ta tính cỡ chữ theo TỔNG số dòng hiển thị
+  // (eyebrow + headline) để mọi slide đều vừa khung.
+  // Khi có eyebrow, eyebrow dùng CHUNG cỡ chữ với headline → như yêu cầu
+  // "font chữ to bằng tiêu đề bên dưới".
   const titleLineCount = Math.max(1, displayTitleLines.length)
+  const totalLineCount = titleLineCount + (activeEyebrow ? 1 : 0)
   const titleFontSize = (() => {
-    if (titleLineCount <= 1) return 'clamp(2rem, 4.5vw, 3.5rem)'
-    if (titleLineCount === 2) return 'clamp(1.85rem, 3.8vw, 3rem)'
-    if (titleLineCount === 3) return 'clamp(1.15rem, 3.1vw, 2.4rem)'
-    return 'clamp(1.1rem, 2.5vw, 2rem)'
+    if (totalLineCount <= 1) return 'clamp(2rem, 4.5vw, 3.5rem)'
+    if (totalLineCount === 2) return 'clamp(1.85rem, 3.8vw, 3rem)'
+    if (totalLineCount === 3) return 'clamp(1.5rem, 3.4vw, 2.7rem)'
+    return 'clamp(1.25rem, 2.6vw, 2.1rem)'
   })()
 
   // Tiêu đề nhiều dòng cần dòng chữ sát hơn và margin nhỏ hơn.
-  const isLongTitle = titleLineCount >= 3
+  const isLongTitle = totalLineCount >= 3
 
   // ── Cỡ chữ phụ đề ─────────────────────────────────────────────────────
   // Cả 3 slide đều dùng cỡ 18px cho phần mô tả để đồng nhất và dễ đọc
@@ -482,12 +495,13 @@ export function HeroSection({
               key={`hero-text-content-${currentSlideIndex}`}
               className="max-w-3xl hero-text-block"
             >
-              {/* 0. Eyebrow / nhãn nhỏ (ví dụ "EPATH MASTERY ENGLISH:") */}
+              {/* 0. Eyebrow / nhãn (ví dụ "WITH MASTERY ENGLISH") – màu xanh, cỡ chữ bằng tiêu đề */}
               {activeEyebrow && (
                 <p
-                  className="hero-eyebrow text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-[#F26522] mb-2 sm:mb-3"
+                  className="hero-eyebrow font-black uppercase tracking-[-0.02em] text-[#1e3570] mb-1 sm:mb-1.5"
                   style={{
                     animation: 'heroSlideUpFade 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both',
+                    fontSize: titleFontSize,
                   }}
                 >
                   {activeEyebrow}

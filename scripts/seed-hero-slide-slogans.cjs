@@ -47,10 +47,11 @@ const SLIDE_SLOGANS = [
     },
   },
   // ── Slide 3: Tiếng Anh Bứt Phá ──
+  // "@@" là marker tách eyebrow (nhãn) khỏi headline.
   {
     title: {
-      vi: 'EPATH MASTERY ENGLISH:\nMASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
-      en: 'EPATH MASTERY ENGLISH:\nMASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
+      vi: 'WITH MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
+      en: 'WITH MASTERY ENGLISH@@MASTER SCHOOL.\nMASTER EXAMS.\nMASTER YOUR FUTURE.',
     },
     subtitle: {
       vi: 'Không chỉ học tiếng Anh để giao tiếp.\nHọc tiếng Anh để học tốt, thi tốt và “BỨT PHÁ”.',
