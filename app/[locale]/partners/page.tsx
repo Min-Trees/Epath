@@ -48,6 +48,98 @@ function initials(name: string) {
     .join('')
 }
 
+/**
+ * Thẻ ảnh đối tác. Container luôn giữ đúng tỉ lệ gốc của ảnh:
+ *  - Ưu tiên kích thước đo được runtime từ file S3 (naturalWidth/Height).
+ *  - Nếu đo chưa xong, dùng kích thước suy ra từ đuôi "_<w>x<h>" trong
+ *    tên file (fallback cuối cùng là ảnh mặc định 1389×1132).
+ *
+ * `aspectRatio` được set bằng inline style vì Tailwind JIT không tạo
+ * được class `aspect-[<w>/<h>]` với giá trị động.
+ */
+function PartnerImageCard({
+  src,
+  alt,
+  logoUrl,
+  badgeLabel,
+  category,
+  accentColor,
+  initialsText,
+}: {
+  src: string
+  alt: string
+  logoUrl?: string
+  badgeLabel: string
+  category: string
+  accentColor: string
+  initialsText: string
+}) {
+  // Kích thước suy ra từ tên file: "…-460x700.png" hoặc "…_460x700.png".
+  const nameSize = /[-_](\d{2,4})x(\d{2,4})\.[a-z0-9]+$/i.exec(src)
+  const [runtimeSize, setRuntimeSize] = useState<{ width: number; height: number } | null>(null)
+
+  const width = runtimeSize?.width ?? (nameSize ? parseInt(nameSize[1], 10) : 1389)
+  const height = runtimeSize?.height ?? (nameSize ? parseInt(nameSize[2], 10) : 1132)
+
+  return (
+    <div
+      className="relative w-full rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 group bg-slate-900 shrink-0"
+      style={{ aspectRatio: `${width} / ${height}` }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        onLoad={(e) => {
+          const img = e.currentTarget
+          if (img.naturalWidth && img.naturalHeight) {
+            setRuntimeSize({ width: img.naturalWidth, height: img.naturalHeight })
+          }
+        }}
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
+        loading="lazy"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+
+      {/* Top Category Badge */}
+      <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
+        <span
+          className="px-3 py-1 rounded-full text-xs font-bold text-white shadow-md tracking-wide sm:text-[11px]"
+          style={{ backgroundColor: accentColor }}
+        >
+          {badgeLabel}
+        </span>
+      </div>
+
+      {/* Bottom Info on Image */}
+      <div className="absolute bottom-3.5 left-3.5 right-3.5 z-20 text-white">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-white/95 backdrop-blur-md p-1.5 flex items-center justify-center shrink-0 shadow-md">
+            {logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logoUrl} alt={alt} className="w-full h-full object-contain" />
+            ) : (
+              <span className="font-black text-sm" style={{ color: accentColor }}>
+                {initialsText}
+              </span>
+            )}
+          </div>
+          <div className="min-w-0 flex-1">
+            <span className="text-xs sm:text-sm font-bold text-white drop-shadow-sm block truncate">
+              {badgeLabel}
+            </span>
+            <span className="text-xs sm:text-[11px] text-white/80 block uppercase tracking-wider">
+              {category.toUpperCase()} • EPATH ACCREDITED
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function getPartnerKey(partner: Partner): 'edmentum' | 'cambridge' | 'fablab' | 'network' {
   const raw = `${partner.id || ''} ${partner.name || ''}`.toLowerCase()
   if (raw.includes('edmentum') || raw.includes('edoptions')) return 'edmentum'
@@ -201,13 +293,6 @@ export default function PartnersPage() {
               // Prefer partner.imageUrl set by admin, fallback to preset images
               const partnerImg = partner.imageUrl || partnerImages[pKey] || '/images/partners/partner-edmentum.jpg'
 
-              // Ảnh dọc (ví dụ FabLab 460x700) cần container dọc để không bị crop.
-              // Đọc kích thước thật từ hậu tố "_<w>x<h>" trong tên file S3.
-              const imgSize = /_(\d{2,4})x(\d{2,4})\.[a-z0-9]+$/i.exec(partnerImg)
-              const partnerImgAspectClass = imgSize
-                ? `aspect-[${imgSize[1]}/${imgSize[2]}]`
-                : 'aspect-[1389/1132]'
-
               // Partners with a videoUrl or Edmentum render official video embed
               const partnerVideo = partner.videoUrl || (pKey === 'edmentum' ? 'https://www.youtube.com/watch?v=AsTC7l8taus' : '')
               const embedUrl = getYouTubeEmbedUrl(partnerVideo) || getVimeoEmbedUrl(partnerVideo)
@@ -242,14 +327,14 @@ export default function PartnersPage() {
                   <div className={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-2' : ''} flex flex-col gap-2.5`}>
                     {hasVideo ? (
                       <div className="flex flex-col">
-                        <div className="relative w-full aspect-[16/10] sm:aspect-[1389/1132] rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 bg-slate-950 shrink-0">
+                        <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 bg-slate-950 shrink-0">
                           {directVideoUrl ? (
                             <video
                               src={directVideoUrl}
                               controls
                               preload="metadata"
                               playsInline
-                              className="w-full h-full absolute inset-0 z-10"
+                              className="w-full h-full absolute inset-0 z-10 object-cover"
                             >
                               Trình duyệt của bạn không hỗ trợ phát video.
                             </video>
@@ -293,54 +378,15 @@ export default function PartnersPage() {
                         </div>
                       </div>
                     ) : (
-                      <div
-                        className={`relative w-full rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm hover:shadow-lg transition-all duration-500 group bg-slate-900 shrink-0 ${partnerImgAspectClass}`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={partnerImg}
-                          alt={partnerName}
-                          width={1389}
-                          height={1132}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
-                          loading="lazy"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
-
-                        {/* Top Category Badge */}
-                        <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
-                          <span
-                            className="px-3 py-1 rounded-full text-xs font-bold text-white shadow-md tracking-wide sm:text-[11px]"
-                            style={{ backgroundColor: badgeBg }}
-                          >
-                            {badgeLabel}
-                          </span>
-                        </div>
-
-                        {/* Bottom Info on Image */}
-                        <div className="absolute bottom-3.5 left-3.5 right-3.5 z-20 text-white">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-white/95 backdrop-blur-md p-1.5 flex items-center justify-center shrink-0 shadow-md">
-                              {partner.logoUrl ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img src={partner.logoUrl} alt={partnerName} className="w-full h-full object-contain" />
-                              ) : (
-                                <span className="font-black text-sm" style={{ color: accent.color }}>
-                                  {initials(partnerName)}
-                                </span>
-                              )}
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <span className="text-xs sm:text-sm font-bold text-white drop-shadow-sm block truncate">
-                                {badgeLabel}
-                              </span>
-                              <span className="text-xs sm:text-[11px] text-white/80 block uppercase tracking-wider">
-                                {partner.category.toUpperCase()} • EPATH ACCREDITED
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      <PartnerImageCard
+                        src={partnerImg}
+                        alt={partnerName}
+                        logoUrl={partner.logoUrl}
+                        badgeLabel={badgeLabel}
+                        category={partner.category}
+                        accentColor={badgeBg}
+                        initialsText={initials(partnerName)}
+                      />
                     )}
                   </div>
 
