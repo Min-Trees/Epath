@@ -2,7 +2,7 @@
  * Resize ảnh đối tác về đúng kích thước yêu cầu và upload lên S3,
  * sau đó cập nhật URL trong Firestore.
  *
- * Ví dụ: node scripts/resize-partner-image.cjs fablab-eiu 460 600
+ * Ví dụ: node scripts/resize-partner-image.cjs fablab-eiu 460 487
  *
  * Nguồn ảnh: đọc từ S3 (URL hiện tại trong Firestore) nếu có, ngược lại
  * dùng file local trong public/images/partners.
@@ -14,6 +14,7 @@ const sharp = require('sharp')
 const {
   S3Client,
   PutObjectCommand,
+  GetObjectCommand,
 } = require('@aws-sdk/client-s3')
 
 require('dotenv').config({ path: path.join(__dirname, '../.env.local') })
@@ -52,13 +53,13 @@ const s3 = new S3Client({
 const args = process.argv.slice(2)
 const partnerId = args[0]
 const width = parseInt(args[1] || '460', 10)
-const height = parseInt(args[2] || '600', 10)
+const height = parseInt(args[2] || '487', 10)
 const fields = (args[3] || 'imageUrl,logoUrl').split(',').map((s) => s.trim())
 /** URL ảnh gốc để resize (nếu bỏ trống sẽ lấy URL hiện tại trong Firestore). */
 const sourceUrl = args[4] || ''
 
 if (!partnerId) {
-  console.error('Usage: node scripts/resize-partner-image.cjs <partnerId> [w] [h] [fields]')
+  console.error('Usage: node scripts/resize-partner-image.cjs <partnerId> [w] [h] [fields] [sourceUrl]')
   process.exit(1)
 }
 
@@ -99,7 +100,6 @@ async function loadSource(doc) {
 /** Tải ảnh gốc từ S3 để resize chất lượng cao nhất nếu có. */
 async function fetchOriginalFromS3(key) {
   try {
-    const { GetObjectCommand } = require('@aws-sdk/client-s3')
     const res = await s3.send(new GetObjectCommand({ Bucket: S3.bucket, Key: key }))
     const chunks = []
     for await (const chunk of res.Body) chunks.push(chunk)
