@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
 import { motion } from 'framer-motion'
-import { Calendar, MapPin, ArrowRight, Sparkles, Users, Tag } from 'lucide-react'
+import { Calendar, MapPin, ArrowRight, Sparkles, Users, Tag, FileText } from 'lucide-react'
 import { useRegistrationModal } from '@/components/registration-modal-context'
 import { duration, easeOut, inViewViewport } from '@/lib/motion-presets'
 import { accentCycle } from '@/lib/design-tokens'
@@ -309,6 +309,11 @@ export default function EventsPage() {
                 const location = pick((event as Record<string, unknown>).location)
                 const registerUrl = pick((event as Record<string, unknown>).registerUrl)
                 const status = pick((event as Record<string, unknown>).status)
+                const attachments = Array.isArray(
+                  (event as Record<string, unknown>).attachments
+                )
+                  ? ((event as Record<string, unknown>).attachments as string[])
+                  : []
                 return (
                   <motion.div
                     key={event.id}
@@ -411,6 +416,26 @@ export default function EventsPage() {
                                 className="w-full h-20 object-cover rounded-lg border border-[#DEDDD6]"
                                 loading="lazy"
                               />
+                            ))}
+                          </div>
+                        )}
+
+                        {attachments.length > 0 && (
+                          <div className="flex flex-col gap-1.5 mb-4">
+                            {attachments.map((a, ai) => (
+                              <a
+                                key={`${a}-${ai}`}
+                                href={a}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-xs font-medium text-[#2E4A9E] hover:underline"
+                              >
+                                <FileText className="w-3.5 h-3.5 shrink-0" />
+                                <span className="truncate">
+                                  {isVi ? 'Tài liệu đính kèm' : 'Attachment'}
+                                  {attachments.length > 1 ? ` ${ai + 1}` : ''}
+                                </span>
+                              </a>
                             ))}
                           </div>
                         )}

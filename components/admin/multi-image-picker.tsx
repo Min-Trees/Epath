@@ -109,7 +109,9 @@ export function MultiImagePicker({
     const uploaded: string[] = []
     try {
       for (const file of Array.from(files)) {
-        const optimized = await compressImageForUpload(file)
+        // Chỉ nén ảnh; tài liệu (PDF/docx) giữ nguyên.
+        const isImage = file.type.startsWith('image/')
+        const optimized = isImage ? await compressImageForUpload(file) : file
         const fd = new FormData()
         fd.append('file', optimized)
         fd.append('folder', folder)
@@ -282,13 +284,13 @@ export function MultiImagePicker({
               >
                 <p className="text-sm mb-1 font-medium">Kéo thả nhiều ảnh hoặc chọn tệp</p>
                 <p className="text-xs mb-3 text-gray-500">
-                  JPG, PNG, WebP, GIF, AVIF, SVG — có thể chọn nhiều file cùng lúc
+                  JPG, PNG, WebP, GIF, AVIF, SVG, PDF, DOCX, XLSX, PPTX — chọn nhiều file cùng lúc
                 </p>
                 <input
                   ref={fileInputRef}
                   type="file"
                   multiple
-                  accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml"
+                  accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/csv"
                   className="hidden"
                   onChange={(e) => {
                     void uploadFiles(e.target.files)

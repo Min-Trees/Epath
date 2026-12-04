@@ -30,6 +30,18 @@ const ALLOWED = new Set([
   'image/avif',
   'image/svg+xml',
 ])
+/** Tài liệu đính kèm (lịch trình, đề cương…) — cho phép tải lên S3. */
+const ALLOWED_DOCS = new Set([
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.ms-powerpoint',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'text/plain',
+  'text/csv',
+])
 const ALLOWED_VIDEO = new Set([
   'video/mp4',
   'video/webm',
@@ -108,10 +120,18 @@ export async function POST(req: Request) {
 
   // Video được phép dung lượng lớn hơn nhiều so với ảnh.
   const isVideo = isVideoMime(file.type)
+  const isDoc = ALLOWED_DOCS.has(file.type)
   if (isVideo) {
     if (file.size > MAX_VIDEO_FILE_SIZE) {
       return NextResponse.json(
         { error: `Dung lượng video (${(file.size / (1024 * 1024 * 1024)).toFixed(2)}GB) vượt quá giới hạn 1GB.` },
+        { status: 413 }
+      )
+    }
+  } else if (isDoc) {
+    if (file.size > MAX_SERVER_FILE_SIZE) {
+      return NextResponse.json(
+        { error: `Dung lượng tệp (${(file.size / (1024 * 1024)).toFixed(1)}MB) vượt quá giới hạn 10MB.` },
         { status: 413 }
       )
     }
