@@ -92,13 +92,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico?v=2', sizes: 'any' },
-      { url: '/favicon-16x16.png?v=2', type: 'image/png', sizes: '16x16' },
-      { url: '/favicon-32x32.png?v=2', type: 'image/png', sizes: '32x32' },
-      { url: '/icon.png?v=2', type: 'image/png', sizes: '296x296' },
+      { url: '/favicon.ico?v=3', sizes: 'any' },
+      { url: '/favicon-16x16.png?v=3', type: 'image/png', sizes: '16x16' },
+      { url: '/favicon-32x32.png?v=3', type: 'image/png', sizes: '32x32' },
+      { url: '/icon.png?v=3', type: 'image/png', sizes: '296x296' },
     ],
-    shortcut: '/favicon.ico?v=2',
-    apple: [{ url: '/apple-touch-icon.png?v=2', type: 'image/png', sizes: '180x180' }],
+    shortcut: '/favicon.ico?v=3',
+    apple: [{ url: '/apple-touch-icon.png?v=3', type: 'image/png', sizes: '180x180' }],
   },
 }
 
