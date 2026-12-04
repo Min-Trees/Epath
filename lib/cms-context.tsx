@@ -12,6 +12,7 @@ import type {
   AdmissionStep,
   Achievement,
   TeamMember,
+  BlogPost,
   Statistic,
   Testimonial,
   AboutContent,
@@ -22,6 +23,7 @@ import type {
   ProgramsContent,
   PartnersContent,
   EventsContent,
+  BlogContent,
 } from '@/lib/cms-types'
 
 export interface PublicCmsBundle {
@@ -36,6 +38,7 @@ export interface PublicCmsBundle {
   admissionSteps: AdmissionStep[]
   achievements: Achievement[]
   teamMembers: TeamMember[]
+  blogPosts: BlogPost[]
   statistics: Statistic[]
   testimonials: Testimonial[]
   // Hero content indexed by pageId (e.g. 'home', 'about', 'programs', ...).
@@ -51,6 +54,7 @@ export interface PublicCmsBundle {
   programsContent?: ProgramsContent | null
   partnersContent?: PartnersContent | null
   eventsContent?: EventsContent | null
+  blogContent?: BlogContent | null
 }
 
 const EMPTY: PublicCmsBundle = {
@@ -64,6 +68,7 @@ const EMPTY: PublicCmsBundle = {
   admissionSteps: [],
   achievements: [],
   teamMembers: [],
+  blogPosts: [],
   statistics: [],
   testimonials: [],
   heroContent: {},
@@ -76,6 +81,7 @@ const EMPTY: PublicCmsBundle = {
   programsContent: null,
   partnersContent: null,
   eventsContent: null,
+  blogContent: null,
 }
 
 interface CmsContextValue {

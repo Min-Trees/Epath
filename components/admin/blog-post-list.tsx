@@ -16,6 +16,8 @@ import {
 } from '@/components/ui/dialog'
 import { semanticColors } from '@/lib/design-tokens'
 import { RichTextEditor, RichTextEditorMultilang } from './rich-text-editor'
+import { ImagePicker } from './image-picker'
+import { MultiImagePicker } from './multi-image-picker'
 import type { BlogPost, BlogPostInput } from '@/lib/cms-types'
 import { LocalizedStringSchema } from '@/lib/cms-types'
 
@@ -275,6 +277,14 @@ function BlogPostDialog({
   const [content, setContent] = useState(initial?.content ?? emptyLocalized())
   const [coverImage, setCoverImage] = useState(initial?.coverImage ?? '')
   const [coverImageAlt, setCoverImageAlt] = useState(initial?.coverImageAlt ?? '')
+  const [gallery, setGallery] = useState<string[]>(initial?.gallery ?? [])
+  const [attachments, setAttachments] = useState<string[]>(initial?.attachments ?? [])
+  const [authorRole, setAuthorRole] = useState(initial?.authorRole ?? '')
+  const [authorAvatar, setAuthorAvatar] = useState(initial?.authorAvatar ?? '')
+  const [seoTitle, setSeoTitle] = useState(initial?.seoTitle ?? emptyLocalized())
+  const [seoDescription, setSeoDescription] = useState(
+    initial?.seoDescription ?? emptyLocalized()
+  )
   const [author, setAuthor] = useState(initial?.author ?? '')
   const [publishedAt, setPublishedAt] = useState(
     initial?.publishedAt || new Date().toISOString().slice(0, 10)
@@ -311,7 +321,13 @@ function BlogPostDialog({
         content,
         coverImage,
         coverImageAlt,
+        gallery,
+        attachments,
         author,
+        authorRole,
+        authorAvatar,
+        seoTitle,
+        seoDescription,
         tags: stringToTags(tagsText),
         readingTimeMinutes: readingTime,
         isFeatured,
@@ -390,13 +406,62 @@ function BlogPostDialog({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <Label>Ảnh bìa (URL)</Label>
-              <Input value={coverImage} onChange={(e) => setCoverImage(e.target.value)} placeholder="https://..." />
+              <ImagePicker
+                value={coverImage}
+                onChange={setCoverImage}
+                label="Ảnh bìa"
+                helperText="Ảnh hiển thị lớn ở đầu bài viết & trang danh sách"
+                folder="blog"
+                altText={coverImageAlt}
+                onAltTextChange={setCoverImageAlt}
+              />
             </div>
-            <div>
-              <Label>Alt ảnh</Label>
-              <Input value={coverImageAlt} onChange={(e) => setCoverImageAlt(e.target.value)} />
+            <div className="space-y-3">
+              <div>
+                <Label>Alt ảnh bìa (SEO)</Label>
+                <Input
+                  value={coverImageAlt}
+                  onChange={(e) => setCoverImageAlt(e.target.value)}
+                  placeholder="Mô tả ngắn ảnh bìa"
+                />
+              </div>
+              <div>
+                <Label>Vai trò tác giả</Label>
+                <Input
+                  value={authorRole}
+                  onChange={(e) => setAuthorRole(e.target.value)}
+                  placeholder="Chuyên gia học thuật / Academic Specialist"
+                />
+              </div>
+              <div>
+                <ImagePicker
+                  value={authorAvatar}
+                  onChange={setAuthorAvatar}
+                  label="Ảnh đại diện tác giả"
+                  folder="blog"
+                />
+              </div>
             </div>
+          </div>
+
+          <div>
+            <MultiImagePicker
+              value={gallery}
+              onChange={setGallery}
+              label="Thư viện ảnh trong bài viết"
+              helperText="Upload nhiều ảnh cùng lúc hoặc chọn nhiều ảnh từ Thư viện media. Ảnh đầu tiên là ảnh đại diện."
+              folder="blog"
+            />
+          </div>
+
+          <div>
+            <MultiImagePicker
+              value={attachments}
+              onChange={setAttachments}
+              label="Tài liệu đính kèm"
+              helperText="PDF, DOCX, XLSX… (lịch trình, đề cương, biểu mẫu đăng ký)"
+              folder="blog"
+            />
           </div>
 
           <div>
@@ -421,6 +486,46 @@ function BlogPostDialog({
             <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} />
             <span className="text-sm">Đánh dấu nổi bật</span>
           </label>
+
+          <details className="border border-[#E2E8F0] rounded-lg p-3">
+            <summary className="cursor-pointer text-sm font-semibold text-[#0F172A]">
+              SEO (tiêu đề & mô tả)
+            </summary>
+            <div className="space-y-3 mt-3">
+              <div>
+                <Label>SEO Title</Label>
+                <div className="grid grid-cols-2 gap-2 mt-1">
+                  <Input
+                    placeholder="Tiếng Việt"
+                    value={seoTitle.vi ?? ''}
+                    onChange={(e) => setSeoTitle((p) => ({ ...p, vi: e.target.value }))}
+                  />
+                  <Input
+                    placeholder="English"
+                    value={seoTitle.en ?? ''}
+                    onChange={(e) => setSeoTitle((p) => ({ ...p, en: e.target.value }))}
+                  />
+                </div>
+              </div>
+              <div>
+                <Label>SEO Description</Label>
+                <div className="grid grid-cols-2 gap-2 mt-1">
+                  <Textarea
+                    placeholder="Tiếng Việt"
+                    rows={2}
+                    value={seoDescription.vi ?? ''}
+                    onChange={(e) => setSeoDescription((p) => ({ ...p, vi: e.target.value }))}
+                  />
+                  <Textarea
+                    placeholder="English"
+                    rows={2}
+                    value={seoDescription.en ?? ''}
+                    onChange={(e) => setSeoDescription((p) => ({ ...p, en: e.target.value }))}
+                  />
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
 
         <DialogFooter>

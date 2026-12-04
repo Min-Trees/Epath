@@ -322,9 +322,10 @@ export function Header() {
       href: `/${locale}/events`,
       children: [
         { label: t('featuredEvents'), href: `/${locale}/events#featured` },
-        { label: t('news'), href: `/${locale}/events#news` },
+        { label: t('news'), href: `/${locale}/blog` },
       ],
     },
+    { label: t('blog'), href: `/${locale}/blog` },
   ]
 
   return (

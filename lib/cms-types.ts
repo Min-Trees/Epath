@@ -397,6 +397,7 @@ export const CollectionNames = {
   programsContent: 'programs-content',
   partnersContent: 'partners-content',
   eventsContent: 'events-content',
+  blogContent: 'blog-content',
 } as const
 
 export type CollectionName = (typeof CollectionNames)[keyof typeof CollectionNames]
@@ -465,9 +466,15 @@ export const BlogPostSchema = z.object({
   content: LocalizedStringSchema,
   coverImage: z.string().default(''),
   coverImageAlt: z.string().default(''),
+  /** Thư viện ảnh trong bài viết (nhiều ảnh). */
+  gallery: z.array(z.string()).default([]),
+  /** Tài liệu đính kèm (PDF, lịch trình…). */
+  attachments: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
   category: z.string().default(''),
   author: z.string().default(''),
+  authorRole: z.string().default(''),
+  authorAvatar: z.string().default(''),
   publishedAt: z.string().default(''), // ISO; falls back to createdAt when missing
   isFeatured: z.boolean().default(false),
   readingTimeMinutes: z.number().int().min(1).default(5),
@@ -478,6 +485,31 @@ export const BlogPostSchema = z.object({
 }).merge(reviewable)
 export type BlogPostInput = z.infer<typeof BlogPostSchema>
 export type BlogPost = Omit<BlogPostInput, 'id'> & { id: string }
+
+// ----------- Blog Content (Page settings & Hero/CTA) -----------
+export const BlogContentSchema = z.object({
+  id: z.string().optional(),
+  hero: z.object({
+    eyebrow: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+    title: LocalizedStringSchema,
+    subtitle: LocalizedStringSchema,
+    bannerUrl: z.string().default(''),
+    mobileBannerUrl: z.string().optional().default(''),
+  }),
+  section: z.object({
+    title: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+    subtitle: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+  }),
+  cta: z.object({
+    title: LocalizedStringSchema,
+    subtitle: LocalizedStringSchema,
+    buttonText: LocalizedStringSchema,
+    buttonLink: z.string().default('/admissions#contact'),
+  }),
+  isActive: z.boolean().default(true),
+}).merge(reviewable)
+export type BlogContentInput = z.infer<typeof BlogContentSchema>
+export type BlogContent = Omit<BlogContentInput, 'id'> & { id: string }
 
 // ----------- Activity Log -----------
 export const ActivityActionSchema = z.enum([

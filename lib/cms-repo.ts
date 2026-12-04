@@ -11,6 +11,7 @@ import {
   AdmissionStep,
   Achievement,
   TeamMember,
+  BlogPost,
   Media,
   CollectionNames,
 } from './cms-types'
@@ -194,6 +195,16 @@ export const TeamMembersRepo = {
   update: (id: string, data: Partial<TeamMember>) => updateDocument(CollectionNames.teamMembers, id, data),
   remove: (id: string) => deleteDocument(CollectionNames.teamMembers, id),
   reorder: (ids: string[]) => reorderCollection(CollectionNames.teamMembers, ids),
+}
+
+export const BlogPostsRepo = {
+  list: () => listCollection<BlogPost>(CollectionNames.blogPosts),
+  listActive: () => listActiveCollection<BlogPost>(CollectionNames.blogPosts),
+  listPublished: () => listPublishedCollection<BlogPost>(CollectionNames.blogPosts),
+  create: (data: Omit<BlogPost, 'id'>) => createDocument(CollectionNames.blogPosts, data),
+  update: (id: string, data: Partial<BlogPost>) => updateDocument(CollectionNames.blogPosts, id, data),
+  remove: (id: string) => deleteDocument(CollectionNames.blogPosts, id),
+  reorder: (ids: string[]) => reorderCollection(CollectionNames.blogPosts, ids),
 }
 
 export const MediaRepo = {

@@ -11,6 +11,7 @@ import {
   AdmissionStepsRepo,
   AchievementsRepo,
   TeamMembersRepo,
+  BlogPostsRepo,
 } from '@/lib/cms-repo'
 import { CollectionNames } from '@/lib/cms-types'
 import { DEFAULT_PROGRAMS } from '@/lib/default-programs'
@@ -195,6 +196,7 @@ export async function GET() {
       admissionSteps,
       achievements,
       teamMembers,
+      blogPosts,
       statistics,
       testimonials,
       heroContent,
@@ -207,6 +209,7 @@ export async function GET() {
       programsContent,
       partnersContent,
       eventsContent,
+      blogContent,
     ] = await Promise.all([
       FaqsRepo.listPublished(),
       CoreValuesRepo.listPublished(),
@@ -217,6 +220,7 @@ export async function GET() {
       AdmissionStepsRepo.listPublished(),
       AchievementsRepo.listPublished(),
       TeamMembersRepo.listPublished(),
+      BlogPostsRepo.listPublished(),
       loadStatistics(),
       loadTestimonials(),
       loadAllHeroContent(),
@@ -229,6 +233,7 @@ export async function GET() {
       loadSingleton(CollectionNames.programsContent),
       loadSingleton(CollectionNames.partnersContent),
       loadSingleton(CollectionNames.eventsContent),
+      loadSingleton(CollectionNames.blogContent),
     ])
 
     const programsOut = programs.length > 0 ? programs : DEFAULT_PROGRAMS
@@ -252,6 +257,7 @@ export async function GET() {
       [CollectionNames.admissionSteps]: sanitize(admissionSteps),
       [CollectionNames.achievements]: sanitize(achievements),
       [CollectionNames.teamMembers]: sanitize(teamMembersOut),
+      [CollectionNames.blogPosts]: sanitize(blogPosts),
       [CollectionNames.statistics]: sanitize(statistics),
       [CollectionNames.testimonials]: sanitize(testimonials),
       [CollectionNames.heroContent]: sanitize(heroContent),
@@ -270,6 +276,8 @@ export async function GET() {
       partnersContent: sanitize(partnersContent),
       [CollectionNames.eventsContent]: sanitize(eventsContent),
       eventsContent: sanitize(eventsContent),
+      [CollectionNames.blogContent]: sanitize(blogContent),
+      blogContent: sanitize(blogContent),
     })
 
     response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')

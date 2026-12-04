@@ -283,6 +283,14 @@ export function Footer(props: FooterProps) {
                   {t('quickLinks.events')}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href={`/${locale}/blog`}
+                  className="text-white/75 hover:text-white transition-colors duration-200 inline-flex items-center min-h-[32px] py-1 hover:translate-x-1 transition-transform"
+                >
+                  {isVi ? 'Bài viết & Tin tức' : 'Articles & News'}
+                </Link>
+              </li>
             </ul>
           </div>
 
