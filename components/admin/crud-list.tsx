@@ -24,6 +24,7 @@ import { semanticColors } from '@/lib/design-tokens'
 import { RichTextEditor, RichTextEditorMultilang } from './rich-text-editor'
 import { stripHtml } from './rich-text-renderer'
 import { ImagePicker } from './image-picker'
+import { MultiImagePicker } from './multi-image-picker'
 import { VideoPicker } from './video-picker'
 import { ReviewStatusBadge } from './review/review-status-badge'
 import { ReviewActions } from './review/review-actions'
@@ -33,12 +34,25 @@ import { ReviewFeedbackBanner } from './review/review-feedback-banner'
 export interface CrudFieldDef {
   key: string
   label: string
-  kind: 'text' | 'textarea' | 'number' | 'select' | 'checkbox' | 'image' | 'video' | 'richtext' | 'list'
+  kind:
+    | 'text'
+    | 'textarea'
+    | 'number'
+    | 'select'
+    | 'checkbox'
+    | 'image'
+    | 'images'
+    | 'video'
+    | 'file'
+    | 'richtext'
+    | 'list'
   options?: { value: string; label: string }[]
   placeholder?: string
   multilang?: boolean
-  /** Used when kind === 'image' / 'video' — the S3 folder name to upload into. */
+  /** Used when kind === 'image' / 'images' / 'video' / 'file' — the S3 folder name to upload into. */
   folder?: string
+  /** Used when kind === 'images' — max number of items allowed. */
+  maxItems?: number
 }
 
 export interface CrudItemBase {
@@ -486,6 +500,8 @@ function CrudDialog({
         const v = initial?.[f.key]
         if (f.kind === 'list') {
           next[f.key] = Array.isArray(v) ? v : []
+        } else if (f.kind === 'images' || f.kind === 'file') {
+          next[f.key] = Array.isArray(v) ? v : []
         } else if (f.multilang) {
           next[f.key] = v ?? { vi: '', en: '' }
         } else {
@@ -716,6 +732,33 @@ function FieldRow({
       <ImagePicker
         value={(value as string) ?? ''}
         onChange={(url) => onChange(url)}
+        label={field.label}
+        helperText={field.placeholder}
+        folder={field.folder || 'cms'}
+      />
+    )
+  }
+
+  // Trường nhiều ảnh — danh sách URL (string[]).
+  if (field.kind === 'images') {
+    return (
+      <MultiImagePicker
+        value={Array.isArray(value) ? (value as string[]) : []}
+        onChange={(urls) => onChange(urls)}
+        label={field.label}
+        helperText={field.placeholder}
+        folder={field.folder || 'cms'}
+        maxItems={field.maxItems}
+      />
+    )
+  }
+
+  // Trường nhiều file đính kèm — danh sách URL (string[]).
+  if (field.kind === 'file') {
+    return (
+      <MultiImagePicker
+        value={Array.isArray(value) ? (value as string[]) : []}
+        onChange={(urls) => onChange(urls)}
         label={field.label}
         helperText={field.placeholder}
         folder={field.folder || 'cms'}

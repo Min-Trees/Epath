@@ -238,6 +238,16 @@ export const EventSchema = z.object({
   location: z.string().default(''),
   coverImage: z.string().default(''), // backward compat alias
   imageUrl: z.string().default(''),
+  /** Thu vien anh cua su kien (nhieu anh). */
+  gallery: z.array(z.string()).default([]),
+  /** Nhan phu hien thi tren card (VI/EN). */
+  badge: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+  /** Hinh thuc to chuc: onsite / online / hybrid. */
+  format: z.string().default(''),
+  /** Do tuong tham du (VI/EN). */
+  target: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+  /** File dinh kem (PDF agenda, lieu trinh...). */
+  attachments: z.array(z.string()).default([]),
   registerUrl: z.string().default(''),
   status: EventStatusEnum,
   isFeatured: z.boolean().default(false),
@@ -386,6 +396,7 @@ export const CollectionNames = {
   achievementsContent: 'achievements-content',
   programsContent: 'programs-content',
   partnersContent: 'partners-content',
+  eventsContent: 'events-content',
 } as const
 
 export type CollectionName = (typeof CollectionNames)[keyof typeof CollectionNames]
@@ -939,3 +950,28 @@ export const PartnersContentSchema = z.object({
 }).merge(reviewable)
 export type PartnersContentInput = z.infer<typeof PartnersContentSchema>
 export type PartnersContent = Omit<PartnersContentInput, 'id'> & { id: string }
+
+// ----------- Events Content (Page settings & Hero/CTA) -----------
+export const EventsContentSchema = z.object({
+  id: z.string().optional(),
+  hero: z.object({
+    title: LocalizedStringSchema,
+    subtitle: LocalizedStringSchema,
+    eyebrow: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+    bannerUrl: z.string().default(''),
+    mobileBannerUrl: z.string().optional().default(''),
+  }),
+  section: z.object({
+    title: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+    subtitle: LocalizedStringSchema.optional().default({ vi: '', en: '' }),
+  }),
+  cta: z.object({
+    title: LocalizedStringSchema,
+    subtitle: LocalizedStringSchema,
+    buttonText: LocalizedStringSchema,
+    buttonLink: z.string().default('/admissions#contact'),
+  }),
+  isActive: z.boolean().default(true),
+}).merge(reviewable)
+export type EventsContentInput = z.infer<typeof EventsContentSchema>
+export type EventsContent = Omit<EventsContentInput, 'id'> & { id: string }

@@ -29,6 +29,8 @@ import type {
   ProgramsContent,
   PartnersContentInput,
   PartnersContent,
+  EventsContentInput,
+  EventsContent,
   LeadInput,
   BlogPostInput,
   Lead,
@@ -320,6 +322,15 @@ export const cms = {
       request<{ ok: true }>(`${listUrl('partners-content')}/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
     remove: (id: string) =>
       request<{ ok: true }>(`${listUrl('partners-content')}/${id}`, { method: 'DELETE' }),
+  },
+  eventsContent: {
+    list: () => request<CmsListResponse<EventsContent>>(listUrl('events-content')).then((r) => r.items),
+    create: (data: EventsContentInput) =>
+      request<{ id: string }>(listUrl('events-content'), { method: 'POST', body: JSON.stringify(data) }),
+    update: (id: string, data: Partial<EventsContentInput>) =>
+      request<{ ok: true }>(`${listUrl('events-content')}/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+    remove: (id: string) =>
+      request<{ ok: true }>(`${listUrl('events-content')}/${id}`, { method: 'DELETE' }),
   },
   activityLogs: {
     list: (params: { collection?: string; action?: string; limit?: number } = {}) => {

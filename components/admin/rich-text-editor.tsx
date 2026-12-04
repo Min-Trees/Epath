@@ -22,16 +22,22 @@
  *     restored (with a "Có bản nháp" banner + Restore/Discard buttons).
  *   - Calling `markSaved()` clears the draft and hides the banner.
  */
+import { useRef, useState } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Link from '@tiptap/extension-link'
 import Underline from '@tiptap/extension-underline'
 import Placeholder from '@tiptap/extension-placeholder'
+import Image from '@tiptap/extension-image'
+import { DOMParser as ProseMirrorDOMParser } from 'prosemirror-model'
 import type { Editor } from '@tiptap/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useDraft } from '@/lib/use-draft'
 import { semanticColors } from '@/lib/design-tokens'
+import { cleanWordHtml } from '@/lib/word-html'
+import { convertDocxToHtml } from '@/lib/docx-to-html'
+import { MediaLibraryPicker } from './media-library-picker'
 
 export interface RichTextEditorProps {
   /** Field key, used to namespace localStorage drafts. */
@@ -80,7 +86,46 @@ const ToolbarButton = ({
   </button>
 )
 
+/**
+ * Thay ảnh base64 (data-URI) trong HTML bằng URL S3 sau khi upload.
+ * Ảnh copy từ Word thường là data-URI → không được lưu vào Firestore.
+ */
+async function replaceDataUrisWithUploaded(html: string): Promise<string> {
+  const dataUris = Array.from(
+    html.matchAll(/src\s*=\s*"(data:image\/[^"]+)"/gi)
+  ).map((m) => m[1])
+  if (dataUris.length === 0) return html
+
+  let result = html
+  for (const dataUri of dataUris) {
+    try {
+      const res = await fetch(dataUri)
+      const blob = await res.blob()
+      if (!blob.type.startsWith('image/')) continue
+      const ext = blob.type.split('/')[1] || 'png'
+      const file = new File([blob], `pasted-${Date.now()}.${ext}`, {
+        type: blob.type,
+      })
+      const fd = new FormData()
+      fd.append('file', file)
+      fd.append('folder', 'richtext')
+      const up = await fetch('/api/admin/upload', { method: 'POST', body: fd })
+      if (!up.ok) continue
+      const data = await up.json()
+      const url = data?.media?.url
+      if (url) {
+        result = result.split(dataUri).join(url)
+      }
+    } catch {
+      // Bỏ qua ảnh lỗi, giữ nguyên phần còn lại
+    }
+  }
+  return result
+}
+
 function Toolbar({ editor }: { editor: Editor | null }) {
+  const docxInputRef = useRef<HTMLInputElement>(null)
+  const [mediaPickerOpen, setMediaPickerOpen] = useState(false)
   if (!editor) return null
   const setLink = () => {
     const prev = editor.getAttributes('link').href as string | undefined
@@ -91,6 +136,34 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       return
     }
     editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run()
+  }
+
+  /**
+   * Dán nội dung từ clipboard (Word / Google Docs / web).
+   * Đọc `text/html` nếu có, làm sạch rồi chèn vào vị trí con trỏ.
+   */
+  const pasteFromClipboard = async () => {
+    try {
+      const items = await navigator.clipboard.read()
+      for (const item of items) {
+        if (item.types.includes('text/html')) {
+          const blob = await item.getType('text/html')
+          const html = await blob.text()
+          editor
+            .chain()
+            .focus()
+            .insertContent(cleanWordHtml(html))
+            .run()
+          return
+        }
+      }
+      // Không có HTML → dán text thuần
+      const text = await navigator.clipboard.readText()
+      if (text) editor.chain().focus().insertContent(text).run()
+    } catch {
+      // Clipboard API bị chặn (không có quyền) → hãy dùng Ctrl+V thường
+      editor.commands.focus()
+    }
   }
 
   return (
@@ -192,6 +265,56 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <span>Link</span>
       </ToolbarButton>
+      <div className="w-px h-4 bg-[#e5e7eb] mx-1" />
+      <ToolbarButton
+        title="Dán nội dung từ Word / Google Docs (giữ định dạng)"
+        onClick={() => {
+          void pasteFromClipboard()
+        }}
+      >
+        <span>📋 Dán</span>
+      </ToolbarButton>
+      <ToolbarButton
+        title="Nhập nội dung từ file .docx (Word)"
+        onClick={() => {
+          docxInputRef.current?.click()
+        }}
+      >
+        <span>📄 Word</span>
+      </ToolbarButton>
+      <ToolbarButton
+        title="Chèn ảnh từ thư viện media"
+        onClick={() => {
+          setMediaPickerOpen(true)
+        }}
+      >
+        <span>🖼 Ảnh</span>
+      </ToolbarButton>
+
+      <input
+        ref={docxInputRef}
+        type="file"
+        accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        className="hidden"
+        onChange={async (e) => {
+          const file = e.target.files?.[0]
+          e.target.value = ''
+          if (!file) return
+          const html = await convertDocxToHtml(file)
+          if (!html) return
+          editor.chain().focus().insertContent(cleanWordHtml(html)).run()
+        }}
+      />
+
+      {mediaPickerOpen && (
+        <MediaLibraryPicker
+          onClose={() => setMediaPickerOpen(false)}
+          onSelect={(url) => {
+            editor.chain().focus().setImage({ src: url }).run()
+            setMediaPickerOpen(false)
+          }}
+        />
+      )}
     </div>
   )
 }
@@ -215,6 +338,10 @@ function EditorSurface({
         openOnClick: false,
         HTMLAttributes: { rel: 'noopener noreferrer nofollow', target: '_blank' },
       }),
+      Image.configure({
+        allowBase64: false,
+        HTMLAttributes: { class: 'rich-text-image' },
+      }),
       Placeholder.configure({
         placeholder: placeholder ?? 'Nhập nội dung…',
       }),
@@ -222,6 +349,51 @@ function EditorSurface({
     content: value || '',
     editable: !disabled,
     immediatelyRender: false,
+    editorProps: {
+      /**
+       * Dán từ Word / Google Docs: TipTap mặc định chèn thẳng HTML của
+       * clipboard (rất bẩn với mso-* style). Ở đây ta làm sạch trước
+       * rồi parse bằng ProseMirror DOMParser.
+       */
+      handlePaste: (view, event) => {
+        const clipboardData = event.clipboardData
+        if (!clipboardData) return false
+
+        const html = clipboardData.getData('text/html')
+        if (!html) return false
+
+        // Bỏ qua nếu không phải HTML từ Word/Docs (vd chỉ có text)
+        const isRich =
+          /mso-|Mso\w+|<v:|<o:p|font-family:\s*Times/i.test(html)
+        if (!isRich) return false
+
+        const cleaned = cleanWordHtml(html)
+        if (!cleaned) return false
+
+        event.preventDefault()
+
+        // Ảnh trong clipboard Word thường là data-URI base64 → upload lên S3.
+        // Upload là bất đồng bộ nên ta chèn nội dung SAU khi upload xong.
+        const insertPos = view.state.selection.from
+        void replaceDataUrisWithUploaded(cleaned).then((finalHtml) => {
+          try {
+            const container = document.createElement('div')
+            container.innerHTML = finalHtml
+            const slice = ProseMirrorDOMParser.fromSchema(view.state.schema).parseSlice(
+              container as unknown as HTMLElement
+            )
+            const tr = view.state.tr
+            const max = view.state.doc.content.size
+            const at = Math.min(insertPos, max)
+            tr.insert(at, slice.content)
+            view.dispatch(tr)
+          } catch {
+            /* bỏ qua nếu không parse được */
+          }
+        })
+        return true
+      },
+    },
     onUpdate({ editor }) {
       onChange(editor.getHTML())
     },

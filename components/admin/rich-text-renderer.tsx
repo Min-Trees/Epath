@@ -48,6 +48,9 @@ const ALLOWED_TAGS = new Set([
   'th',
   'td',
   'caption',
+  'img',
+  'figure',
+  'figcaption',
 ])
 
 const ALLOWED_ATTRS: Record<string, Set<string>> = {
@@ -71,6 +74,9 @@ const ALLOWED_ATTRS: Record<string, Set<string>> = {
   tr: new Set(['class', 'style']),
   th: new Set(['class', 'style', 'scope', 'colspan', 'rowspan']),
   td: new Set(['class', 'style', 'colspan', 'rowspan']),
+  img: new Set(['src', 'alt', 'title', 'width', 'height', 'class', 'style', 'loading']),
+  figure: new Set(['class', 'style']),
+  figcaption: new Set(['class', 'style']),
 }
 
 function sanitize(html: string): string {
@@ -171,6 +177,9 @@ export function RichTextRenderer({ html, compact, className, style }: RichTextRe
         '[&_td]:p-3 [&_td]:border [&_td]:border-[#DEDDD6] [&_td]:text-[#20242B]',
         '[&_tr:nth-child(even)]:bg-[#FBFBFA]',
         '[&_tr:hover]:bg-[#2E4A9E]/5',
+        '[&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:my-4',
+        '[&_figure]:my-4',
+        '[&_figcaption]:text-xs [&_figcaption]:text-center [&_figcaption]:text-[#6B6B6B] [&_figcaption]:mt-2',
         className
       )}
       // Sanitized above; safe to inject.

@@ -206,6 +206,7 @@ export async function GET() {
       achievementsContent,
       programsContent,
       partnersContent,
+      eventsContent,
     ] = await Promise.all([
       FaqsRepo.listPublished(),
       CoreValuesRepo.listPublished(),
@@ -227,6 +228,7 @@ export async function GET() {
       loadSingleton(CollectionNames.achievementsContent),
       loadSingleton(CollectionNames.programsContent),
       loadSingleton(CollectionNames.partnersContent),
+      loadSingleton(CollectionNames.eventsContent),
     ])
 
     const programsOut = programs.length > 0 ? programs : DEFAULT_PROGRAMS
@@ -266,6 +268,8 @@ export async function GET() {
       programsContent: sanitize(programsContent),
       [CollectionNames.partnersContent]: sanitize(partnersContent),
       partnersContent: sanitize(partnersContent),
+      [CollectionNames.eventsContent]: sanitize(eventsContent),
+      eventsContent: sanitize(eventsContent),
     })
 
     response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')

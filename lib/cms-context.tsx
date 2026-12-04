@@ -21,6 +21,7 @@ import type {
   AchievementsContent,
   ProgramsContent,
   PartnersContent,
+  EventsContent,
 } from '@/lib/cms-types'
 
 export interface PublicCmsBundle {
@@ -49,6 +50,7 @@ export interface PublicCmsBundle {
   achievementsContent?: AchievementsContent | null
   programsContent?: ProgramsContent | null
   partnersContent?: PartnersContent | null
+  eventsContent?: EventsContent | null
 }
 
 const EMPTY: PublicCmsBundle = {
@@ -73,6 +75,7 @@ const EMPTY: PublicCmsBundle = {
   achievementsContent: null,
   programsContent: null,
   partnersContent: null,
+  eventsContent: null,
 }
 
 interface CmsContextValue {

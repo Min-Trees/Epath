@@ -9,6 +9,40 @@ import { duration, easeOut, inViewViewport } from '@/lib/motion-presets'
 import { accentCycle } from '@/lib/design-tokens'
 import { useCmsContext } from '@/lib/cms-context'
 import { RichTextRenderer } from '@/components/admin/rich-text-renderer'
+import type { EventsContentInput } from '@/lib/cms-types'
+
+/** Chỉ dùng các field nội dung (bỏ qua review workflow). */
+type EventsContentShape = Pick<
+  EventsContentInput,
+  'hero' | 'section' | 'cta' | 'isActive'
+>
+
+const DEFAULT_EVENTS_CONTENT: EventsContentShape = {
+  hero: {
+    title: {
+      vi: 'Sự Kiện & Hội Thảo Học Thuật',
+      en: 'Academic Events & Workshops',
+    },
+    subtitle: {
+      vi: 'Tham gia các buổi hội thảo chuyên đề, workshop công nghệ và ngày hội trải nghiệm cùng đội ngũ học vụ EPath.',
+      en: 'Join specialized academic symposiums, tech workshops, and interactive open days with the EPath academic team.',
+    },
+    eyebrow: {
+      vi: 'Hoạt động học thuật & kết nối',
+      en: 'Academic & Community Events',
+    },
+    bannerUrl: '',
+    mobileBannerUrl: '',
+  },
+  section: { title: { vi: '', en: '' }, subtitle: { vi: '', en: '' } },
+  cta: {
+    title: { vi: '', en: '' },
+    subtitle: { vi: '', en: '' },
+    buttonText: { vi: '', en: '' },
+    buttonLink: '/admissions#contact',
+  },
+  isActive: true,
+}
 
 const fallbackEvents = [
   {
@@ -99,13 +133,36 @@ export default function EventsPage() {
   const isVi = locale === 'vi'
   const { openRegistrationModal } = useRegistrationModal()
 
+  /** Đọc giá trị đa ngôn ngữ: chấp nhận cả string (fallback) và {vi,en} (CMS). */
+  const pick = (value: unknown): string => {
+    if (!value) return ''
+    if (typeof value === 'string') return value
+    if (typeof value === 'object') {
+      const obj = value as { vi?: string; en?: string }
+      return obj[locale as 'vi' | 'en'] || obj.vi || obj.en || ''
+    }
+    return ''
+  }
+
   const localizeStatus = (status: string) => {
-    if (isVi) return status
+    if (!isVi) {
+      const map: Record<string, string> = {
+        'Sắp diễn ra': 'Upcoming',
+        'Đang mở đăng ký': 'Open for Registration',
+        'Đang diễn ra': 'Happening Now',
+        'Đã kết thúc': 'Concluded',
+        upcoming: 'Upcoming',
+        ongoing: 'Happening Now',
+        completed: 'Concluded',
+        cancelled: 'Cancelled',
+      }
+      return map[status] || status
+    }
     const map: Record<string, string> = {
-      'Sắp diễn ra': 'Upcoming',
-      'Đang mở đăng ký': 'Open for Registration',
-      'Đang diễn ra': 'Happening Now',
-      'Đã kết thúc': 'Concluded',
+      upcoming: 'Sắp diễn ra',
+      ongoing: 'Đang diễn ra',
+      completed: 'Đã kết thúc',
+      cancelled: 'Đã huỷ',
     }
     return map[status] || status
   }
@@ -156,6 +213,25 @@ export default function EventsPage() {
   const { data: cms } = useCmsContext()
   const events = cms.events && cms.events.length > 0 ? cms.events : fallbackEvents
 
+  const content: EventsContentShape =
+    (cms.eventsContent as EventsContentShape | null) || DEFAULT_EVENTS_CONTENT
+  const heroEyebrow =
+    content.hero?.eyebrow?.[locale as 'vi' | 'en'] ||
+    (isVi ? 'Hoạt động học thuật & kết nối' : 'Academic & Community Events')
+  const heroTitle =
+    content.hero?.title?.[locale as 'vi' | 'en'] ||
+    (isVi ? 'Sự Kiện & Hội Thảo Học Thuật' : 'Academic Events & Workshops')
+  const heroSubtitle =
+    content.hero?.subtitle?.[locale as 'vi' | 'en'] ||
+    (isVi
+      ? 'Tham gia các buổi hội thảo chuyên đề, workshop công nghệ và ngày hội trải nghiệm cùng đội ngũ học vụ EPath.'
+      : 'Join specialized academic symposiums, tech workshops, and interactive open days with the EPath academic team.')
+  const sectionTitle = content.section?.title?.[locale as 'vi' | 'en'] || ''
+  const sectionSubtitle = content.section?.subtitle?.[locale as 'vi' | 'en'] || ''
+  const ctaTitle = content.cta?.title?.[locale as 'vi' | 'en'] || t('cta.title')
+  const ctaSubtitle = content.cta?.subtitle?.[locale as 'vi' | 'en'] || t('cta.subtitle')
+  const ctaButton = content.cta?.buttonText?.[locale as 'vi' | 'en'] || t('cta.button')
+
   return (
     <>
       {/* ─────────────────────────────────────────────────────────────
@@ -163,22 +239,51 @@ export default function EventsPage() {
       ─────────────────────────────────────────────────────────────── */}
       <section id="featured" className="pt-28 sm:pt-32 pb-12 sm:pb-16 bg-[#F6F5F1] scroll-mt-24 sm:scroll-mt-28 relative">
         <div id="news" className="absolute -top-24 pointer-events-none" />
+        {/* Banner cấu hình từ admin (nếu có) */}
+        {content.hero?.bannerUrl && (
+          <div className="container mx-auto px-4 mb-8">
+            <div className="rounded-2xl overflow-hidden border border-[#DEDDD6] shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={content.hero.bannerUrl}
+                alt={heroTitle}
+                className="w-full h-auto max-h-[420px] object-cover hidden sm:block"
+                loading="lazy"
+              />
+              {content.hero.mobileBannerUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={content.hero.mobileBannerUrl}
+                  alt={heroTitle}
+                  className="w-full h-auto object-cover sm:hidden"
+                  loading="lazy"
+                />
+              )}
+            </div>
+          </div>
+        )}
         <div className="container mx-auto px-4">
           {/* Section Header */}
           <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EAEFFB] text-[#2E4A9E] text-xs font-bold uppercase tracking-wider mb-2.5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{isVi ? 'Hoạt động học thuật & kết nối' : 'Academic & Community Events'}</span>
+              <span>{heroEyebrow}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#20242B] tracking-tight mb-3">
-              {locale === 'vi' ? 'Sự Kiện & Hội Thảo Học Thuật' : 'Academic Events & Workshops'}
+              {heroTitle}
             </h1>
             <p className="text-sm sm:text-base text-[#5C6069] leading-relaxed">
-              {isVi
-                ? 'Tham gia các buổi hội thảo chuyên đề, workshop công nghệ và ngày hội trải nghiệm cùng đội ngũ học vụ EPath.'
-                : 'Join specialized academic symposiums, tech workshops, and interactive open days with the EPath academic team.'}
+              {heroSubtitle}
             </p>
           </div>
+          {sectionTitle && (
+            <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#20242B] mb-2">{sectionTitle}</h2>
+              {sectionSubtitle && (
+                <p className="text-sm text-[#5C6069] leading-relaxed">{sectionSubtitle}</p>
+              )}
+            </div>
+          )}
           {events.length === 0 ? (
             <div className="text-center py-12 bg-white rounded-2xl border border-[#DEDDD6] max-w-md mx-auto shadow-sm">
               <Calendar className="w-12 h-12 text-[#2E4A9E]/30 mx-auto mb-3" />
@@ -192,6 +297,18 @@ export default function EventsPage() {
                 const accent = accentCycle[index % accentCycle.length]
                 const title = event.title[locale as 'vi' | 'en'] || event.title.vi
                 const desc = event.shortDescription[locale as 'vi' | 'en'] || event.shortDescription.vi
+                const badge = pick((event as Record<string, unknown>).badge)
+                const format = pick((event as Record<string, unknown>).format)
+                const target = pick((event as Record<string, unknown>).target)
+                const gallery = Array.isArray((event as Record<string, unknown>).gallery)
+                  ? ((event as Record<string, unknown>).gallery as string[])
+                  : []
+                const content = pick((event as Record<string, unknown>).content)
+                const cover = event.coverImage || event.imageUrl || gallery[0] || ''
+                const startDate = pick((event as Record<string, unknown>).startDate)
+                const location = pick((event as Record<string, unknown>).location)
+                const registerUrl = pick((event as Record<string, unknown>).registerUrl)
+                const status = pick((event as Record<string, unknown>).status)
                 return (
                   <motion.div
                     key={event.id}
@@ -205,10 +322,10 @@ export default function EventsPage() {
                       <div
                         className="aspect-video relative flex items-center justify-center overflow-hidden bg-[#F6F5F1]"
                       >
-                        {event.coverImage || event.imageUrl ? (
+                        {cover ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
-                            src={event.coverImage || event.imageUrl}
+                            src={cover}
                             alt={title}
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
                             loading="lazy"
@@ -220,22 +337,27 @@ export default function EventsPage() {
                           className="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm backdrop-blur-md"
                           style={{ backgroundColor: 'rgba(255, 255, 255, 0.95)', color: accent.color }}
                         >
-                          {localizeStatus(event.status)}
+                          {localizeStatus(status)}
                         </span>
+                        {gallery.length > 1 && (
+                          <span className="absolute bottom-3 right-3 text-[10px] font-bold px-2 py-1 rounded-full bg-black/60 text-white backdrop-blur-md">
+                            +{gallery.length - 1} ảnh
+                          </span>
+                        )}
                       </div>
                       <div className="p-5 sm:p-6">
                         <div className="flex items-center gap-2 flex-wrap mb-2">
-                          {((event as Record<string, unknown>).badge as string) && (
+                          {badge && (
                             <span
                               className="px-2.5 py-0.5 rounded-full text-xs font-bold sm:text-[11px]"
                               style={{ backgroundColor: `${accent.color}15`, color: accent.color }}
                             >
-                              {localizeBadge((event as Record<string, unknown>).badge as string)}
+                              {localizeBadge(badge)}
                             </span>
                           )}
-                          {((event as Record<string, unknown>).format as string) && (
+                          {format && (
                             <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#F6F5F1] text-[#5C6069] border border-[#DEDDD6] sm:text-[10px]">
-                              {localizeFormat((event as Record<string, unknown>).format as string)}
+                              {localizeFormat(format)}
                             </span>
                           )}
                         </div>
@@ -251,32 +373,54 @@ export default function EventsPage() {
                           />
                         )}
 
-                        {((event as Record<string, unknown>).target as string) && (
+                        {target && (
                           <div className="flex items-center gap-2 text-xs text-[#2E4A9E] mb-3 font-medium">
                             <Users className="w-3.5 h-3.5 shrink-0" />
-                            <span>{localizeTarget((event as Record<string, unknown>).target as string)}</span>
+                            <span>{localizeTarget(target)}</span>
                           </div>
                         )}
 
                         <div className="space-y-2 mb-4 pt-3 border-t border-[#DEDDD6]">
                           <div className="flex items-center gap-2 text-xs sm:text-sm text-[#20242B] font-medium">
                             <Calendar className="w-3.5 h-3.5 text-[#5C9024] shrink-0" />
-                            <span>{event.startDate}</span>
+                            <span>{startDate}</span>
                           </div>
-                          {event.location && (
+                          {location && (
                             <div className="flex items-center gap-2 text-xs sm:text-sm text-[#5C6069]">
                               <MapPin className="w-3.5 h-3.5 text-[#F26522] shrink-0" />
-                              <span className="truncate">{localizeLocation(event.location)}</span>
+                              <span className="truncate">{localizeLocation(location)}</span>
                             </div>
                           )}
                         </div>
+
+                        {content && (
+                          <RichTextRenderer
+                            html={content}
+                            className="text-sm text-[#5C6069] mb-4 leading-relaxed"
+                          />
+                        )}
+
+                        {gallery.length > 1 && (
+                          <div className="grid grid-cols-3 gap-2 mb-4">
+                            {gallery.slice(0, 3).map((g, gi) => (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                key={`${g}-${gi}`}
+                                src={g}
+                                alt={`${title} ${gi + 1}`}
+                                className="w-full h-20 object-cover rounded-lg border border-[#DEDDD6]"
+                                loading="lazy"
+                              />
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
 
                     <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-                      {event.registerUrl ? (
+                      {registerUrl ? (
                         <a
-                          href={event.registerUrl}
+                          href={registerUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="w-full inline-flex items-center justify-center gap-2 bg-[#F26522] hover:bg-[#C94F16] text-white py-2.5 sm:py-3 rounded-full font-bold text-xs sm:text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group/btn"
@@ -317,14 +461,14 @@ export default function EventsPage() {
             transition={{ duration: duration.normal, ease: easeOut }}
             className="max-w-lg mx-auto"
           >
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2.5">{t('cta.title')}</h2>
-            <p className="text-white/85 text-sm sm:text-base mb-6 leading-relaxed">{t('cta.subtitle')}</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2.5">{ctaTitle}</h2>
+            <p className="text-white/85 text-sm sm:text-base mb-6 leading-relaxed">{ctaSubtitle}</p>
             <button
               type="button"
               onClick={() => openRegistrationModal({ source: 'events-bottom-cta' })}
               className="inline-flex items-center gap-2.5 bg-[#F26522] hover:bg-[#C94F16] text-white px-7 py-3 rounded-full font-bold text-sm sm:text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
             >
-              <span>{t('cta.button')}</span>
+              <span>{ctaButton}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </motion.div>
