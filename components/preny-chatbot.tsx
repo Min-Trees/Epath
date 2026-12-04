@@ -49,149 +49,154 @@ export function PrenyChatbot() {
     // 2. Inject custom CSS into Preny's Open Shadow DOM for transparent mascot, float animation, and layout
     const applyShadowStyles = () => {
       const host = document.getElementById('preny-chat-host')
-      if (host && host.shadowRoot) {
-        const gifImg = host.shadowRoot.getElementById('preny-gif') as HTMLImageElement | null
-        if (gifImg) {
-          if (!gifImg.src.includes(MASCOT_URL) && !gifImg.src.includes(MASCOT_FALLBACK)) {
-            gifImg.src = MASCOT_URL
-          }
-          gifImg.onerror = () => {
-            gifImg.onerror = null
-            gifImg.src = MASCOT_FALLBACK
-          }
-        }
+      if (!host || !host.shadowRoot) return false
 
-        if (!host.shadowRoot.getElementById('epath-preny-custom-style')) {
-          const style = document.createElement('style')
-          style.id = 'epath-preny-custom-style'
-          style.textContent = `
+      if (!host.shadowRoot.getElementById('epath-preny-custom-style')) {
+        const style = document.createElement('style')
+        style.id = 'epath-preny-custom-style'
+        style.textContent = `
+          #preny-open,
+          .preny-open {
+            position: fixed !important;
+            width: var(--epath-chat-size, ${SIZE_DESKTOP}px) !important;
+            height: var(--epath-chat-size, ${SIZE_DESKTOP}px) !important;
+            right: 16px !important;
+            bottom: 18px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            cursor: pointer !important;
+            overflow: visible !important;
+            z-index: 2;
+          }
+          #preny-open:hover,
+          .preny-open:hover {
+            transform: scale(1.05) translateY(-3px) !important;
+          }
+          #preny-open::before,
+          .preny-open::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -4px;
+            width: 74%;
+            height: 22px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(24, 32, 56, 0.22), rgba(24, 32, 56, 0));
+            animation: epath-mascot-shadow 3.2s ease-in-out infinite;
+            pointer-events: none;
+          }
+          #preny-open:has(#preny-gif[style*="none"]),
+          .preny-open:has(#preny-gif[style*="none"]) {
+            pointer-events: none !important;
+          }
+          #preny-open:has(#preny-gif[style*="none"])::before,
+          .preny-open:has(#preny-gif[style*="none"])::before {
+            display: none !important;
+          }
+          #preny-gif,
+          .preny-open img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+            object-position: bottom center !important;
+            border-radius: 0 !important;
+            display: block;
+            filter: drop-shadow(0 10px 18px rgba(24, 32, 56, 0.28)) !important;
+            animation: epath-mascot-float 3.2s ease-in-out infinite;
+            transform-origin: 50% 100%;
+          }
+          @keyframes epath-mascot-float {
+            0%,
+            100% {
+              transform: translateY(0) scale(1);
+            }
+            50% {
+              transform: translateY(-9px) scale(1.025);
+            }
+          }
+          @keyframes epath-mascot-shadow {
+            0%,
+            100% {
+              transform: translateX(-50%) scale(1);
+              opacity: 0.55;
+            }
+            50% {
+              transform: translateX(-50%) scale(0.86);
+              opacity: 0.28;
+            }
+          }
+          #preny-chat-container,
+          .preny-chat-container {
+            z-index: 20 !important;
+            width: 410px !important;
+            height: 600px !important;
+            border-radius: 16px !important;
+            border: 1px solid #DEDDD6 !important;
+            box-shadow: 0 24px 60px -12px rgba(30, 53, 112, 0.25), 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+            bottom: 24px !important;
+            right: 24px !important;
+            overflow: hidden !important;
+          }
+          #preny-close {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(8px) !important;
+            border-radius: 8px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+            top: 12px !important;
+            right: 12px !important;
+            transition: all 0.2s ease !important;
+          }
+          #preny-close:hover {
+            background-color: #ffffff !important;
+            transform: scale(1.08) !important;
+          }
+          @media (max-width: 640px) {
             #preny-open,
             .preny-open {
-              position: fixed !important;
-              width: var(--epath-chat-size, ${SIZE_DESKTOP}px) !important;
-              height: var(--epath-chat-size, ${SIZE_DESKTOP}px) !important;
-              right: 16px !important;
-              bottom: 18px !important;
-              padding: 0 !important;
-              margin: 0 !important;
-              border-radius: 0 !important;
-              background: transparent !important;
-              box-shadow: none !important;
-              transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-              cursor: pointer !important;
-              overflow: visible !important;
-              z-index: 2;
-            }
-            #preny-open:hover,
-            .preny-open:hover {
-              transform: scale(1.05) translateY(-3px) !important;
-            }
-            #preny-open::before,
-            .preny-open::before {
-              content: '';
-              position: absolute;
-              left: 50%;
-              bottom: -4px;
-              width: 74%;
-              height: 22px;
-              transform: translateX(-50%);
-              border-radius: 50%;
-              background: radial-gradient(ellipse at center, rgba(24, 32, 56, 0.22), rgba(24, 32, 56, 0));
-              animation: epath-mascot-shadow 3.2s ease-in-out infinite;
-              pointer-events: none;
-            }
-            #preny-open:has(#preny-gif[style*="none"])::before,
-            .preny-open:has(#preny-gif[style*="none"])::before {
-              display: none !important;
-            }
-            #preny-gif,
-            .preny-open img {
-              width: 100% !important;
-              height: 100% !important;
-              object-fit: contain !important;
-              object-position: bottom center !important;
-              border-radius: 0 !important;
-              display: block;
-              filter: drop-shadow(0 10px 18px rgba(24, 32, 56, 0.28)) !important;
-              animation: epath-mascot-float 3.2s ease-in-out infinite;
-              transform-origin: 50% 100%;
-            }
-            @keyframes epath-mascot-float {
-              0%,
-              100% {
-                transform: translateY(0) scale(1);
-              }
-              50% {
-                transform: translateY(-9px) scale(1.025);
-              }
-            }
-            @keyframes epath-mascot-shadow {
-              0%,
-              100% {
-                transform: translateX(-50%) scale(1);
-                opacity: 0.55;
-              }
-              50% {
-                transform: translateX(-50%) scale(0.86);
-                opacity: 0.28;
-              }
+              width: ${SIZE_MOBILE}px !important;
+              height: ${SIZE_MOBILE}px !important;
+              right: 10px !important;
+              bottom: 16px !important;
             }
             #preny-chat-container,
             .preny-chat-container {
-              width: 410px !important;
-              height: 600px !important;
-              border-radius: 16px !important;
-              border: 1px solid #DEDDD6 !important;
-              box-shadow: 0 24px 60px -12px rgba(30, 53, 112, 0.25), 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-              bottom: 24px !important;
-              right: 24px !important;
-              overflow: hidden !important;
+              width: 100% !important;
+              height: 86vh !important;
+              border-radius: 20px 20px 0 0 !important;
+              bottom: 0 !important;
+              right: 0 !important;
             }
-            #preny-close {
-              background-color: rgba(255, 255, 255, 0.9) !important;
-              backdrop-filter: blur(8px) !important;
-              border-radius: 8px !important;
-              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
-              top: 12px !important;
-              right: 12px !important;
-              transition: all 0.2s ease !important;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            #preny-gif,
+            .preny-open img,
+            #preny-open::before,
+            .preny-open::before {
+              animation: none !important;
             }
-            #preny-close:hover {
-              background-color: #ffffff !important;
-              transform: scale(1.08) !important;
-            }
-            @media (max-width: 640px) {
-              #preny-open,
-              .preny-open {
-                width: ${SIZE_MOBILE}px !important;
-                height: ${SIZE_MOBILE}px !important;
-                right: 10px !important;
-                bottom: 16px !important;
-              }
-              #preny-chat-container,
-              .preny-chat-container {
-                width: 100% !important;
-                height: 86vh !important;
-                border-radius: 20px 20px 0 0 !important;
-                bottom: 0 !important;
-                right: 0 !important;
-              }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              #preny-gif,
-              .preny-open img,
-              #preny-open::before,
-              .preny-open::before {
-                animation: none !important;
-              }
-            }
-          `
-          host.shadowRoot.appendChild(style)
-        }
-        applyResponsiveSize()
-        return true
+          }
+        `
+        host.shadowRoot.appendChild(style)
       }
-      return false
+
+      applyResponsiveSize()
+
+      const gifImg = host.shadowRoot.getElementById('preny-gif') as HTMLImageElement | null
+      if (!gifImg) return false
+
+      if (!gifImg.src.includes(MASCOT_URL) && !gifImg.src.includes(MASCOT_FALLBACK)) {
+        gifImg.src = MASCOT_URL
+      }
+      gifImg.onerror = () => {
+        gifImg.onerror = null
+        gifImg.src = MASCOT_FALLBACK
+      }
+      return true
     }
 
     let observer: MutationObserver | null = null
@@ -256,4 +261,3 @@ export function PrenyChatbot() {
 
   return null
 }
-
