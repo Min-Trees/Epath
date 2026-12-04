@@ -13,6 +13,7 @@ interface MediaItem {
   altText: string
   folder: string
   uploadedAt: string
+  mimeType: string
 }
 
 interface MediaLibraryPickerProps {
@@ -30,7 +31,14 @@ export function MediaLibraryPicker({ onSelect, onClose }: MediaLibraryPickerProp
     fetch('/api/cms/media', { cache: 'no-store' })
       .then((r) => r.json())
       .then((data) => {
-        if (!cancelled) setItems(Array.isArray(data.items) ? data.items : [])
+        if (cancelled) return
+        const items = Array.isArray(data.items) ? data.items : []
+        // Chỉ hiển thị ảnh (bỏ qua PDF/tài liệu)
+        setItems(
+          items.filter((m: MediaItem) =>
+            (m.mimeType || '').toLowerCase().startsWith('image/')
+          )
+        )
       })
       .catch(() => {
         if (!cancelled) setItems([])

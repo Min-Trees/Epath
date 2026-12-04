@@ -53,6 +53,8 @@ export interface CrudFieldDef {
   folder?: string
   /** Used when kind === 'images' — max number of items allowed. */
   maxItems?: number
+  /** Used when kind === 'images' / 'file' — nhóm file hiển thị trong thư viện media. */
+  mediaFilter?: 'image' | 'document' | 'any'
 }
 
 export interface CrudItemBase {
@@ -749,6 +751,7 @@ function FieldRow({
         helperText={field.placeholder}
         folder={field.folder || 'cms'}
         maxItems={field.maxItems}
+        mediaFilter={field.mediaFilter || 'image'}
       />
     )
   }
@@ -762,6 +765,7 @@ function FieldRow({
         label={field.label}
         helperText={field.placeholder}
         folder={field.folder || 'cms'}
+        mediaFilter={field.mediaFilter || 'document'}
       />
     )
   }

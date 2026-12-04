@@ -77,7 +77,9 @@ export function ImagePicker({
     try {
       const res = await fetch('/api/cms/media', { cache: 'no-store' })
       const data = await res.json()
-      setMedia(Array.isArray(data.items) ? data.items : [])
+      const items = Array.isArray(data.items) ? data.items : []
+      // Chỉ hiển thị ảnh trong thư viện (bỏ qua PDF/tài liệu)
+      setMedia(items.filter((m: MediaItem) => (m.mimeType || '').toLowerCase().startsWith('image/')))
     } catch (err) {
       console.error('Failed to load media', err)
       setMedia([])

@@ -50,8 +50,7 @@ const fields = [
     kind: 'file' as const,
     placeholder: 'Tải lên lịch trình, đề cương, tài liệu của sự kiện',
     folder: 'events',
-  },
-  { key: 'registerUrl', label: 'URL đăng ký', kind: 'text' as const },
+  },  { key: 'registerUrl', label: 'URL đăng ký', kind: 'text' as const },
   {
     key: 'status',
     label: 'Trạng thái',

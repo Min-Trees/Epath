@@ -12,6 +12,7 @@
  * Giá trị: `string[]` (mảng URL). onChange nhận mảng URL mới.
  */
 import { useEffect, useRef, useState } from 'react'
+import { FileText } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -39,6 +40,11 @@ export interface MultiImagePickerProps {
   helperText?: string
   /** Số ảnh tối đa cho phép (mặc định không giới hạn). */
   maxItems?: number
+  /**
+   * Chỉ hiện trong thư viện các file thuộc nhóm này.
+   * Mặc định: chỉ ảnh. Đặt 'any' để hiện tất cả (kèm tài liệu).
+   */
+  mediaFilter?: 'image' | 'document' | 'any'
 }
 
 export function MultiImagePicker({
@@ -48,6 +54,7 @@ export function MultiImagePicker({
   label,
   helperText,
   maxItems,
+  mediaFilter = 'image',
 }: MultiImagePickerProps) {
   const [open, setOpen] = useState(false)
   const [tab, setTab] = useState<'upload' | 'library' | 'url'>('upload')
@@ -61,12 +68,23 @@ export function MultiImagePicker({
 
   const urls = Array.isArray(value) ? value : []
 
+  /** Lọc media theo nhóm file để tránh hiện PDF/docx như ảnh. */
+  const filterMedia = (items: MediaItem[]) => {
+    if (mediaFilter === 'any') return items
+    return items.filter((m) => {
+      const mime = (m.mimeType || '').toLowerCase()
+      if (mediaFilter === 'image') return mime.startsWith('image/')
+      return !mime.startsWith('image/') && !mime.startsWith('video/')
+    })
+  }
+
   const loadMedia = async () => {
     setLoadingMedia(true)
     try {
       const res = await fetch('/api/cms/media', { cache: 'no-store' })
       const data = await res.json()
-      setMedia(Array.isArray(data.items) ? data.items : [])
+      const items = Array.isArray(data.items) ? data.items : []
+      setMedia(filterMedia(items))
     } catch (err) {
       console.error('Failed to load media', err)
       setMedia([])
@@ -173,7 +191,18 @@ export function MultiImagePicker({
               style={{ borderColor: 'rgba(35,31,32,0.15)' }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={url} alt="" className="w-full h-full object-cover" loading="lazy" />
+              <img
+                src={url}
+                alt=""
+                className="w-full h-full object-cover"
+                loading="lazy"
+                onError={(e) => {
+                  // Không phải ảnh (PDF/docx) → ẩn ảnh, hiện icon tài liệu
+                  const el = e.currentTarget
+                  el.style.display = 'none'
+                  el.parentElement?.setAttribute('data-file', 'true')
+                }}
+              />
               {idx === 0 && (
                 <span className="absolute top-1.5 left-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#1E3570] text-white">
                   Bìa
@@ -323,6 +352,8 @@ export function MultiImagePicker({
                       {media.map((m) => {
                         const isSelected = selected.has(m.url)
                         const isUsed = urls.includes(m.url)
+                        const isImage = (m.mimeType || '').toLowerCase().startsWith('image/')
+                        const ext = (m.fileName?.split('.').pop() || '').toUpperCase().slice(0, 4)
                         return (
                           <button
                             key={m.id}
@@ -333,13 +364,20 @@ export function MultiImagePicker({
                             }`}
                             style={{ borderColor: isSelected ? '#3A53A3' : 'rgba(35,31,32,0.15)' }}
                           >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={m.url}
-                              alt={m.altText || m.fileName}
-                              className="object-cover w-full h-full"
-                              loading="lazy"
-                            />
+                            {isImage ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={m.url}
+                                alt={m.altText || m.fileName}
+                                className="object-cover w-full h-full"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex flex-col items-center justify-center bg-[#F6F5F1] text-[#5C6069]">
+                                <FileText className="w-7 h-7 mb-1" />
+                                {ext && <span className="text-[10px] font-bold">{ext}</span>}
+                              </div>
+                            )}
                             {isSelected && (
                               <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#3A53A3] text-white text-[11px] font-bold flex items-center justify-center">
                                 ✓
@@ -359,7 +397,7 @@ export function MultiImagePicker({
                     </div>
                     <div className="flex items-center justify-between mt-3 pt-3 border-t text-sm text-gray-500" style={{ borderColor: 'rgba(35,31,32,0.1)' }}>
                       <span>
-                        {media.length} ảnh · đã chọn {selected.size}
+                        {media.length} {mediaFilter === 'document' ? 'tài liệu' : 'ảnh'} · đã chọn {selected.size}
                       </span>
                       <div className="flex gap-2">
                         <button

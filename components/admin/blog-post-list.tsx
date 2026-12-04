@@ -461,6 +461,7 @@ function BlogPostDialog({
               label="Tài liệu đính kèm"
               helperText="PDF, DOCX, XLSX… (lịch trình, đề cương, biểu mẫu đăng ký)"
               folder="blog"
+              mediaFilter="document"
             />
           </div>
 
